@@ -92,6 +92,9 @@ def parse_receipt(text, when):
     m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*[,|]\s*(\d+)\s*min", text, re.I)
     if not m:
         return None
+    product = text.splitlines()[1] if text.startswith("Trip details") and "\n" in text else ""
+    if re.search(r"(?i)scooter|bike|moped", product):  # Lime etc. booked in the Uber app
+        return {"scooter": True, "minutes": int(m.group(3)), "at": when.date().isoformat()}
     if float(m.group(1)) < 0.2:
         return None  # zero-distance receipts are cancellation fees, not rides
     dist = float(m.group(1)) / (KM_PER_MI if m.group(2).lower().startswith("k") else 1)
@@ -148,6 +151,12 @@ def add(state, ride):
     state["recent"] = sorted([ride] + state["recent"], key=lambda r: r["at"], reverse=True)[:RECENT_KEPT]
 
 
+def add_scooter(state, minutes):
+    t = state["totals"]
+    t["scooters"] = t.get("scooters", 0) + 1
+    t["scooter_minutes"] = t.get("scooter_minutes", 0) + minutes
+
+
 def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout
 
@@ -170,18 +179,20 @@ def main(dry):
         if dry:
             print(ride)
             continue
-        add(state, ride)
+        if ride.get("scooter"):
+            add_scooter(state, ride["minutes"])
+        else:
+            add(state, ride)
         seen.add(mid)
     for mid, when, text in fetch(cfg, since, "li.me"):
         minutes = parse_lime(text)
         if mid in seen or minutes is None:
             continue
-        added.append({"scooter_minutes": minutes})
+        added.append({"scooter": True, "minutes": minutes})
         if dry:
-            print("scooter ride,", minutes, "min")
+            print("lime app scooter ride,", minutes, "min")
             continue
-        state["totals"]["scooters"] = state["totals"].get("scooters", 0) + 1
-        state["totals"]["scooter_minutes"] = state["totals"].get("scooter_minutes", 0) + minutes
+        add_scooter(state, minutes)
         seen.add(mid)
     if dry:
         print(f"{len(added)} new ride(s) (dry run, nothing written)")
@@ -212,6 +223,8 @@ def selftest():
     assert r["at"] == "2026-12-07", r  # the receipt's local date wins
     assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
     assert parse_receipt("Your code is 5007", when) is None
+    s = parse_receipt("Nov 2, 2026\n6:39 PM\nAustin, TX, US\nThanks for choosing LIME scooter, Palash\nTrip details\nLime Scooter\n0.00 miles, 2 min\nScooter Number\nXXX\n6:38 PM\n" + "a, b, Austin, TX 78705, US\n6:39 PM\nc, d, Austin, TX 78705, US", when)
+    assert s == {"scooter": True, "minutes": 2, "at": "2026-11-02"}, s
     assert parse_lime("Thank you for riding with Lime.\nSummary\nStart Fee\n$1.00\nRiding - $0.54/min (8 min)\n$4.32") == 8
     assert parse_lime("Welcome to Lime!") is None
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
