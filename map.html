@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612081230"/>
+  <link rel="stylesheet" href="style.css?v=202612081600"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -251,7 +251,9 @@
       const list = document.getElementById("recentRides");
       u.recent.forEach(r => {
         const li = document.createElement("li");
-        [[r.month, "when"], [`${r.from} → ${r.to}`], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"]]
+        const [y, m, d] = r.at.split("-").map(Number);  // "2026-12-07" -> "dec 7 2026", no timezone shift
+        const day = `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
+        [[day, "when"], [`${r.from} → ${r.to}`], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         list.append(li);
       });

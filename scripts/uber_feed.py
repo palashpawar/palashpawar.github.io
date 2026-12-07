@@ -85,6 +85,9 @@ def parse_receipt(text, when):
     11 minutes"), then each stop as a time line followed by its address; the stop list
     is printed twice, so it is cut where the pickup repeats.
     """
+    head = re.match(r"([A-Z][a-z]{2} \d{1,2}, \d{4})", text)  # receipt's own (local) date, e.g. "Dec 7, 2026"
+    if head:
+        when = datetime.strptime(head.group(1), "%b %d, %Y")
     text = text[text.find("Trip details"):] if "Trip details" in text else text
     m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*[,|]\s*(\d+)\s*min", text, re.I)
     if not m:
@@ -185,7 +188,8 @@ def selftest():
     b1 = "XRM5+5FC, Ashirvad Nagar, RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India"
     # layout of a real Dec 2026 receipt: header stop, then "Trip details" with the stops printed twice
     text = f"Dec 7, 2026\n11:40 AM\nNashik, Maharashtra, India\nTotal\n₹85.58\nTrip details\nAuto\n5.20 kilometers, 15 minutes\nLicense Plate:\nMH00\n11:51 AM\n{a1}\n12:06 PM\n{b1}\n11:51 AM\n{a1}\n12:06 PM\n{b1}\n4.87"
-    r = parse_receipt(text, when)
+    r = parse_receipt(text, datetime(2026, 12, 6, 20, tzinfo=timezone.utc))  # email sent late on the 6th UTC
+    assert r["at"] == "2026-12-07", r  # the receipt's local date wins
     assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
     assert parse_receipt("Your code is 5007", when) is None
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
