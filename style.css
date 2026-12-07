@@ -1617,5 +1617,6 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .map-page .board-head { color: var(--dim); font-size: 13px; font-weight: 400; margin: 28px 0 12px; }
 /* places: latest uber rides, month + city only */
 .recent-rides { list-style: none; padding: 0; margin: 0; font-size: 13px; }
-.recent-rides li { display: grid; grid-template-columns: 8ch 10ch 10ch 7ch 6ch; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+.recent-rides li { display: grid; grid-template-columns: 8ch 28ch 7ch 7ch 6ch; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 600px) { .recent-rides li { grid-template-columns: 8ch 1fr 7ch; } .recent-rides li > :nth-child(3), .recent-rides li > :nth-child(5) { display: none; } }
 .recent-rides .when, .recent-rides .dim { color: var(--dim); }
