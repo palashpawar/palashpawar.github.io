@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Keep data/uber.json (the "on the ground" board on the places page) current from
+Uber trip receipt emails.
+
+Runs on pi3 from cron. It reads new Uber receipts over IMAP, adds each ride to the
+totals and to the recent-rides list, and pushes data/uber.json when it changed.
+
+Only coarse data is published: month, city, neighbourhood, miles, minutes. Street
+addresses, house numbers and plus codes are dropped by `area()`. Credentials and the
+list of receipts already counted live in ~/.uber-feed/ on the Pi, never in the repo.
+
+    python3 scripts/uber_feed.py --dry-run   # print what would be added, change nothing
+    python3 scripts/uber_feed.py             # update data/uber.json, commit and push
+    python3 scripts/uber_feed.py --test      # parser self-checks
+"""
+import email
+import email.utils
+import html
+import imaplib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "data" / "uber.json"
+HOME = pathlib.Path.home() / ".uber-feed"
+CONFIG = HOME / "config.json"   # {"user": "...@gmail.com", "app_password": "..."}, chmod 600
+SEEN = HOME / "seen.json"       # Message-IDs already counted
+RECENT_KEPT = 3
+KM_PER_MI = 1.609344
+COUNTRY = {"us": "united states", "usa": "united states", "u.s.": "united states", "ca": "canada",
+           "es": "spain", "fr": "france", "in": "india", "uk": "united kingdom", "gb": "united kingdom"}
+STREETISH = re.compile(r"\d|\+|\b(st|street|rd|road|ave|avenue|blvd|dr|drive|ln|lane|way|hwy|highway|pkwy|marg|path|shop|no\.?)\b", re.I)
+
+
+def area(address):
+    """'..., RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India' -> ('uttara nagar', 'nashik', 'india').
+
+    The neighbourhood is the part just before the city; if that part looks like a
+    street or building it falls back to the city, so no street address is published.
+    """
+    parts = [p.strip() for p in address.split(",") if p.strip()]
+    if len(parts) < 3:
+        return None
+    country = COUNTRY.get(parts[-1].lower(), parts[-1].lower())
+    # state/postcode is the part before the country ("Maharashtra 422011", "TX 78701")
+    city = parts[-3]
+    near = parts[-4] if len(parts) >= 4 else city
+    if "airport" in address.lower():
+        hood = next(p for p in parts if "airport" in p.lower())
+    elif STREETISH.search(near):
+        hood = city
+    else:
+        hood = near
+    return hood.lower(), city.lower(), country
+
+
+def text_of(msg):
+    """Plain text of an email, from its text part or its HTML with tags stripped."""
+    plain = htmlbody = ""
+    for part in msg.walk():
+        kind = part.get_content_type()
+        if kind not in ("text/plain", "text/html"):
+            continue
+        body = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
+        if kind == "text/plain":
+            plain += body
+        else:
+            htmlbody += body
+    if htmlbody:
+        htmlbody = re.sub(r"(?is)<(script|style).*?</\1>", " ", htmlbody)
+        htmlbody = re.sub(r"(?i)<br\s*/?>|</(p|div|td|tr|li|h\d)>", "\n", htmlbody)
+        htmlbody = html.unescape(re.sub(r"<[^>]+>", " ", htmlbody))
+    text = htmlbody or plain
+    return "\n".join(l for l in (re.sub(r"[ \t ]+", " ", l).strip() for l in text.splitlines()) if l)
+
+
+def parse_receipt(text, when):
+    """One ride from a receipt's text, or None when it isn't a completed-trip receipt.
+
+    Receipts list the distance and duration ("3.23 kilometers | 15 min") and the
+    pickup then dropoff, each as a time line followed by the address.
+    """
+    m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*\|\s*(\d+)\s*min", text, re.I)
+    if not m:
+        return None
+    dist = float(m.group(1)) / (KM_PER_MI if m.group(2).lower().startswith("k") else 1)
+    lines = text.splitlines()
+    stops = [lines[i + 1] for i, l in enumerate(lines[:-1])
+             if re.fullmatch(r"\d{1,2}:\d{2}\s*(AM|PM)?", l, re.I) and "," in lines[i + 1]]
+    if len(stops) < 2:
+        return None
+    a, b = area(stops[0]), area(stops[-1])
+    if not a and not b:
+        return None
+    a, b = a or (b[1], b[1], b[2]), b or (a[1], a[1], a[2])  # a bare place name ("Terminal 2") -> the other end's city
+    return {"month": when.strftime("%b %Y").lower(), "from": a[0], "to": b[0], "city": a[1],
+            "country": a[2], "miles": round(dist, 1), "minutes": int(m.group(3)),
+            "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}  # date only: no ride times in the public file
+
+
+def fetch(cfg, since):
+    """Yield (message_id, datetime, text) for Uber trip receipts newer than `since`."""
+    box = imaplib.IMAP4_SSL("imap.gmail.com")
+    box.login(cfg["user"], cfg["app_password"])
+    box.select('"[Gmail]/All Mail"', readonly=True)
+    _, ids = box.search(None, "FROM", '"uber.com"', "SINCE", since.strftime("%d-%b-%Y"))
+    for num in ids[0].split():
+        _, data = box.fetch(num, "(RFC822)")
+        msg = email.message_from_bytes(data[0][1])
+        when = email.utils.parsedate_to_datetime(msg["Date"])
+        yield msg["Message-ID"], when, text_of(msg)
+    box.logout()
+
+
+def add(state, ride):
+    t = state["totals"]
+    t["rides"] += 1
+    t["miles"] = round(t["miles"] + ride["miles"], 1)
+    t["minutes"] += ride["minutes"]
+    t["airport"] += ride["airport"]
+    t["longest"] = max(t["longest"], ride["miles"])
+    for key, val in (("cities", ride["city"]), ("countries", ride["country"])):
+        if val not in t[key]:
+            t[key].append(val)
+    # newest first; the stable sort keeps a same-day ride added later ahead of earlier ones
+    state["recent"] = sorted([ride] + state["recent"], key=lambda r: r["at"], reverse=True)[:RECENT_KEPT]
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout
+
+
+def main(dry):
+    cfg = json.loads(CONFIG.read_text())
+    seen = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
+    if not dry:
+        git("pull", "--rebase", "-q")
+    state = json.loads(OUT.read_text())
+    since = datetime.fromisoformat(state["updated"]) - timedelta(days=2)  # overlap; seen.json stops double counting
+    added = []
+    for mid, when, text in fetch(cfg, since):
+        if mid in seen:
+            continue
+        ride = parse_receipt(text, when)
+        if ride is None:
+            continue  # promos, codes, Eats orders
+        added.append(ride)
+        if dry:
+            print(ride)
+            continue
+        add(state, ride)
+        seen.add(mid)
+    if dry or not added:
+        print(f"{len(added)} new ride(s)" + (" (dry run, nothing written)" if dry else ""))
+        return
+    state["updated"] = datetime.now(timezone.utc).date().isoformat()
+    OUT.write_text(json.dumps(state, indent=1) + "\n")
+    git("add", str(OUT))
+    git("commit", "-q", "-m", f"Uber feed: {len(added)} new ride(s)")
+    git("push", "-q")
+    SEEN.write_text(json.dumps(sorted(seen)))
+    print(f"pushed {len(added)} new ride(s)")
+
+
+def selftest():
+    assert area("XRM5+5FC, Ashirvad Nagar, RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India") == ("uttara nagar", "nashik", "india")
+    assert area("Shop No 10, Panchavati Karanja Rd, near x, Ramkund, Panchavati, Nashik, Maharashtra 422003, India")[0] == "panchavati"
+    # street right before the city -> fall back to the city, never the street
+    assert area("1600 Guadalupe St, Austin, TX 78701, US") == ("austin", "austin", "united states")
+    assert area("2900 E Martin Luther King Jr Blvd, Austin, TX 78702, US")[0] == "austin"
+    assert area("3600 Presidential Blvd, Austin-Bergstrom International Airport, Austin, TX 78719, US")[0] == "austin-bergstrom international airport"
+    when = datetime(2026, 12, 7, 11, 51, tzinfo=timezone.utc)
+    text = "Total ₹120.00\nUber Auto\n5.20 kilometers | 15 min\n11:51 AM\n421/1/67, Sita Gufaa Rd, Karanja, Naikwadipura, Nashik, Maharashtra 422003, India\n12:06 PM\nXRM5+5FC, Ashirvad Nagar, RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India"
+    r = parse_receipt(text, when)
+    assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
+    assert parse_receipt("Your code is 5007", when) is None
+    state = {"totals": {"rides": 0, "miles": 0, "minutes": 0, "airport": 0, "longest": 0, "cities": [], "countries": []}, "recent": []}
+    add(state, r)
+    assert state["totals"]["rides"] == 1 and state["totals"]["cities"] == ["nashik"] and state["recent"][0]["to"] == "uttara nagar"
+    print("ok")
+
+
+if __name__ == "__main__":
+    if "--test" in sys.argv:
+        selftest()
+    else:
+        main("--dry-run" in sys.argv)

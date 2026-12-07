@@ -37,11 +37,7 @@
     <h2 class="board-head">on the ground · uber</h2>
     <div class="board" id="groundBoard"></div>
     <h2 class="board-head">most recent rides</h2>
-    <ul class="recent-rides">
-      <li><span class="when">dec 2026</span><span>panchavati <span class="dim">→</span> uttara nagar</span><span class="dim">nashik</span><span>3.2 mi</span><span class="dim">15 min</span></li>
-      <li><span class="when">dec 2026</span><span>uttara nagar <span class="dim">→</span> panchavati</span><span class="dim">nashik</span><span>3.0 mi</span><span class="dim">12 min</span></li>
-      <li><span class="when">dec 2026</span><span>hirve nagar <span class="dim">→</span> uttara nagar</span><span class="dim">nashik</span><span>1.8 mi</span><span class="dim">11 min</span></li>
-    </ul>
+    <ul class="recent-rides" id="recentRides"></ul>
   </main>
 
 
@@ -246,9 +242,20 @@
     board.title = countries.join(", ");
     flipBoard(board, [["cities", cities.length], ["countries", countries.length], ["flights", flights.length],
                       ["airports", codes.length], ["miles", totalMiles.toLocaleString()]]);
-    // completed uber rides, totals only, from uber's "download your data" export (Dec 2026); never commit the export itself
-    flipBoard(document.getElementById("groundBoard"), [["rides", 71], ["miles", 713], ["cities", 16], ["countries", 5],
-                      ["hours", 27], ["airport runs", 19], ["longest (mi)", 112]]);
+    // uber: totals + last rides, kept current by scripts/uber_feed.py on pi3 (neighbourhoods only, no addresses)
+    fetch("data/uber.json", { cache: "no-cache" }).then(r => r.json()).then(u => {
+      const t = u.totals;
+      flipBoard(document.getElementById("groundBoard"), [["rides", t.rides], ["miles", Math.round(t.miles)],
+        ["cities", t.cities.length], ["countries", t.countries.length], ["hours", Math.round(t.minutes / 60)],
+        ["airport runs", t.airport], ["longest (mi)", Math.round(t.longest)]]);
+      const list = document.getElementById("recentRides");
+      u.recent.forEach(r => {
+        const li = document.createElement("li");
+        [[r.month, "when"], [`${r.from} → ${r.to}`], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"]]
+          .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
+        list.append(li);
+      });
+    });
     function flipBoard(board, stats) { stats.forEach(([label, value], s) => {
       const box = document.createElement("div");
       box.className = "flap-stat";

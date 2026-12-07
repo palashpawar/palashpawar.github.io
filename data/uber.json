@@ -1,0 +1,70 @@
+{
+ "updated": "2026-12-07",
+ "totals": {
+  "rides": 71,
+  "miles": 712.6,
+  "minutes": 1617,
+  "airport": 19,
+  "longest": 111.6,
+  "cities": [
+   "houston",
+   "upstate ny",
+   "toronto",
+   "niagara region",
+   "pune",
+   "dallas",
+   "austin",
+   "chicago",
+   "kansas city",
+   "new jersey",
+   "new york city",
+   "paris",
+   "barcelona",
+   "madrid",
+   "mumbai",
+   "nashik"
+  ],
+  "countries": [
+   "united states",
+   "canada",
+   "india",
+   "spain",
+   "france"
+  ]
+ },
+ "recent": [
+  {
+   "month": "dec 2026",
+   "from": "panchavati",
+   "to": "uttara nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 3.2,
+   "minutes": 15,
+   "airport": false,
+   "at": "2026-12-07"
+  },
+  {
+   "month": "dec 2026",
+   "from": "uttara nagar",
+   "to": "panchavati",
+   "city": "nashik",
+   "country": "india",
+   "miles": 3.0,
+   "minutes": 12,
+   "airport": false,
+   "at": "2026-12-07"
+  },
+  {
+   "month": "dec 2026",
+   "from": "hirve nagar",
+   "to": "uttara nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 1.8,
+   "minutes": 11,
+   "airport": false,
+   "at": "2026-12-06"
+  }
+ ]
+}
