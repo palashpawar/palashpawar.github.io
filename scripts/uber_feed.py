@@ -81,16 +81,20 @@ def text_of(msg):
 def parse_receipt(text, when):
     """One ride from a receipt's text, or None when it isn't a completed-trip receipt.
 
-    Receipts list the distance and duration ("3.23 kilometers | 15 min") and the
-    pickup then dropoff, each as a time line followed by the address.
+    Under "Trip details" a receipt gives the distance and duration ("4.89 kilometers,
+    11 minutes"), then each stop as a time line followed by its address; the stop list
+    is printed twice, so it is cut where the pickup repeats.
     """
-    m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*\|\s*(\d+)\s*min", text, re.I)
+    text = text[text.find("Trip details"):] if "Trip details" in text else text
+    m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*[,|]\s*(\d+)\s*min", text, re.I)
     if not m:
         return None
     dist = float(m.group(1)) / (KM_PER_MI if m.group(2).lower().startswith("k") else 1)
     lines = text.splitlines()
     stops = [lines[i + 1] for i, l in enumerate(lines[:-1])
              if re.fullmatch(r"\d{1,2}:\d{2}\s*(AM|PM)?", l, re.I) and "," in lines[i + 1]]
+    if stops[:1] and stops[0] in stops[1:]:
+        stops = stops[:stops.index(stops[0], 1)]
     if len(stops) < 2:
         return None
     a, b = area(stops[0]), area(stops[-1])
@@ -174,7 +178,10 @@ def selftest():
     assert area("2900 E Martin Luther King Jr Blvd, Austin, TX 78702, US")[0] == "austin"
     assert area("3600 Presidential Blvd, Austin-Bergstrom International Airport, Austin, TX 78719, US")[0] == "austin-bergstrom international airport"
     when = datetime(2026, 12, 7, 11, 51, tzinfo=timezone.utc)
-    text = "Total ₹120.00\nUber Auto\n5.20 kilometers | 15 min\n11:51 AM\n421/1/67, Sita Gufaa Rd, Karanja, Naikwadipura, Nashik, Maharashtra 422003, India\n12:06 PM\nXRM5+5FC, Ashirvad Nagar, RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India"
+    a1 = "421/1/67, Sita Gufaa Rd, Karanja, Naikwadipura, Nashik, Maharashtra 422003, India"
+    b1 = "XRM5+5FC, Ashirvad Nagar, RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India"
+    # layout of a real Dec 2026 receipt: header stop, then "Trip details" with the stops printed twice
+    text = f"Dec 7, 2026\n11:40 AM\nNashik, Maharashtra, India\nTotal\n₹85.58\nTrip details\nAuto\n5.20 kilometers, 15 minutes\nLicense Plate:\nMH00\n11:51 AM\n{a1}\n12:06 PM\n{b1}\n11:51 AM\n{a1}\n12:06 PM\n{b1}\n4.87"
     r = parse_receipt(text, when)
     assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
     assert parse_receipt("Your code is 5007", when) is None
