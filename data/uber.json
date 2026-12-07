@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-07",
  "totals": {
-  "rides": 71,
-  "miles": 712.6,
-  "minutes": 1617,
+  "rides": 72,
+  "miles": 713.2,
+  "minutes": 1623,
   "airport": 19,
   "longest": 111.6,
   "cities": [
@@ -35,6 +35,17 @@
  "recent": [
   {
    "month": "dec 2026",
+   "from": "nashik",
+   "to": "uttara nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 0.6,
+   "minutes": 6,
+   "airport": false,
+   "at": "2026-12-07"
+  },
+  {
+   "month": "dec 2026",
    "from": "panchavati",
    "to": "uttara nagar",
    "city": "nashik",
@@ -54,17 +65,6 @@
    "minutes": 12,
    "airport": false,
    "at": "2026-12-07"
-  },
-  {
-   "month": "dec 2026",
-   "from": "hirve nagar",
-   "to": "uttara nagar",
-   "city": "nashik",
-   "country": "india",
-   "miles": 1.8,
-   "minutes": 11,
-   "airport": false,
-   "at": "2026-12-06"
   }
  ]
 }
