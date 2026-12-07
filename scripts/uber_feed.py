@@ -89,6 +89,8 @@ def parse_receipt(text, when):
     m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*[,|]\s*(\d+)\s*min", text, re.I)
     if not m:
         return None
+    if float(m.group(1)) < 0.2:
+        return None  # zero-distance receipts are cancellation fees, not rides
     dist = float(m.group(1)) / (KM_PER_MI if m.group(2).lower().startswith("k") else 1)
     lines = text.splitlines()
     stops = [lines[i + 1] for i, l in enumerate(lines[:-1])
@@ -158,16 +160,17 @@ def main(dry):
             continue
         add(state, ride)
         seen.add(mid)
-    if dry or not added:
-        print(f"{len(added)} new ride(s)" + (" (dry run, nothing written)" if dry else ""))
+    if dry:
+        print(f"{len(added)} new ride(s) (dry run, nothing written)")
         return
-    state["updated"] = datetime.now(timezone.utc).date().isoformat()
-    OUT.write_text(json.dumps(state, indent=1) + "\n")
-    git("add", str(OUT))
-    git("commit", "-q", "-m", f"Uber feed: {len(added)} new ride(s)")
-    git("push", "-q")
-    SEEN.write_text(json.dumps(sorted(seen)))
-    print(f"pushed {len(added)} new ride(s)")
+    if added:
+        state["updated"] = datetime.now(timezone.utc).date().isoformat()
+        OUT.write_text(json.dumps(state, indent=1) + "\n")
+        git("add", str(OUT))
+        git("commit", "-q", "-m", f"Uber feed: {len(added)} new ride(s)")
+        SEEN.write_text(json.dumps(sorted(seen)))  # counted once committed, even if the push below fails
+    git("push", "-q")  # also retries a commit an earlier failed push left behind
+    print(f"{len(added)} new ride(s)")
 
 
 def selftest():
@@ -185,6 +188,7 @@ def selftest():
     r = parse_receipt(text, when)
     assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
     assert parse_receipt("Your code is 5007", when) is None
+    assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
     state = {"totals": {"rides": 0, "miles": 0, "minutes": 0, "airport": 0, "longest": 0, "cities": [], "countries": []}, "recent": []}
     add(state, r)
     assert state["totals"]["rides"] == 1 and state["totals"]["cities"] == ["nashik"] and state["recent"][0]["to"] == "uttara nagar"
