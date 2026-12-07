@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612021400"/>
+  <link rel="stylesheet" href="style.css?v=202612071200"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -34,6 +34,8 @@
       <div class="airline-legend" id="airlineLegend"></div>
     </div>
     <p class="dotmap-note">hover or tap a route or airport</p>
+    <h2 class="board-head">on the ground · uber</h2>
+    <div class="board" id="groundBoard"></div>
   </main>
 
 
@@ -236,9 +238,12 @@
     // ---- departure board: each character flips through random ones before settling ----
     const board = document.getElementById("board");
     board.title = countries.join(", ");
-    const stats = [["cities", cities.length], ["countries", countries.length], ["flights", flights.length],
-                   ["airports", codes.length], ["miles", totalMiles.toLocaleString()]];
-    stats.forEach(([label, value], s) => {
+    flipBoard(board, [["cities", cities.length], ["countries", countries.length], ["flights", flights.length],
+                      ["airports", codes.length], ["miles", totalMiles.toLocaleString()]]);
+    // completed uber rides, totals only, from uber's "download your data" export (Dec 2026); never commit the export itself
+    flipBoard(document.getElementById("groundBoard"), [["rides", 71], ["miles", 713], ["cities", 16], ["countries", 5],
+                      ["hours", 27], ["airport runs", 19], ["longest (mi)", 112]]);
+    function flipBoard(board, stats) { stats.forEach(([label, value], s) => {
       const box = document.createElement("div");
       box.className = "flap-stat";
       box.innerHTML = `<span class="flap-label">${label}</span><span class="flap-cells" aria-label="${value} ${label}"></span>`;
@@ -257,7 +262,7 @@
         }, 55);
       });
       board.append(box);
-    });
+    }); }
 
     // ---- legend: airlines flown, most-flown first ----
     const flownBy = {};
