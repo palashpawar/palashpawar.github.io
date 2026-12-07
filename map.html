@@ -34,7 +34,7 @@
       <div class="airline-legend" id="airlineLegend"></div>
     </div>
     <p class="dotmap-note">hover or tap a route or airport</p>
-    <h2 class="board-head">on the ground · uber</h2>
+    <h2 class="board-head">on the ground · uber + lime</h2>
     <div class="board" id="groundBoard"></div>
     <h2 class="board-head">most recent rides</h2>
     <ul class="recent-rides" id="recentRides"></ul>
@@ -245,7 +245,7 @@
     // uber: totals + last rides, kept current by scripts/uber_feed.py on pi3 (neighbourhoods only, no addresses)
     fetch("data/uber.json", { cache: "no-cache" }).then(r => r.json()).then(u => {
       const t = u.totals;
-      flipBoard(document.getElementById("groundBoard"), [["rides", t.rides], ["miles", Math.round(t.miles)],
+      flipBoard(document.getElementById("groundBoard"), [["rides", t.rides], ["scooters", t.scooters || 0], ["miles", Math.round(t.miles)],
         ["cities", t.cities.length], ["countries", t.countries.length], ["hours", Math.round(t.minutes / 60)],
         ["airport runs", t.airport], ["longest (mi)", Math.round(t.longest)]]);
       const list = document.getElementById("recentRides");

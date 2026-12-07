@@ -30,7 +30,9 @@
    "india",
    "spain",
    "france"
-  ]
+  ],
+  "scooters": 2,
+  "scooter_minutes": 12
  },
  "recent": [
   {

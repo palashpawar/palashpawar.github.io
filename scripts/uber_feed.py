@@ -111,12 +111,21 @@ def parse_receipt(text, when):
             "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}  # date only: no ride times in the public file
 
 
-def fetch(cfg, since):
-    """Yield (message_id, datetime, text) for Uber trip receipts newer than `since`."""
+def parse_lime(text):
+    """Minutes of a Lime scooter ride from its receipt ("Riding - $0.54/min (8 min)"), else None.
+    Lime receipts carry no distance or location, so scooters are only counted."""
+    if "riding with Lime" not in text:
+        return None
+    m = re.search(r"Riding\b.*?\((\d+) min\)", text)
+    return int(m.group(1)) if m else None
+
+
+def fetch(cfg, since, sender="uber.com"):
+    """Yield (message_id, datetime, text) for emails from `sender` newer than `since`."""
     box = imaplib.IMAP4_SSL("imap.gmail.com")
     box.login(cfg["user"], cfg["app_password"])
     box.select('"[Gmail]/All Mail"', readonly=True)
-    _, ids = box.search(None, "FROM", '"uber.com"', "SINCE", since.strftime("%d-%b-%Y"))
+    _, ids = box.search(None, "FROM", f'"{sender}"', "SINCE", since.strftime("%d-%b-%Y"))
     for num in ids[0].split():
         _, data = box.fetch(num, "(RFC822)")
         msg = email.message_from_bytes(data[0][1])
@@ -163,6 +172,17 @@ def main(dry):
             continue
         add(state, ride)
         seen.add(mid)
+    for mid, when, text in fetch(cfg, since, "li.me"):
+        minutes = parse_lime(text)
+        if mid in seen or minutes is None:
+            continue
+        added.append({"scooter_minutes": minutes})
+        if dry:
+            print("scooter ride,", minutes, "min")
+            continue
+        state["totals"]["scooters"] = state["totals"].get("scooters", 0) + 1
+        state["totals"]["scooter_minutes"] = state["totals"].get("scooter_minutes", 0) + minutes
+        seen.add(mid)
     if dry:
         print(f"{len(added)} new ride(s) (dry run, nothing written)")
         return
@@ -192,6 +212,8 @@ def selftest():
     assert r["at"] == "2026-12-07", r  # the receipt's local date wins
     assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
     assert parse_receipt("Your code is 5007", when) is None
+    assert parse_lime("Thank you for riding with Lime.\nSummary\nStart Fee\n$1.00\nRiding - $0.54/min (8 min)\n$4.32") == 8
+    assert parse_lime("Welcome to Lime!") is None
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
     state = {"totals": {"rides": 0, "miles": 0, "minutes": 0, "airport": 0, "longest": 0, "cities": [], "countries": []}, "recent": []}
     add(state, r)
