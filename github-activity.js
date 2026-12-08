@@ -84,21 +84,27 @@
   }
 
   // repos as list rows like the projects page: name ↗, language · last push, description
+  // private org repo: the public API can't see it, so it's pinned by hand (no link, no push time)
+  const PINNED = [{ name: "football-scout-v2", description: "google x bevo lab: ai football scouting for ut",
+                    language: "Python", color: "#3572A5" }];
+
   function drawRepos(repos) {
-    document.getElementById("ghRepos").replaceChildren(...repos.slice(0, 8).map(r => {
+    document.getElementById("ghRepos").replaceChildren(...PINNED.concat(repos).slice(0, 8).map(r => {
       const row = el("div", "item");
       const top = el("div", "sport-top");
-      const a = el("a", null, r.name.toLowerCase());
-      a.href = r.url;
-      a.target = "_blank";
-      a.rel = "noopener";
+      const a = el(r.url ? "a" : "span", null, r.name.toLowerCase());
+      if (r.url) {
+        a.href = r.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
       const meta = el("span", "when");
       if (r.language) {
         const dot = el("span", "gh-lang-dot");
         dot.style.background = r.color || "#888";
         meta.append(dot, `${r.language.toLowerCase()} · `);
       }
-      meta.append(timeAgo(r.pushedAt));
+      meta.append(r.pushedAt ? timeAgo(r.pushedAt) : "private");
       top.append(a, meta);
       row.append(top, el("p", null, (r.description || "no description").trim().toLowerCase()));
       return row;
