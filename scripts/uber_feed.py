@@ -123,6 +123,37 @@ def parse_lime(text):
     return int(m.group(1)) if m else None
 
 
+def parse_lyft(text, when):
+    """One ride (or scooter ride) from a Lyft receipt, else None.
+
+    Car receipts give "fare (0.61mi, 3m 29s)" and "Pickup 11:46 PM" / "Drop-off ..." lines
+    each followed by the address; scooter receipts give "$0.65 per min (3 min)". Daily
+    recaps ("recap of your day's rides") repeat rides already emailed one by one, so skip them.
+    """
+    if "recap of your day" in text:
+        return None
+    d = re.search(r"([A-Z]+ \d{1,2}, \d{4})", text)  # receipt's local date, "DECEMBER 2, 2026"
+    if d:
+        when = datetime.strptime(d.group(1).title(), "%B %d, %Y")
+    s = re.search(r"per min \((\d+) min\)", text)
+    if s and "Scooter ride" in text:
+        return {"scooter": True, "minutes": int(s.group(1)), "at": when.date().isoformat()}
+    m = re.search(r"fare \(([\d.]+)mi, (?:(\d+)h )?(\d+)m", text)
+    if not m or float(m.group(1)) < 0.2:
+        return None  # cancellation fees, promos
+    lines = text.splitlines()
+    stops = [lines[i + 1] for i, l in enumerate(lines[:-1]) if re.match(r"(Pickup|Drop-off) \d", l)]
+    if len(stops) < 2:
+        return None
+    # shortcut: Lyft car receipts omit the country, assumed US; fix if a Canada ride shows up
+    a, b = (area(x if re.search(r",\s*(US|United States)$", x) else x + ", US") for x in (stops[0], stops[-1]))
+    if not a or not b:
+        return None
+    return {"month": when.strftime("%b %Y").lower(), "from": a[0], "to": b[0], "city": a[1],
+            "country": a[2], "miles": round(float(m.group(1)), 1), "minutes": int(m.group(2) or 0) * 60 + int(m.group(3)),
+            "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}
+
+
 def fetch(cfg, since, sender="uber.com"):
     """Yield (message_id, datetime, text) for emails from `sender` newer than `since`."""
     box = imaplib.IMAP4_SSL("imap.gmail.com")
@@ -169,21 +200,22 @@ def main(dry):
     state = json.loads(OUT.read_text())
     since = datetime.fromisoformat(state["updated"]) - timedelta(days=2)  # overlap; seen.json stops double counting
     added = []
-    for mid, when, text in fetch(cfg, since):
-        if mid in seen:
-            continue
-        ride = parse_receipt(text, when)
-        if ride is None:
-            continue  # promos, codes, Eats orders
-        added.append(ride)
-        if dry:
-            print(ride)
-            continue
-        if ride.get("scooter"):
-            add_scooter(state, ride["minutes"])
-        else:
-            add(state, ride)
-        seen.add(mid)
+    for sender, parse in (("uber.com", parse_receipt), ("lyftmail.com", parse_lyft)):
+        for mid, when, text in fetch(cfg, since, sender):
+            if mid in seen:
+                continue
+            ride = parse(text, when)
+            if ride is None:
+                continue  # promos, codes, Eats orders
+            added.append(ride)
+            if dry:
+                print(ride)
+                continue
+            if ride.get("scooter"):
+                add_scooter(state, ride["minutes"])
+            else:
+                add(state, ride)
+            seen.add(mid)
     for mid, when, text in fetch(cfg, since, "li.me"):
         minutes = parse_lime(text)
         if mid in seen or minutes is None:
@@ -228,6 +260,12 @@ def selftest():
     assert parse_lime("Thank you for riding with Lime.\nSummary\nStart Fee\n$1.00\nRiding - $0.54/min (8 min)\n$4.32") == 8
     assert parse_lime("Welcome to Lime!") is None
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
+    car = "Lyft\nYOUR RIDE TO 1 X ST ON DECEMBER 2, 2026 AT 11:46 PM\nStandard fare (0.61mi, 3m 29s)\n$6.76\nYour trip\nPickup 11:46 PM\n101 E 21st St, Austin, TX\nDrop-off 11:50 PM\n3600 Presidential Blvd, Austin-Bergstrom International Airport, Austin, TX"
+    l = parse_lyft(car, when)
+    assert l["at"] == "2026-12-02" and l["from"] == "austin" and l["country"] == "united states" and l["minutes"] == 3 and l["airport"], l
+    sc = "Lyft\nDECEMBER 1, 2026\nAT\nScooter ride total: $3.19\nUnlock fee\n$1.00\n$0.65 per min (3 min)\n$1.95"
+    assert parse_lyft(sc, when) == {"scooter": True, "minutes": 3, "at": "2026-12-01"}
+    assert parse_lyft("Here is a recap of your day's rides\n" + sc, when) is None
     state = {"totals": {"rides": 0, "miles": 0, "minutes": 0, "airport": 0, "longest": 0, "cities": [], "countries": []}, "recent": []}
     add(state, r)
     assert state["totals"]["rides"] == 1 and state["totals"]["cities"] == ["nashik"] and state["recent"][0]["to"] == "uttara nagar"
