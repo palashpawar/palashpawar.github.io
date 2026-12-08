@@ -85,7 +85,7 @@
 
   // repos as list rows like the projects page: name ↗, language · last push, description
   // private org repo: the public API can't see it, so it's pinned by hand (no link, no push time)
-  const PINNED = [{ name: "football-scout-v2", description: "google x bevo lab: ai football scouting for ut",
+  const PINNED = [{ name: "football-scout-v2", description: "google x bevo lab",
                     language: "Python", color: "#3572A5" }];
 
   function drawRepos(repos) {
