@@ -1,10 +1,10 @@
 {
  "updated": "2026-12-07",
  "totals": {
-  "rides": 72,
-  "miles": 713.2,
-  "minutes": 1623,
-  "airport": 19,
+  "rides": 106,
+  "miles": 819.8,
+  "minutes": 1993,
+  "airport": 22,
   "longest": 111.6,
   "cities": [
    "houston",
@@ -22,7 +22,10 @@
    "barcelona",
    "madrid",
    "mumbai",
-   "nashik"
+   "nashik",
+   "spring",
+   "san antonio",
+   "conroe"
   ],
   "countries": [
    "united states",
