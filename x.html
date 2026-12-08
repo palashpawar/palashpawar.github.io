@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>X - Palash Pawar</title>
+  <meta name="description" content="Statistics & Data Science at UT Austin. Machine learning, quant finance and sports analytics projects."/>
+  <!-- link preview (LinkedIn, iMessage, Slack, X) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Palash Pawar"/>
+  <meta property="og:title" content="X — Palash Pawar"/>
+  <meta property="og:description" content="Statistics & Data Science at UT Austin. Machine learning, quant finance and sports analytics projects."/>
+  <meta property="og:url" content="https://palashpawar.github.io/x.html"/>
+  <meta property="og:image" content="https://palashpawar.github.io/img/og-card.png?v=7"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://palashpawar.github.io/img/og-card.png?v=7"/>
+  <!-- site icon -->
+  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml"/>
+  <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=202612081720"/>
+  <script src="theme.js?v=202611262000"></script>
+</head>
+<body>
+  <main class="page x-page">
+    <a class="back" href="index.html">home</a>
+    <h1>x activity</h1>
+    <h2 class="gh-sub">recent posts · <a href="https://x.com/palashpawar7" target="_blank" rel="noopener">@palashpawar7 ↗</a></h2>
+    <!-- posts from data/x.json (scripts/add_x_post.py); drawn in the site's style, not X's embed cards -->
+    <div id="xPosts"></div>
+  </main>
+
+  <script>
+  fetch("data/x.json", { cache: "no-cache" }).then(r => r.json()).then(({ posts }) => {
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    document.getElementById("xPosts").replaceChildren(...posts.map(p => {
+      const row = el("div", "item x-post");
+      const top = el("div", "sport-top");
+      const a = el("a", null, new Date(p.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).replace(",", "").toLowerCase());
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      top.append(a);
+      // bare links in the text ("example.com/page") become anchors
+      const para = el("p");
+      p.text.toLowerCase().split(/(\b[\w-]+(?:\.[\w-]+)+\/?[^\s]*)/).forEach((part, i) => {
+        if (i % 2 === 0) return para.append(part);
+        const l = el("a", null, part); l.href = "https://" + part; l.target = "_blank"; l.rel = "noopener"; para.append(l);
+      });
+      row.append(top, para);
+      const media = el("div", "x-media");
+      (p.media || []).forEach(src => {
+        const m = el(src.endsWith(".mp4") ? "video" : "img");
+        m.src = src;
+        if (m.tagName === "VIDEO") Object.assign(m, { muted: true, loop: true, autoplay: true, playsInline: true, controls: true });
+        else { m.alt = p.text; m.loading = "lazy"; }
+        media.append(m);
+      });
+      if (media.children.length) row.append(media);
+      return row;
+    }));
+  });
+  </script>
+</body>
+</html>

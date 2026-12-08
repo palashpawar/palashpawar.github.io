@@ -1,0 +1,43 @@
+{
+ "posts": [
+  {
+   "url": "https://x.com/palashpawar7/status/2130022496841961560",
+   "date": "2026-12-07",
+   "text": "22 teams were in the projected @CFBPlayoff bracket at some point this season. Only 3 never left. #CFB #CFBPlayoff",
+   "media": [
+    "img/x/kalshi-cfp-season.mp4",
+    "img/x/kalshi-cfp-odds-vs-epa.png"
+   ]
+  },
+  {
+   "url": "https://x.com/palashpawar7/status/2128201025538699319",
+   "date": "2026-12-02",
+   "text": "Adding UT Austin to the list, check it out! ut-austin-simulator.vercel.app"
+  },
+  {
+   "url": "https://x.com/palashpawar7/status/2114926167795073039",
+   "date": "2026-10-27",
+   "text": "Excited to be selected as one of 20 winners of @coinbase’s Insights to Impact analytical challenge! Thanks to the Coinbase team for the opportunity! gem.com/lp/coinbase/insights-to-impact-bounty-2026"
+  },
+  {
+   "url": "https://x.com/palashpawar7/status/2113698140176187575",
+   "date": "2026-10-23",
+   "text": "\"Football is the star of the show at UT, so we’ll start there, and then expand to other sports, we’ll have dozens and dozens of models for all the teams.\" – @KirkGoldsberry @TexasLonghorns - cloud.google.com/transform/bevo-lab-u-texas-best-sports-analytics-gen-ai"
+  },
+  {
+   "url": "https://x.com/palashpawar7/status/2111653983278285080",
+   "date": "2026-10-18",
+   "text": "We got 1st Place at the @jpmorgan Data for Good Hackathon!\n\nOur team partnered with @TheNBPA to build CourtSide, analyzing 60K+ NBA team-games to explore how travel and scheduling impact performance and fairness.\n\nCheck out our project here: palashpawar.github.io/courtside"
+  },
+  {
+   "url": "https://x.com/palashpawar7/status/2110255087658684448",
+   "date": "2026-10-14",
+   "text": "Check out biocatalyst: a project I built to track biotech trial readouts and FDA dates, flagging financing risk and volatility setups.\n\nPython + DuckDB, powered by SEC, trial, and market data. Backtested 5,379 observations across 338 tickers. biocatalyst-iota.vercel.app"
+  },
+  {
+   "url": "https://x.com/palashpawar7/status/2110251205960077518",
+   "date": "2026-10-14",
+   "text": "hello world"
+  }
+ ]
+}
