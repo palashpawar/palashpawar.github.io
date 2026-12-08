@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "totals": {
-  "rides": 106,
-  "miles": 819.8,
-  "minutes": 1993,
+  "rides": 107,
+  "miles": 821.5,
+  "minutes": 2004,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -40,6 +40,17 @@
  "recent": [
   {
    "month": "dec 2026",
+   "from": "uttara nagar",
+   "to": "general vaidya nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 1.7,
+   "minutes": 11,
+   "airport": false,
+   "at": "2026-12-08"
+  },
+  {
+   "month": "dec 2026",
    "from": "nashik",
    "to": "uttara nagar",
    "city": "nashik",
@@ -57,17 +68,6 @@
    "country": "india",
    "miles": 3.2,
    "minutes": 15,
-   "airport": false,
-   "at": "2026-12-07"
-  },
-  {
-   "month": "dec 2026",
-   "from": "uttara nagar",
-   "to": "panchavati",
-   "city": "nashik",
-   "country": "india",
-   "miles": 3.0,
-   "minutes": 12,
    "airport": false,
    "at": "2026-12-07"
   }
