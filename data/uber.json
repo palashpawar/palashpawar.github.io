@@ -48,7 +48,9 @@
    "miles": 1.8,
    "minutes": 8,
    "airport": false,
-   "at": "2026-12-09"
+   "at": "2026-12-09",
+   "usd": 0.99,
+   "local": "\u20b988.48"
   },
   {
    "month": "dec 2026",
