@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612091400"/>
+  <link rel="stylesheet" href="style.css?v=202612091500"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -243,7 +243,10 @@
     flipBoard(board, [["cities", cities.length], ["countries", countries.length], ["flights", flights.length],
                       ["airports", codes.length], ["miles", totalMiles.toLocaleString()]]);
     // uber: totals + last rides, kept current by scripts/uber_feed.py on pi3 (neighbourhoods only, no addresses)
-    fetch("data/uber.json", { cache: "no-cache" }).then(r => r.json()).then(u => {
+    // data/cars.json: hand-written make/model per ride, keyed "<date> <from> → <to>" as shown in the list,
+    // e.g. {"2026-12-09 general vaidya nagar → uttara nagar": "bajaj re"}; falls back to the ride type
+    const cars = fetch("data/cars.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    Promise.all([fetch("data/uber.json", { cache: "no-cache" }).then(r => r.json()), cars]).then(([u, cars]) => {
       const t = u.totals;
       flipBoard(document.getElementById("groundBoard"), [["rides", t.rides], ["scooters", t.scooters || 0], ["miles", Math.round(t.miles)],
         ["cities", t.cities.length], ["countries", t.countries.length], ["hours", Math.round(t.minutes / 60)],
@@ -253,7 +256,7 @@
         const li = document.createElement("li");
         const [y, m, d] = r.at.split("-").map(Number);  // "2026-12-07" -> "dec 7 2026", no timezone shift
         const day = `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
-        [[day, "when"], [`${r.from} → ${r.to}`], [r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
+        [[day, "when"], [`${r.from} → ${r.to}`], [cars[`${r.at} ${r.from} → ${r.to}`] || r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         list.append(li);
       });
