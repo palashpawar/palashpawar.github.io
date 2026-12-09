@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-09",
  "totals": {
-  "rides": 109,
-  "miles": 825.6,
-  "minutes": 2028,
+  "rides": 110,
+  "miles": 827.9,
+  "minutes": 2040,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -40,6 +40,17 @@
  "recent": [
   {
    "month": "dec 2026",
+   "from": "parijat nagar",
+   "to": "panchasheel nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 2.3,
+   "minutes": 12,
+   "airport": false,
+   "at": "2026-12-09"
+  },
+  {
+   "month": "dec 2026",
    "from": "general vaidya nagar",
    "to": "parijat nagar",
    "city": "nashik",
@@ -59,17 +70,6 @@
    "minutes": 12,
    "airport": false,
    "at": "2026-12-09"
-  },
-  {
-   "month": "dec 2026",
-   "from": "uttara nagar",
-   "to": "general vaidya nagar",
-   "city": "nashik",
-   "country": "india",
-   "miles": 1.7,
-   "minutes": 11,
-   "airport": false,
-   "at": "2026-12-08"
   }
  ]
 }
