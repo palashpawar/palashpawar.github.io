@@ -247,7 +247,7 @@
       const t = u.totals;
       flipBoard(document.getElementById("groundBoard"), [["rides", t.rides], ["scooters", t.scooters || 0], ["miles", Math.round(t.miles)],
         ["cities", t.cities.length], ["countries", t.countries.length], ["hours", Math.round(t.minutes / 60)],
-        ["airport runs", t.airport], ["longest (mi)", Math.round(t.longest)], ["spent ($)", Math.round(t.spent || 0)]]);
+        ["longest (mi)", Math.round(t.longest)], ["spent ($)", Math.round(t.spent || 0)]]);
       const list = document.getElementById("recentRides");
       u.recent.forEach(r => {
         const li = document.createElement("li");
