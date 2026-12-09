@@ -50,7 +50,8 @@
    "airport": false,
    "at": "2026-12-09",
    "usd": 0.99,
-   "local": "\u20b988.48"
+   "local": "\u20b988.48",
+   "vehicle": "auto"
   },
   {
    "month": "dec 2026",
@@ -63,7 +64,8 @@
    "airport": false,
    "at": "2026-12-09",
    "usd": 0.54,
-   "local": "\u20b948.22"
+   "local": "\u20b948.22",
+   "vehicle": "auto"
   },
   {
    "month": "dec 2026",
@@ -76,7 +78,8 @@
    "airport": false,
    "at": "2026-12-09",
    "usd": 0.96,
-   "local": "\u20b985.33"
+   "local": "\u20b985.33",
+   "vehicle": "auto"
   }
  ]
 }

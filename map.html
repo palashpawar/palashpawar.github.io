@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612091300"/>
+  <link rel="stylesheet" href="style.css?v=202612091400"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -253,7 +253,7 @@
         const li = document.createElement("li");
         const [y, m, d] = r.at.split("-").map(Number);  // "2026-12-07" -> "dec 7 2026", no timezone shift
         const day = `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
-        [[day, "when"], [`${r.from} → ${r.to}`], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
+        [[day, "when"], [`${r.from} → ${r.to}`], [r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         list.append(li);
       });

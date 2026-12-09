@@ -112,7 +112,7 @@ def parse_receipt(text, when):
         return None
     a, b = a or (b[1], b[1], b[2]), b or (a[1], a[1], a[2])  # a bare place name ("Terminal 2") -> the other end's city
     return {"month": when.strftime("%b %Y").lower(), "from": a[0], "to": b[0], "city": a[1],
-            "country": a[2], "miles": round(dist, 1), "minutes": int(m.group(3)),
+            "country": a[2], "miles": round(dist, 1), "minutes": int(m.group(3)), "vehicle": product.lower(),
             "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}  # date only: no ride times in the public file
 
 
@@ -170,8 +170,8 @@ def parse_lyft(text, when):
     s = re.search(r"per min \((\d+) min\)", text)
     if s and "Scooter ride" in text:
         return {"scooter": True, "minutes": int(s.group(1)), "at": when.date().isoformat()}
-    m = re.search(r"fare \(([\d.]+)mi, (?:(\d+)h )?(\d+)m", text)
-    if not m or float(m.group(1)) < 0.2:
+    m = re.search(r"([^\n]*?) fare \(([\d.]+)mi, (?:(\d+)h )?(\d+)m", text)
+    if not m or float(m.group(2)) < 0.2:
         return None  # cancellation fees, promos
     lines = text.splitlines()
     stops = [lines[i + 1] for i, l in enumerate(lines[:-1]) if re.match(r"(Pickup|Drop-off) \d", l)]
@@ -182,7 +182,8 @@ def parse_lyft(text, when):
     if not a or not b:
         return None
     return {"month": when.strftime("%b %Y").lower(), "from": a[0], "to": b[0], "city": a[1],
-            "country": a[2], "miles": round(float(m.group(1)), 1), "minutes": int(m.group(2) or 0) * 60 + int(m.group(3)),
+            "country": a[2], "miles": round(float(m.group(2)), 1), "minutes": int(m.group(3) or 0) * 60 + int(m.group(4)),
+            "vehicle": "lyft" if m.group(1) in ("", "Lyft") else "lyft " + m.group(1).lower(),
             "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}
 
 
@@ -292,6 +293,7 @@ def selftest():
     r = parse_receipt(text, datetime(2026, 12, 6, 20, tzinfo=timezone.utc))  # email sent late on the 6th UTC
     assert r["at"] == "2026-12-07", r  # the receipt's local date wins
     assert r["from"] == "naikwadipura" and r["to"] == "uttara nagar" and r["miles"] == 3.2 and r["minutes"] == 15, r
+    assert r["vehicle"] == "auto", r
     assert parse_receipt("Your code is 5007", when) is None
     s = parse_receipt("Nov 2, 2026\n6:39 PM\nAustin, TX, US\nThanks for choosing LIME scooter, Palash\nTrip details\nLime Scooter\n0.00 miles, 2 min\nScooter Number\nXXX\n6:38 PM\n" + "a, b, Austin, TX 78705, US\n6:39 PM\nc, d, Austin, TX 78705, US", when)
     assert s == {"scooter": True, "minutes": 2, "at": "2026-11-02"}, s
@@ -307,6 +309,7 @@ def selftest():
     assert price_usd("Total\n¥500\n") == 0.0  # unknown currency: left out, not guessed
     l = parse_lyft(car, when)
     assert l["at"] == "2026-12-02" and l["from"] == "austin" and l["country"] == "united states" and l["minutes"] == 3 and l["airport"], l
+    assert l["vehicle"] == "lyft standard" and parse_lyft(car.replace("Standard fare", "Lyft fare"), when)["vehicle"] == "lyft", l
     sc = "Lyft\nDECEMBER 1, 2026\nAT\nScooter ride total: $3.19\nUnlock fee\n$1.00\n$0.65 per min (3 min)\n$1.95"
     assert parse_lyft(sc, when) == {"scooter": True, "minutes": 3, "at": "2026-12-01"}
     assert parse_lyft("Here is a recap of your day's rides\n" + sc, when) is None
