@@ -116,8 +116,8 @@ def parse_receipt(text, when):
             "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}  # date only: no ride times in the public file
 
 
-def price_usd(text):
-    """What a receipt charged, in US dollars (0 if no total is found).
+def receipt_total(text):
+    """(currency symbol, amount text) of what a receipt charged, else None.
 
     Uber and Lime print "Total" then the amount; Lyft scooters "Scooter ride total: $3.19";
     Lyft car rides the amount under the payment method, i.e. after credits.
@@ -125,13 +125,25 @@ def price_usd(text):
     m = (re.search(r"\nTotal\n([^\d\s]*)([\d,]+(?:\.\d+)?)\n", text)
          or re.search(r"ride total: (\$)([\d.]+)", text)
          or re.search(r"\n(?:Apple Pay|Google Pay|Visa|Master[Cc]ard|American Express|Discover|PayPal|Venmo|Lyft Cash)[^\n]*\n(\$)([\d.]+)", text))
-    if not m:
+    return (m.group(1) or "$", m.group(2)) if m else None
+
+
+def price_usd(text):
+    """What a receipt charged, in US dollars (0 if no total is found)."""
+    total = receipt_total(text)
+    if not total:
         return 0.0
-    rate = USD_PER.get(m.group(1) or "$")
+    rate = USD_PER.get(total[0])
     if rate is None:
-        print(f"unknown currency {m.group(1)!r}; price left out", file=sys.stderr)
+        print(f"unknown currency {total[0]!r}; price left out", file=sys.stderr)
         return 0.0
-    return round(float(m.group(2).replace(",", "")) * rate, 2)
+    return round(float(total[1].replace(",", "")) * rate, 2)
+
+
+def price_local(text):
+    """'₹85.58' for a receipt paid in another currency, None for US dollars or no total."""
+    total = receipt_total(text)
+    return None if not total or total[0] in ("$", "US$") else total[0] + total[1]
 
 
 def parse_lime(text):
@@ -230,6 +242,8 @@ def main(dry):
             if ride is None:
                 continue  # promos, codes, Eats orders
             ride["usd"] = price_usd(text)
+            if price_local(text):
+                ride["local"] = price_local(text)
             added.append(ride)
             if dry:
                 print(ride)
@@ -286,6 +300,7 @@ def selftest():
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
     car = "Lyft\nYOUR RIDE TO 1 X ST ON DECEMBER 2, 2026 AT 11:46 PM\nStandard fare (0.61mi, 3m 29s)\n$6.76\nYour trip\nPickup 11:46 PM\n101 E 21st St, Austin, TX\nDrop-off 11:50 PM\n3600 Presidential Blvd, Austin-Bergstrom International Airport, Austin, TX"
     assert price_usd(text) == 0.96, price_usd(text)  # ₹85.58 at the fixed rate
+    assert price_local(text) == "₹85.58" and price_local("Total\n$5.76\nx") is None
     assert price_usd("Lyft\nApple Pay (MasterCard)\n$0.00\nStandard fare (0.61mi, 3m 29s)\n$6.76") == 0.0  # credits covered it
     assert price_usd("Thank you for riding with Lime.\nTotal\n$5.76\nx") == 5.76
     assert price_usd("Scooter ride total: $3.19 Apple Pay") == 3.19
