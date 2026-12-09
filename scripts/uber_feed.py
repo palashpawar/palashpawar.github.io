@@ -33,6 +33,8 @@ RECENT_KEPT = 3
 KM_PER_MI = 1.609344
 COUNTRY = {"us": "united states", "usa": "united states", "u.s.": "united states", "ca": "canada",
            "es": "spain", "fr": "france", "in": "india", "uk": "united kingdom", "gb": "united kingdom"}
+# shortcut: fixed exchange rates (Dec 2026); refresh them if a currency moves a lot
+USD_PER = {"$": 1, "US$": 1, "₹": 0.0112, "€": 1.16, "CA$": 0.72, "C$": 0.72, "£": 1.33}
 STREETISH = re.compile(r"\d|\+|\b(st|street|rd|road|ave|avenue|blvd|dr|drive|ln|lane|way|hwy|highway|pkwy|marg|path|shop|no\.?)\b", re.I)
 
 
@@ -114,6 +116,24 @@ def parse_receipt(text, when):
             "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}  # date only: no ride times in the public file
 
 
+def price_usd(text):
+    """What a receipt charged, in US dollars (0 if no total is found).
+
+    Uber and Lime print "Total" then the amount; Lyft scooters "Scooter ride total: $3.19";
+    Lyft car rides the amount under the payment method, i.e. after credits.
+    """
+    m = (re.search(r"\nTotal\n([^\d\s]*)([\d,]+(?:\.\d+)?)\n", text)
+         or re.search(r"ride total: (\$)([\d.]+)", text)
+         or re.search(r"\n(?:Apple Pay|Google Pay|Visa|Master[Cc]ard|American Express|Discover|PayPal|Venmo|Lyft Cash)[^\n]*\n(\$)([\d.]+)", text))
+    if not m:
+        return 0.0
+    rate = USD_PER.get(m.group(1) or "$")
+    if rate is None:
+        print(f"unknown currency {m.group(1)!r}; price left out", file=sys.stderr)
+        return 0.0
+    return round(float(m.group(2).replace(",", "")) * rate, 2)
+
+
 def parse_lime(text):
     """Minutes of a Lime scooter ride from its receipt ("Riding - $0.54/min (8 min)"), else None.
     Lime receipts carry no distance or location, so scooters are only counted."""
@@ -175,6 +195,7 @@ def add(state, ride):
     t["minutes"] += ride["minutes"]
     t["airport"] += ride["airport"]
     t["longest"] = max(t["longest"], ride["miles"])
+    t["spent"] = round(t.get("spent", 0) + ride.get("usd", 0), 2)
     for key, val in (("cities", ride["city"]), ("countries", ride["country"])):
         if val not in t[key]:
             t[key].append(val)
@@ -182,8 +203,9 @@ def add(state, ride):
     state["recent"] = sorted([ride] + state["recent"], key=lambda r: r["at"], reverse=True)[:RECENT_KEPT]
 
 
-def add_scooter(state, minutes):
+def add_scooter(state, minutes, usd=0):
     t = state["totals"]
+    t["spent"] = round(t.get("spent", 0) + usd, 2)
     t["scooters"] = t.get("scooters", 0) + 1
     t["scooter_minutes"] = t.get("scooter_minutes", 0) + minutes
 
@@ -207,12 +229,13 @@ def main(dry):
             ride = parse(text, when)
             if ride is None:
                 continue  # promos, codes, Eats orders
+            ride["usd"] = price_usd(text)
             added.append(ride)
             if dry:
                 print(ride)
                 continue
             if ride.get("scooter"):
-                add_scooter(state, ride["minutes"])
+                add_scooter(state, ride["minutes"], ride["usd"])
             else:
                 add(state, ride)
             seen.add(mid)
@@ -220,11 +243,12 @@ def main(dry):
         minutes = parse_lime(text)
         if mid in seen or minutes is None:
             continue
-        added.append({"scooter": True, "minutes": minutes})
+        usd = price_usd(text)
+        added.append({"scooter": True, "minutes": minutes, "usd": usd})
         if dry:
-            print("lime app scooter ride,", minutes, "min")
+            print("lime app scooter ride,", minutes, "min, $", usd)
             continue
-        add_scooter(state, minutes)
+        add_scooter(state, minutes, usd)
         seen.add(mid)
     if dry:
         print(f"{len(added)} new ride(s) (dry run, nothing written)")
@@ -261,14 +285,21 @@ def selftest():
     assert parse_lime("Welcome to Lime!") is None
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
     car = "Lyft\nYOUR RIDE TO 1 X ST ON DECEMBER 2, 2026 AT 11:46 PM\nStandard fare (0.61mi, 3m 29s)\n$6.76\nYour trip\nPickup 11:46 PM\n101 E 21st St, Austin, TX\nDrop-off 11:50 PM\n3600 Presidential Blvd, Austin-Bergstrom International Airport, Austin, TX"
+    assert price_usd(text) == 0.96, price_usd(text)  # ₹85.58 at the fixed rate
+    assert price_usd("Lyft\nApple Pay (MasterCard)\n$0.00\nStandard fare (0.61mi, 3m 29s)\n$6.76") == 0.0  # credits covered it
+    assert price_usd("Thank you for riding with Lime.\nTotal\n$5.76\nx") == 5.76
+    assert price_usd("Scooter ride total: $3.19 Apple Pay") == 3.19
+    assert price_usd("Total\n¥500\n") == 0.0  # unknown currency: left out, not guessed
     l = parse_lyft(car, when)
     assert l["at"] == "2026-12-02" and l["from"] == "austin" and l["country"] == "united states" and l["minutes"] == 3 and l["airport"], l
     sc = "Lyft\nDECEMBER 1, 2026\nAT\nScooter ride total: $3.19\nUnlock fee\n$1.00\n$0.65 per min (3 min)\n$1.95"
     assert parse_lyft(sc, when) == {"scooter": True, "minutes": 3, "at": "2026-12-01"}
     assert parse_lyft("Here is a recap of your day's rides\n" + sc, when) is None
     state = {"totals": {"rides": 0, "miles": 0, "minutes": 0, "airport": 0, "longest": 0, "cities": [], "countries": []}, "recent": []}
-    add(state, r)
+    add(state, dict(r, usd=0.96))
+    add_scooter(state, 3, 3.19)
     assert state["totals"]["rides"] == 1 and state["totals"]["cities"] == ["nashik"] and state["recent"][0]["to"] == "uttara nagar"
+    assert state["totals"]["spent"] == 4.15 and state["recent"][0]["usd"] == 0.96, state
     print("ok")
 
 

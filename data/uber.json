@@ -35,7 +35,8 @@
    "france"
   ],
   "scooters": 43,
-  "scooter_minutes": 129
+  "scooter_minutes": 129,
+  "spent": 2479.15
  },
  "recent": [
   {
@@ -47,7 +48,8 @@
    "miles": 0.4,
    "minutes": 4,
    "airport": false,
-   "at": "2026-12-09"
+   "at": "2026-12-09",
+   "usd": 0.54
   },
   {
    "month": "dec 2026",
@@ -58,7 +60,8 @@
    "miles": 2.3,
    "minutes": 12,
    "airport": false,
-   "at": "2026-12-09"
+   "at": "2026-12-09",
+   "usd": 0.96
   },
   {
    "month": "dec 2026",
@@ -69,7 +72,8 @@
    "miles": 2.4,
    "minutes": 12,
    "airport": false,
-   "at": "2026-12-09"
+   "at": "2026-12-09",
+   "usd": 0.92
   }
  ]
 }
