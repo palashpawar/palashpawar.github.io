@@ -1610,10 +1610,7 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .page .proj { padding-right: 84px; }
 .page .proj .proj-logo { position: absolute; right: 0; top: 12px; width: 64px; height: 26px; object-fit: contain; object-position: right center; }
 /* two logos on one row: second sits at the right edge, first just left of it */
-.page .proj:has(.proj-logo + .proj-logo) { padding-right: 124px; }
-.page .proj .proj-logo:has(+ .proj-logo) { right: 40px; }
-.page .proj.wide-pair { padding-right: 150px; }
-.page .proj.wide-pair .proj-logo:has(+ .proj-logo) { right: 76px; }  /* two wordmarks side by side need more room than icons */
+.page .proj .proj-logo + .proj-logo { top: 46px; }  /* a second logo stacks under the first */
 /* ncbi lockup is tall; a little more height keeps its text readable */
 .page .proj .proj-logo.ncbi { width: 72px; height: 33px; top: 9px; }
 .map-page .board-head { color: var(--dim); font-size: 13px; font-weight: 400; margin: 28px 0 12px; }
