@@ -160,10 +160,10 @@
     // Next game: first fixture that hasn't finished. Soccer uses the "all" feed so cup and
     // Champions League games count too; fixture=true returns upcoming games rather than results.
     // Soccer's feed returns results by default and upcoming games with fixture=true, so it needs
-    // both; the other sports return the whole season in one feed.
+    // both; the other sports return the regular season by default and playoffs with seasontype=3.
     const scheduleUrls = ([path, id, , soccer]) => {
       const base = `https://site.api.espn.com/apis/site/v2/sports/${soccer ? "soccer/all" : path}/teams/${id}/schedule`;
-      return soccer ? [base, `${base}?fixture=true`] : [base];
+      return soccer ? [base, `${base}?fixture=true`] : [base, `${base}?seasontype=3`];
     };
     // Hourly snapshot of the same ESPN feeds, saved by .github/workflows/update-sports.yml
     // (scripts/update_sports.py). Used for any team whose live request fails.
@@ -174,7 +174,8 @@
     const getJSON = u => fetch(u, { signal: AbortSignal.timeout(8000) })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
-    const loadLive = t => Promise.all(scheduleUrls(t).map(getJSON)).then(feeds => {
+    // the postseason feed is optional: if it fails, show the regular season rather than the snapshot
+    const loadLive = t => Promise.all(scheduleUrls(t).map(u => u.includes("seasontype=3") ? getJSON(u).catch(() => ({})) : getJSON(u))).then(feeds => {
       const byId = new Map();
       feeds.forEach(f => (f.events || []).forEach(ev => byId.set(ev.id, ev)));
       // each feed also describes the team (name, logo, record, standing)
@@ -228,6 +229,12 @@
       if (/Friendly/i.test(name)) return "Friendly";
       if (/Qualif/i.test(name)) return "Qualifier";
       if (/Cup|Copa|Coupe|Coppa|Pokal|Trophy|Shield|Supercopa/i.test(name)) return "Cup";
+      // "College Football Playoff First Round Game" -> "CFP First Round"
+      const note = (ev.competitions[0].notes || [])[0]?.headline || "";
+      if (/College Football Playoff/i.test(note)) {
+        const stage = note.match(/First Round|Quarterfinal|Semifinal|National Championship/i);
+        return stage ? `CFP ${stage[0]}` : "CFP";
+      }
       return "";
     };
 

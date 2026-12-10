@@ -28,6 +28,14 @@ def get(url):
         return json.load(resp)
 
 
+def optional(url):
+    """get(), but {} on failure: the playoff feed is extra, the regular season must still save."""
+    try:
+        return get(url)
+    except (OSError, ValueError):
+        return {}
+
+
 def teams_from_page():
     """[(path, id, soccer)] from the `teams` array in sports.html."""
     rows = re.findall(r'\["([a-z\-/.0-9]+)", (\d+), "[^"]*", (true|false)', PAGE.read_text())
@@ -39,7 +47,7 @@ def teams_from_page():
 def schedule_urls(path, team_id, soccer):
     # same feeds the page uses: soccer needs results + fixtures across all competitions
     base = f"{API}/{'soccer/all' if soccer else path}/teams/{team_id}/schedule"
-    return [base, base + "?fixture=true"] if soccer else [base]
+    return [base, base + "?fixture=true"] if soccer else [base, base + "?seasontype=3"]  # seasontype=3: playoffs
 
 
 def slim_logos(logos):
@@ -62,6 +70,7 @@ def slim_event(ev):
         "league": {k: (ev.get("league") or {}).get(k) for k in ("name", "abbreviation")},
         "competitions": [{
             "neutralSite": comp.get("neutralSite", False),
+            "notes": [{"headline": n.get("headline")} for n in comp.get("notes", [])[:1]],  # e.g. CFP round
             "status": {"type": {"completed": status.get("completed", False), "state": status.get("state")}},
             "competitors": [{
                 "homeAway": c.get("homeAway"),
@@ -80,7 +89,7 @@ def slim_event(ev):
 
 
 def snapshot_team(path, team_id, soccer):
-    feeds = [get(u) for u in schedule_urls(path, team_id, soccer)]
+    feeds = [optional(u) if "seasontype=3" in u else get(u) for u in schedule_urls(path, team_id, soccer)]
     events = {ev["id"]: ev for f in feeds for ev in f.get("events", [])}.values()
     done = sorted((e for e in events if e["competitions"][0]["status"]["type"].get("completed")), key=lambda e: e["date"])
     todo = sorted((e for e in events if not e["competitions"][0]["status"]["type"].get("completed")), key=lambda e: e["date"])
