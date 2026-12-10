@@ -1606,15 +1606,13 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .page .proj { position: relative; padding: 10px 0; margin: 0; }
 .page .proj p.tags-line { color: var(--accent); opacity: .75; font-size: 12px; margin-top: 6px; }
 .page .proj p.tags-line::before { content: "$ "; color: var(--dim); }
-/* projects: logo pinned to the right of each row */
-.page .proj { padding-right: 84px; }
-.page .proj .proj-logo { position: absolute; right: 0; top: 12px; width: 64px; height: 26px; object-fit: contain; object-position: right center; }
-/* two logos on one row: second sits at the right edge, first just left of it */
-/* two logos: one centred column, same width so their edges line up */
-.page .proj .logo-stack { position: absolute; right: 0; top: 12px; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.page .proj .logo-stack .proj-logo { position: static; width: 56px; height: auto; max-height: 30px; object-position: center; }
-/* ncbi lockup is tall; a little more height keeps its text readable */
-.page .proj .proj-logo.ncbi { width: 72px; height: 33px; top: 9px; }
+/* projects: every logo fills the same right-hand column (--logo-w wide, at most --logo-h tall), centred on one axis */
+.page .proj { --logo-w: 96px; --logo-h: 44px; padding-right: calc(var(--logo-w) + 20px); }
+@media (max-width: 600px) { .page .proj { --logo-w: 64px; --logo-h: 30px; } }
+.page .proj .proj-logo { position: absolute; right: 0; top: 12px; width: var(--logo-w); height: auto; max-height: var(--logo-h); object-fit: contain; object-position: center; }
+.page .proj .logo-stack { position: absolute; right: 0; top: 12px; width: var(--logo-w); display: flex; flex-direction: column; gap: 8px; }
+.page .proj .logo-stack .proj-logo { position: static; }
+.page .proj:has(.logo-stack) { box-sizing: border-box; min-height: calc(var(--logo-h) * 2 + 26px); }  /* the stack is absolutely placed, so make room for it */
 .map-page .board-head { color: var(--dim); font-size: 13px; font-weight: 400; margin: 28px 0 12px; }
 /* places: latest uber rides, month + city only */
 .recent-rides { list-style: none; padding: 0; margin: 0; font-size: 13px; }
