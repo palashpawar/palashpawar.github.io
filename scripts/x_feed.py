@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep data/x.json (the x activity page) current from my public X profile.
 
-Runs daily on pi3 from cron. Headless Chromium loads x.com/palashpawar7 signed out (X
+Runs every 15 minutes on pi3 from cron. Headless Chromium loads x.com/palashpawar7 signed out (X
 shows the newest few posts that way), and any post newer than the newest one already in
 data/x.json is added through add_x_post.py (text and date from oEmbed) with its photos
 downloaded from X. Commits and pushes when something was added.
@@ -80,7 +80,8 @@ def main(dry):
             files = []
             for i, m in enumerate(media, 1):
                 f = pathlib.Path(tmp) / f"{pid}-{i}.jpg"
-                with urllib.request.urlopen(m, timeout=30) as r:
+                # pbs.twimg.com answers 403 to Python's default User-Agent
+                with urllib.request.urlopen(urllib.request.Request(m, headers={"User-Agent": UA}), timeout=30) as r:
                     f.write_bytes(r.read())
                 files.append(str(f))
             add_x_post.main(url, *files)
