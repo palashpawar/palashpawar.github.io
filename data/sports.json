@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T00:48:03+00:00",
+ "updated": "2026-12-10T04:14:39+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -48,6 +48,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": true,
@@ -124,6 +125,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -200,6 +202,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -276,6 +279,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -363,6 +367,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": true,
@@ -439,6 +444,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -515,6 +521,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -576,6 +583,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -638,82 +646,6 @@
    },
    "events": [
     {
-     "id": "401882785",
-     "date": "2026-12-06T15:15Z",
-     "timeValid": true,
-     "league": {
-      "name": "Spanish LALIGA",
-      "abbreviation": "LALIGA"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "status": {
-        "type": {
-         "completed": true,
-         "state": "post"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": "1",
-         "shootoutScore": null,
-         "team": {
-          "id": "93",
-          "displayName": "Athletic Club",
-          "shortDisplayName": "Athletic",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/93.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": "1",
-         "shootoutScore": null,
-         "team": {
-          "id": "86",
-          "displayName": "Real Madrid",
-          "shortDisplayName": "Real Madrid",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
      "id": "401915367",
      "date": "2026-12-09T20:00Z",
      "timeValid": true,
@@ -724,17 +656,22 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [
+        {
+         "headline": null
+        }
+       ],
        "status": {
         "type": {
-         "completed": false,
-         "state": "pre"
+         "completed": true,
+         "state": "post"
         }
        },
        "competitors": [
         {
          "homeAway": "home",
          "winner": false,
-         "score": null,
+         "score": "2",
          "shootoutScore": null,
          "team": {
           "id": "359",
@@ -760,8 +697,8 @@
         },
         {
          "homeAway": "away",
-         "winner": false,
-         "score": null,
+         "winner": true,
+         "score": "4",
          "shootoutScore": null,
          "team": {
           "id": "86",
@@ -800,6 +737,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -876,6 +814,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -893,6 +832,83 @@
           "displayName": "Real Ávila",
           "shortDisplayName": "Real Ávila",
           "logos": []
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "86",
+          "displayName": "Real Madrid",
+          "shortDisplayName": "Real Madrid",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401882763",
+     "date": "2026-12-20T20:00Z",
+     "timeValid": true,
+     "league": {
+      "name": "Spanish LALIGA",
+      "abbreviation": "LALIGA"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "90",
+          "displayName": "Deportivo",
+          "shortDisplayName": "Deportivo",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/90.png"
+           }
+          ]
          }
         },
         {
@@ -948,6 +964,11 @@
      "competitions": [
       {
        "neutralSite": true,
+       "notes": [
+        {
+         "headline": "SEC Championship"
+        }
+       ],
        "status": {
         "type": {
          "completed": true,
@@ -1012,6 +1033,87 @@
        ]
       }
      ]
+    },
+    {
+     "id": "401874297",
+     "date": "2026-12-19T20:30Z",
+     "timeValid": true,
+     "league": {
+      "name": null,
+      "abbreviation": null
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [
+        {
+         "headline": "College Football Playoff First Round Game"
+        }
+       ],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": null,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "251",
+          "displayName": "Texas Longhorns",
+          "shortDisplayName": "Texas",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/251.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": null,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "68",
+          "displayName": "Boise State Broncos",
+          "shortDisplayName": "Boise St",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/68.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1035,6 +1137,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": true,
@@ -1111,6 +1214,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -1187,6 +1291,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -1263,6 +1368,7 @@
      "competitions": [
       {
        "neutralSite": false,
+       "notes": [],
        "status": {
         "type": {
          "completed": false,
@@ -1342,12 +1448,13 @@
   "6851": "000000",
   "131554": "000000",
   "134087": "000000",
-  "93": "C8142F",
   "86": "ffffff",
   "97": "cd0000",
   "22439": "000000",
+  "90": "3366CC",
   "61": "ba0c2f",
   "251": "af5c37",
+  "68": "0033a0",
   "10": "ce0e2d",
   "21": "29127a",
   "12": "12173f",
