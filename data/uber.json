@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "totals": {
-  "rides": 112,
-  "miles": 830.1,
-  "minutes": 2052,
+  "rides": 113,
+  "miles": 831.8,
+  "minutes": 2061,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -36,9 +36,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2479.15
+  "spent": 2480.2
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "uttara nagar",
+   "to": "general vaidya nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 1.7,
+   "minutes": 9,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-10",
+   "usd": 1.05,
+   "local": "\u20b993.39"
+  },
   {
    "month": "dec 2026",
    "from": "general vaidya nagar",
@@ -65,20 +79,6 @@
    "at": "2026-12-09",
    "usd": 0.54,
    "local": "\u20b948.22",
-   "vehicle": "auto"
-  },
-  {
-   "month": "dec 2026",
-   "from": "parijat nagar",
-   "to": "panchasheel nagar",
-   "city": "nashik",
-   "country": "india",
-   "miles": 2.3,
-   "minutes": 12,
-   "airport": false,
-   "at": "2026-12-09",
-   "usd": 0.96,
-   "local": "\u20b985.33",
    "vehicle": "auto"
   }
  ]
