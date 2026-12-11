@@ -646,6 +646,7 @@
       canvas.parentElement.scrollLeft = 0;
       redraw();
     };
+    document.getElementById("mapMode").click();   // start on the globe; the button switches to flat
 
     let drag = null;
     canvas.addEventListener("pointerdown", e => {
