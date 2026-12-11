@@ -1615,9 +1615,12 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .page .proj:has(.logo-stack) { box-sizing: border-box; min-height: calc(var(--logo-h) * 2 + 26px); }  /* the stack is absolutely placed, so make room for it */
 .map-page .board-head { color: var(--dim); font-size: 13px; font-weight: 400; margin: 28px 0 12px; }
 /* places: latest uber rides, month + city only */
-.recent-rides { list-style: none; padding: 0; margin: 0; font-size: 13px; }
-.recent-rides li { display: grid; grid-template-columns: 11ch minmax(0, 1fr) 20ch 7ch 7ch 6ch 16ch; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--rule); }
-@media (max-width: 600px) { .recent-rides li { grid-template-columns: 11ch minmax(0, 1fr) 6ch 16ch; } .recent-rides li > :nth-child(4), .recent-rides li > :nth-child(5), .recent-rides li > :nth-child(6) { display: none; } }
+/* one grid for the whole list (rows are subgrids) so route and vehicle size to their text and still line up;
+   spare width goes before the price, which always shows in full */
+.recent-rides { list-style: none; padding: 0; margin: 0; font-size: 13px; display: grid; column-gap: 12px;
+  grid-template-columns: 11ch minmax(0, max-content) repeat(4, max-content) minmax(max-content, 1fr); }
+.recent-rides li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 5px 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 600px) { .recent-rides { grid-template-columns: 11ch minmax(0, 1fr) minmax(0, 6ch) max-content; } .recent-rides li > :nth-child(4), .recent-rides li > :nth-child(5), .recent-rides li > :nth-child(6) { display: none; } }
 .recent-rides .when, .recent-rides .dim { color: var(--dim); }
 .recent-rides li > :last-child { text-align: right; }
 .recent-rides li > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* one line per ride */
