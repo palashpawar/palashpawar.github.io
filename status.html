@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pi status - Palash Pawar</title>
+  <meta name="description" content="Statistics & Data Science at UT Austin. Machine learning, quant finance and sports analytics projects."/>
+  <!-- link preview (LinkedIn, iMessage, Slack, X) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Palash Pawar"/>
+  <meta property="og:title" content="Pi status — Palash Pawar"/>
+  <meta property="og:description" content="Statistics & Data Science at UT Austin. Machine learning, quant finance and sports analytics projects."/>
+  <meta property="og:url" content="https://palashpawar.github.io/status.html"/>
+  <meta property="og:image" content="https://palashpawar.github.io/img/og-card.png?v=7"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://palashpawar.github.io/img/og-card.png?v=7"/>
+  <!-- site icon -->
+  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml"/>
+  <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=202612111500"/>
+  <script src="theme.js?v=202611262000"></script>
+</head>
+<body>
+  <main class="page status-page">
+    <a class="back" href="index.html">home</a>
+    <h1>pi status</h1>
+    <p class="research-intro">a raspberry pi 3 at home runs the jobs that keep this site and marketline up to date. it checks itself every hour and publishes here when anything changes, or every 3 hours otherwise.</p>
+    <p class="status-banner" id="banner" hidden></p>
+    <div class="status-health" id="health"></div>
+    <div id="jobs"></div>
+    <p class="study-meta" id="checked"></p>
+  </main>
+  <script>
+    const ago = iso => {
+      const m = Math.round((Date.now() - new Date(iso)) / 60000);
+      return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+    };
+    const every = m => m < 60 ? `every ${m} min` : m === 60 ? "hourly" : `every ${m / 60} h`;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    fetch("data/status.json", { cache: "no-cache" }).then(r => r.json()).then(s => {
+      const silent = (Date.now() - new Date(s.updated)) / 3600000;
+      if (silent > 3.5) {   // past the 3-hour heartbeat: the pi itself may be down
+        const b = document.getElementById("banner");
+        b.textContent = `the pi hasn't reported in ${Math.round(silent)} h, so it may be offline. the status below is from then.`;
+        b.hidden = false;
+      }
+      const h = s.health, health = document.getElementById("health");
+      [["uptime", h.uptime_hours == null ? "?" : h.uptime_hours >= 48 ? `${Math.round(h.uptime_hours / 24)} days` : `${Math.round(h.uptime_hours)} h`],
+       ["cpu temp", h.temp_c == null ? "?" : `${Math.round(h.temp_c)}°c`], ["power", h.power_ok ? "ok" : "undervolt"],
+       ["disk used", `${h.disk_used_pct}%`]].forEach(([k, v]) => {
+        const d = el("div", "status-stat"); d.append(el("span", "when", k), el("span", null, v)); health.append(d);
+      });
+      const jobs = document.getElementById("jobs");
+      s.jobs.forEach(j => {
+        const state = !j.ok ? ["failing", "bad"] : j.late ? ["late", "bad"] : ["ok", "yes"];
+        const a = el("article", "study");
+        const top = el("p", "study-head");
+        top.append(el("span", `verdict ${state[1]}`, state[0]), el("span", "when", every(j.every)));
+        a.append(top, el("h2", null, j.name), el("p", null, j.what),
+                 el("p", "study-meta", `${j.last_run ? "last ran " + ago(j.last_run) : "never ran"} · ${j.summary}`));
+        jobs.append(a);
+      });
+      document.getElementById("checked").textContent = `last report from the pi ${ago(s.updated)}`;
+    }).catch(() => { const b = document.getElementById("banner"); b.textContent = "couldn't load the pi's status."; b.hidden = false; });
+  </script>
+</body>
+</html>

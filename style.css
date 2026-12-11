@@ -1640,3 +1640,19 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .x-media img, .x-media video { display: block; width: 100%; max-width: 330px; border: 1px solid var(--rule); }
 .x-post p { white-space: pre-line; }
 .x-post p a { color: var(--accent); }
+
+/* research log */
+.research-intro { color: var(--dim); margin: 0 0 28px; }
+.study { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.study h2 { font-size: 15px; margin: 6px 0 8px; }
+.study p { margin: 0 0 6px; }
+.study-head { display: flex; gap: 12px; font-size: 13px; }
+.study-head .when, .study-meta { color: var(--dim); font-size: 13px; }
+.verdict { padding: 0 6px; border: 1px solid var(--rule); }
+.verdict.yes { color: var(--accent); border-color: var(--accent); }
+
+/* pi status */
+.status-health { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0 0 12px; }
+.status-stat { display: flex; flex-direction: column; gap: 4px; }
+.verdict.bad { color: #ff6b6b; border-color: #ff6b6b; }
+.status-banner { color: #ff6b6b; border: 1px solid #ff6b6b; padding: 8px 12px; }

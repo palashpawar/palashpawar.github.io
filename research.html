@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Research log - Palash Pawar</title>
+  <meta name="description" content="Statistics & Data Science at UT Austin. Machine learning, quant finance and sports analytics projects."/>
+  <!-- link preview (LinkedIn, iMessage, Slack, X) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Palash Pawar"/>
+  <meta property="og:title" content="Research log — Palash Pawar"/>
+  <meta property="og:description" content="Statistics & Data Science at UT Austin. Machine learning, quant finance and sports analytics projects."/>
+  <meta property="og:url" content="https://palashpawar.github.io/research.html"/>
+  <meta property="og:image" content="https://palashpawar.github.io/img/og-card.png?v=7"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://palashpawar.github.io/img/og-card.png?v=7"/>
+  <!-- site icon -->
+  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml"/>
+  <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=202612111500"/>
+  <script src="theme.js?v=202611262000"></script>
+</head>
+<body>
+  <main class="page research-page">
+    <a class="back" href="index.html">home</a>
+    <h1>research log</h1>
+    <p class="research-intro">questions i've tested, newest first. 13 so far, 1 found something that held up. most of the answers are no, and i keep them here because a clean no is still an answer.</p>
+    <article class="study">
+      <p class="study-head"><span class="when">nov 2026</span><span class="verdict no">rejected</span></p>
+      <h2>do stocks drift after earnings surprises enough to trade with options?</h2>
+      <p>a surprise-sign rule made +13.4 bp a trade on validation and −11.6 bp on the holdout i hadn&#x27;t touched. the holdout is spent, so a raspberry pi now collects option quotes and i&#x27;ll only look again once a stock signal passes on fresh data.</p>
+      <p class="study-meta">earnings jul–nov 2026</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">nov 2026</span><span class="verdict no">none qualify</span></p>
+      <h2>does any strategy i can run from a raspberry pi survive a falsification-first screen?</h2>
+      <p>the best candidate, fading yes on kalshi earnings-mention markets, lost 3.9¢ a contract on 1,764 forward entries.</p>
+      <p class="study-meta">kalshi + polymarket, jul–nov 2026</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">nov 2026</span><span class="verdict no">no edge</span></p>
+      <h2>are there arbs between kalshi and polymarket us?</h2>
+      <p>0 of 21,854 pre-game snapshots were profitable after fees. the live “arbs” grew with polymarket&#x27;s quote cache age, so they were stale prices, not free money. short sample: under an hour of clean data.</p>
+      <p class="study-meta">21,854 snapshots</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">nov 2026</span><span class="verdict no">stopped</span></p>
+      <h2>are new kalshi listings mispriced?</h2>
+      <p>only 5.8% of markets trade 50+ contracts a side in their first hour, too thin to test. a yes-overpricing bias showed up once and faded out of sample.</p>
+      <p class="study-meta">kalshi historical trades</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">nov 2026</span><span class="verdict no">no edge shown</span></p>
+      <h2>can you trade itf tennis matches that never start?</h2>
+      <p>kalshi settles these at $0.50. 76% of no-start settlements closed 30+ minutes before the scheduled start, and near-start books already sat within ~2¢ of $0.50.</p>
+      <p class="study-meta">kalshi itf markets</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">nov 2026</span><span class="verdict tie">tie</span></p>
+      <h2>does a diffusion model predict pass destinations better than a mixture density network?</h2>
+      <p>with 360 freeze frames, three seeds each: 10.07 m vs 10.08 m energy score, inside the noise. a single run had shown a win, but it was seed noise.</p>
+      <p class="study-meta">373,640 passes, statsbomb open data</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">oct 2026</span><span class="verdict yes">4 signals hold</span></p>
+      <h2>what predicts how small biotech stocks move around catalysts?</h2>
+      <p>4 signals survived bonferroni and 3 were rejected across 6 backtests. serial issuance is the strongest: low cash runway plus 2+ offerings in 24 months meant −27.7% over 126 days, while rare issuers were flat.</p>
+      <p class="study-meta">point-in-time filings + prices · <a href="https://github.com/palashpawar/biocatalyst" target="_blank" rel="noopener">code ↗</a></p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">sep 2026</span><span class="verdict tie">no effect so far</span></p>
+      <h2>does liquidity make kalshi nba prices more accurate?</h2>
+      <p>at 24 hours out prices were roughly calibrated (slope 0.82), and liquidity had no relation to error once i adjusted for how sharp the price was. the analysis plan is frozen for the confirmatory test.</p>
+      <p class="study-meta">794 games, exploratory</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">sep 2026</span><span class="verdict no">no edge</span></p>
+      <h2>is there relative-value edge in the spy vol surface?</h2>
+      <p>96% of the surface residual was svi model error, not mispricing. a market maker earns from spread capture instead.</p>
+      <p class="study-meta">spy options · <a href="https://github.com/palashpawar/spy-vol-surface-mm" target="_blank" rel="noopener">code ↗</a></p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">aug 2026</span><span class="verdict no">no edge</span></p>
+      <h2>do kalshi crypto contracts price volatility right?</h2>
+      <p>the implied vol level was fair (scale factor 1.00). fat tails were real, but trading them netted −0.32¢ a contract out of sample.</p>
+      <p class="study-meta">btc + eth contracts, 67 days</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">jul 2026</span><span class="verdict no">didn&#x27;t replicate</span></p>
+      <h2>does buying no before earnings calls beat kalshi&#x27;s mention markets?</h2>
+      <p>the backtest showed +4¢ a contract. forward, it lost 3.6¢ over 11 calls.</p>
+      <p class="study-meta">719 settled markets · <a href="https://github.com/palashpawar/kalshi-earnings-edge" target="_blank" rel="noopener">code ↗</a></p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">jul 2026</span><span class="verdict no">no edge</span></p>
+      <h2>can a weather model beat kalshi&#x27;s daily high-temperature markets?</h2>
+      <p>the market scored a brier of 0.068 on 2,961 contracts. my nowcast beat the hrrr forecast but not the market.</p>
+      <p class="study-meta">2,961 contracts, 4 cities</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">jul 2026</span><span class="verdict no">no edge</span></p>
+      <h2>do favorites in kalshi&#x27;s 15-minute crypto markets win more than priced?</h2>
+      <p>−1.58¢ a contract after fees. the apparent gap came from illiquid books.</p>
+      <p class="study-meta">31,139 contracts, 90 days</p>
+    </article>
+  </main>
+</body>
+</html>
