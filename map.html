@@ -283,7 +283,8 @@
          [airlineOf(num)[0].toLowerCase(), "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
-        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-") } }; if (still) draw(0); });
+        // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
+        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }; if (still) draw(0); });
         li.addEventListener("pointerleave", () => { hover = null; if (still) draw(0); });
         list.append(li);
       });
@@ -440,13 +441,14 @@
       for (const [x, y] of landDots) { ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 7); ctx.fill(); }
 
       for (const r of routes) {
-        const lit = !hover || (hover.route ? hover.route.pair === r.pair : r.pair.split("-").includes(hover.code));
+        const lit = !hover || (hover.route ? hover.route.pair === r.pair && (!hover.route.carrier || hover.route.carrier === r.carrier)
+                                            : r.pair.split("-").includes(hover.code));
         ctx.globalAlpha = lit ? 0.85 : 0.12;
         ctx.strokeStyle = r.color; ctx.lineWidth = r.width;
         ctx.beginPath(); r.pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
         if (still || !lit) continue;
         // one plane per direction actually flown: a bright head with a short trail behind it
-        r.dirs.forEach(d => {
+        (hover && hover.route && hover.route.dir ? [hover.route.dir] : r.dirs).forEach(d => {   // a list row shows only its own direction
           const t = (r.phase + (d < 0 ? 0.5 : 0) + now / 1000 * r.speed) % 1, head = Math.floor(t * 60);
           for (let k = 0; k < 8 && head - k >= 0; k++) {
             const p = r.pts[d > 0 ? head - k : 60 - (head - k)];
