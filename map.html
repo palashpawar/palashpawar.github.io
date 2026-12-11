@@ -204,7 +204,7 @@
       ["2021-12-19", "KL9459", "IAH", "AMS"],   // sold as Delta 9459, flown by KLM
       ["2019-06-30", "AC594", "IAH", "YYZ"],
       ["2019-07-16", "AC593", "YYZ", "IAH"],
-    ];
+    ].filter(f => f[0] <= new Date().toLocaleDateString("en-CA"));   // booked flights appear (map, stats, list) on their day, viewer's local date
 
     // Airline from the flight number's 2-character prefix: [name, brand color for its route lines]
     const airlines = {
@@ -272,12 +272,11 @@
       return `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
     }
 
-    // ---- most recent flights: last 5 already flown (future-dated legs show up once their day comes) ----
+    // ---- most recent flights: last 5 flown ----
     {
-      const today = new Date().toLocaleDateString("en-CA");   // local YYYY-MM-DD
       const city = c => airports[c][0].toLowerCase();
       const list = document.getElementById("recentFlights");
-      flights.filter(f => f[0] <= today).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to]) => {
+      [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to]) => {
         const li = document.createElement("li");
         [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [num.replace(/^(..)/, "$1 ")],
          [airlineOf(num)[0].toLowerCase(), "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
