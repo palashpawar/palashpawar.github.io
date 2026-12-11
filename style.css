@@ -1615,10 +1615,10 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .page .proj:has(.logo-stack) { box-sizing: border-box; min-height: calc(var(--logo-h) * 2 + 26px); }  /* the stack is absolutely placed, so make room for it */
 .map-page .board-head { color: var(--dim); font-size: 13px; font-weight: 400; margin: 28px 0 12px; }
 /* places: latest uber rides, month + city only */
-/* one grid for the whole list (rows are subgrids) so route and vehicle size to their text and still line up;
-   spare width goes before the price, which always shows in full */
-.recent-rides { list-style: none; padding: 0; margin: 0; font-size: 13px; display: grid; column-gap: 12px;
-  grid-template-columns: 11ch minmax(0, max-content) repeat(4, max-content) minmax(max-content, 1fr); }
+/* one grid for the whole list (rows are subgrids) so columns line up across rides; spare width is spread
+   evenly between columns, and number columns keep room for bigger values (1,234.5 mi, 1234 min, ₹12,345.67 ($123.45)) */
+.recent-rides { list-style: none; padding: 0; margin: 0; font-size: 13px; display: grid; column-gap: 12px; justify-content: space-between;
+  grid-template-columns: 11ch minmax(0, max-content) max-content max-content minmax(10ch, max-content) minmax(8ch, max-content) minmax(21ch, max-content); }
 .recent-rides li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 5px 0; border-bottom: 1px solid var(--rule); }
 @media (max-width: 600px) { .recent-rides { grid-template-columns: 11ch minmax(0, 1fr) minmax(0, 6ch) max-content; } .recent-rides li > :nth-child(4), .recent-rides li > :nth-child(5), .recent-rides li > :nth-child(6) { display: none; } }
 .recent-rides .when, .recent-rides .dim { color: var(--dim); }
