@@ -21,12 +21,23 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612111500"/>
+  <link rel="stylesheet" href="style.css?v=202612111600"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
   <main class="page status-page">
-    <a class="back" href="index.html">home</a>
+    <div class="topbar">
+      <a class="back" href="index.html">home</a>
+      <nav class="topnav" aria-label="Pages">
+        <a href="projects.html">projects</a>
+        <a href="map.html">places</a>
+        <a href="sports.html">sports</a>
+        <a href="github.html">github</a>
+        <a href="x.html">x</a>
+        <a href="research.html">research</a>
+        <a href="status.html" aria-current="page">pi status</a>
+      </nav>
+    </div>
     <h1>pi status</h1>
     <p class="research-intro">a raspberry pi 3 at home runs the jobs that keep this site and marketline up to date. it checks itself every hour and publishes here when anything changes, or every 3 hours otherwise.</p>
     <p class="status-banner" id="banner" hidden></p>

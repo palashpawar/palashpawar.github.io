@@ -1437,6 +1437,12 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .page .back { color: var(--dim); text-decoration: none; font-size: 18px; }
 .page .back::before { content: "← "; }
 .page .back:hover { color: var(--fg); }
+/* top nav beside the back link; right padding keeps clear of the fixed theme toggle */
+.topbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; padding-right: 48px; }
+.topnav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.topnav a { color: var(--dim); text-decoration: none; }
+.topnav a:hover { color: var(--fg); }
+.topnav a[aria-current="page"] { color: var(--accent); }
 .page h1 { color: var(--accent); font-size: clamp(28px, 5vw, 40px); margin: 56px 0 40px; padding-bottom: 16px; border-bottom: 2px solid var(--rule); }
 .page .item { margin: 0 0 30px; }
 .page .item > a { color: var(--fg); text-decoration: none; font-size: 18px; }
