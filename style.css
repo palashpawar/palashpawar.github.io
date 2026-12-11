@@ -1443,7 +1443,10 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .topnav a { color: var(--dim); text-decoration: none; }
 .topnav a:hover { color: var(--fg); }
 .topnav a[aria-current="page"] { color: var(--accent); }
-.home-min .topbar { margin-bottom: 28px; }
+/* home: nav on the name's row, allowed to run past the column over the art's empty top */
+.home-head { display: flex; align-items: baseline; gap: 8px 32px; width: max-content; }
+.home-head .topnav { flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 1100px) { .home-head { width: auto; flex-wrap: wrap; } .home-head .topnav { flex-wrap: wrap; } }
 .page h1 { color: var(--accent); font-size: clamp(28px, 5vw, 40px); margin: 56px 0 40px; padding-bottom: 16px; border-bottom: 2px solid var(--rule); }
 .page .item { margin: 0 0 30px; }
 .page .item > a { color: var(--fg); text-decoration: none; font-size: 18px; }
