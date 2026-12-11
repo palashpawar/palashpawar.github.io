@@ -1481,6 +1481,10 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
   padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--fg); max-width: 320px; z-index: 2;
 }
 .dotmap-tip .tip-dim { color: var(--dim); }
+.map-zoom { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; }
+.map-zoom button { font: inherit; font-size: 13px; min-width: 28px; height: 28px; padding: 0 8px; color: var(--fg);
+  background: var(--bg); border: 1px solid var(--rule); cursor: pointer; }
+.map-zoom button:hover, .map-zoom button:focus-visible { border-color: var(--fg); }
 .dotmap-note { color: var(--dim); font-size: 13px; margin-top: 10px; }
 .flap.flap-sep { background: none; border: none; min-width: 0; padding: 4px 0; }
 

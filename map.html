@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612111100"/>
+  <link rel="stylesheet" href="style.css?v=202612111200"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -30,10 +30,10 @@
     <h1>places</h1>
     <div class="board" id="board"></div>
     <div class="map-row">
-      <div class="dotmap-wrap"><canvas id="dotmap" aria-label="Map of every route flown"></canvas><div class="dotmap-tip" id="tip" hidden></div></div>
+      <div class="dotmap-wrap"><canvas id="dotmap" aria-label="Map of every route flown"></canvas><div class="map-zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset zoom">reset</button></div><div class="dotmap-tip" id="tip" hidden></div></div>
       <div class="airline-legend" id="airlineLegend"></div>
     </div>
-    <p class="dotmap-note">hover or tap a route or airport</p>
+    <p class="dotmap-note">hover or tap a route or airport · scroll or +/− to zoom, drag to pan</p>
     <h2 class="board-head">on the ground · uber/lyft + lime/bird</h2>
     <div class="board" id="groundBoard"></div>
     <h2 class="board-head">most recent rides</h2>
@@ -314,7 +314,8 @@
     const BASE = { w: -130, e: 92, n: 64, s: 2 };          // lon/lat window around every route
     const KM = Math.cos(35 * Math.PI / 180);                // squash longitude like a mid-latitude map
     const ASPECT = (BASE.n - BASE.s) / ((BASE.e - BASE.w) * KM);
-    let VIEW = { ...BASE };
+    let VIEW = { ...BASE }, FULL = { ...BASE };
+    const Z = { k: 1, lon: null, lat: null };   // zoom factor and view centre (lon/lat); k = 1 is the whole map
     const canvas = document.getElementById("dotmap"), ctx = canvas.getContext("2d");
     const tip = document.getElementById("tip");
     let W = 0, H = 0, landDots = [], routes = [], hover = null, landGeo = null;
@@ -348,7 +349,15 @@
       const beside = leg && leg.getBoundingClientRect().top < wrap.getBoundingClientRect().bottom - 1;
       H = Math.max(Math.round(W * ASPECT), beside ? Math.round(leg.getBoundingClientRect().height) - 2 : 0);
       const span = H / W * (BASE.e - BASE.w) * KM, mid = (BASE.n + BASE.s) / 2 + 4;   // bias north: routes sit above the equator
-      VIEW = { w: BASE.w, e: BASE.e, n: Math.min(84, mid + span / 2), s: Math.min(84, mid + span / 2) - span };
+      FULL = { w: BASE.w, e: BASE.e, n: Math.min(84, mid + span / 2), s: Math.min(84, mid + span / 2) - span };
+      VIEW = { ...FULL };
+      if (Z.k > 1) {   // a 1/k window of the full map, kept inside it
+        const sw = (FULL.e - FULL.w) / Z.k, sh = (FULL.n - FULL.s) / Z.k;
+        const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+        Z.lon = clamp(Z.lon ?? (FULL.w + FULL.e) / 2, FULL.w + sw / 2, FULL.e - sw / 2);
+        Z.lat = clamp(Z.lat ?? (FULL.n + FULL.s) / 2, FULL.s + sh / 2, FULL.n - sh / 2);
+        VIEW = { w: Z.lon - sw / 2, e: Z.lon + sw / 2, n: Z.lat + sh / 2, s: Z.lat - sh / 2 };
+      }
       const dpr = devicePixelRatio || 1;
       canvas.width = W * dpr; canvas.height = H * dpr;
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
@@ -470,8 +479,47 @@
       }
       if (still) draw(0);
     }
-    canvas.addEventListener("pointermove", onPoint);
-    canvas.addEventListener("pointerdown", onPoint);
+    // ---- zoom (wheel, double-click, buttons) and drag-to-pan once zoomed ----
+    const MAXZ = 8;
+    const redraw = () => { layout(); if (still) draw(0); };
+    function zoomAt(factor, mx = W / 2, my = H / 2) {
+      const k = Math.min(Math.max(Z.k * factor, 1), MAXZ);
+      if (k === Z.k) return false;
+      // keep the point under the cursor fixed
+      const lon = VIEW.w + mx / W * (VIEW.e - VIEW.w), lat = VIEW.n - my / H * (VIEW.n - VIEW.s);
+      const sw = (FULL.e - FULL.w) / k, sh = (FULL.n - FULL.s) / k;
+      Z.k = k; Z.lon = lon - mx / W * sw + sw / 2; Z.lat = lat + my / H * sh - sh / 2;
+      canvas.style.touchAction = k > 1 ? "none" : "";   // zoomed: a finger drag pans the map, not the page
+      tip.hidden = true; hover = null;
+      redraw();
+      return true;
+    }
+    const local = e => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    // page scroll passes through when the map can't zoom further that way
+    canvas.addEventListener("wheel", e => { if (zoomAt(Math.exp(-e.deltaY * 0.002), ...local(e))) e.preventDefault(); }, { passive: false });
+    canvas.addEventListener("dblclick", e => zoomAt(2, ...local(e)));
+    // buttons zoom around the visible middle (phones see only part of the canvas, scrolled sideways)
+    const mid = () => { const w = canvas.parentElement; return [w.scrollLeft + w.clientWidth / 2, H / 2]; };
+    document.getElementById("zoomIn").onclick = () => zoomAt(2, ...mid());
+    document.getElementById("zoomOut").onclick = () => zoomAt(0.5, ...mid());
+    document.getElementById("zoomReset").onclick = () => zoomAt(1 / MAXZ);
+
+    let drag = null;
+    canvas.addEventListener("pointerdown", e => {
+      if (Z.k > 1) { drag = { x: e.clientX, y: e.clientY, lon: Z.lon, lat: Z.lat, moved: false }; canvas.setPointerCapture(e.pointerId); }
+      onPoint(e);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!drag) return onPoint(e);
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 4) return;   // a tap still shows the tooltip
+      drag.moved = true; tip.hidden = true; hover = null; canvas.style.cursor = "grabbing";
+      Z.lon = drag.lon - dx / W * (VIEW.e - VIEW.w); Z.lat = drag.lat + dy / H * (VIEW.n - VIEW.s);
+      redraw();
+    });
+    const endDrag = () => { drag = null; canvas.style.cursor = ""; };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
     canvas.addEventListener("pointerleave", () => { hover = null; tip.hidden = true; if (still) draw(0); });
 
     layout();
