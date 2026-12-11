@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T17:40:02+00:00",
+ "updated": "2026-12-11T20:40:01+00:00",
  "health": {
   "model": "raspberry pi 3 model b",
-  "uptime_hours": 51.7,
+  "uptime_hours": 54.7,
   "temp_c": 48.9,
   "power_ok": true,
-  "disk_used_pct": 66
+  "disk_used_pct": 68
  },
  "jobs": [
   {
@@ -14,8 +14,8 @@
    "every": 60,
    "ok": true,
    "late": false,
-   "last_run": "2026-12-11T17:23:07+00:00",
-   "summary": "1 new ride"
+   "last_run": "2026-12-11T20:23:06+00:00",
+   "summary": "0 new rides"
   },
   {
    "name": "marketline arb alerts",
@@ -23,7 +23,7 @@
    "every": 180,
    "ok": true,
    "late": false,
-   "last_run": "2026-12-11T15:03:50+00:00",
+   "last_run": "2026-12-11T18:03:51+00:00",
    "summary": "31 events, 10 books, 0 arbs"
   }
  ]
