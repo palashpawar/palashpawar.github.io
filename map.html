@@ -405,7 +405,9 @@
         // the arc is drawn a→b (codes sorted); +1 = a plane flew a→b on this airline, -1 = b→a
         const dirs = [...new Set(legs.map(f => (f[2] === a ? 1 : -1)))];
         return { pair, carrier, legs, dirs, color: airlineOf(carrier)[1], width: 0.8 + 0.6 * legs.length, pts,
-                 speed: 70 / Math.max(len, 40), phase: (i * 0.37) % 1 };
+                 // trips per second from estimated flight time (30 min + 500 mph cruise), 1 hour = 0.6 s,
+                 // so the same route takes the same time at any zoom
+                 speed: 1 / (0.6 * (0.5 + miles(a, b) / 500)), phase: (i * 0.37) % 1 };
       });
 
       landDots = [];
