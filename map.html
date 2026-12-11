@@ -131,6 +131,7 @@
       AMS: ["Amsterdam Schiphol", 52.3105, 4.7683],
       DEL: ["Delhi", 28.5562, 77.1000],
       BOM: ["Mumbai", 19.0896, 72.8656],
+      NMI: ["Navi Mumbai", 18.9833, 73.0667],   // counted under Mumbai in cities
       MAA: ["Chennai", 12.9941, 80.1709],
     };
 
@@ -139,6 +140,7 @@
       ["2026-12-27", "UA3000", "AMS", "IAH"],   // sold as Swiss 3000, flown by United
       ["2026-12-27", "LX724", "ZRH", "AMS"],
       ["2026-12-27", "LX155", "BOM", "ZRH"],
+      ["2026-12-12", "6E780", "NMI", "DEL"],
       ["2026-12-05", "AI128", "LHR", "BOM"],
       ["2026-12-04", "AC858", "YYZ", "LHR"],
       ["2026-12-04", "AC594", "IAH", "YYZ"],
@@ -216,6 +218,7 @@
       KL: ["KLM", "#00a1de"],
       AI: ["Air India", "#d7282f"],
       LX: ["Swiss", "#e2001a"],
+      "6E": ["IndiGo", "#4757ff"],   // brand indigo, lightened to show on black
     };
     const airlineOf = num => airlines[num.slice(0, 2)] || [num.slice(0, 2), "#888888"];
 
