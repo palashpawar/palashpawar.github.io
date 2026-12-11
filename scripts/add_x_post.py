@@ -42,11 +42,30 @@ def unshorten(link):
     return " " + re.sub(r"^https?://(www\.)?|/$", "", real)
 
 
+def cashtags(text, symbol_of=None):
+    """oEmbed writes Solana cashtags as 'solana:<mint>'; turn them back into '$SYMBOL' (left as-is if unknown)."""
+    def swap(m):
+        try:
+            sym = (symbol_of or jupiter_symbol)(m.group(1))
+        except (OSError, ValueError):
+            sym = None
+        return f"${sym}" if sym else m.group(0)
+    return re.sub(r"\bsolana:([1-9A-HJ-NP-Za-km-z]{32,44})\b", swap, text)
+
+
+def jupiter_symbol(mint):
+    """Token symbol for a Solana mint from Jupiter's public token search (no key)."""
+    q = urllib.parse.urlencode({"query": mint})
+    with urllib.request.urlopen(f"https://lite-api.jup.ag/tokens/v2/search?{q}", timeout=20) as r:
+        return next((t.get("symbol") for t in json.load(r) if t.get("id") == mint), None)
+
+
 def main(url, *media):
     q = urllib.parse.urlencode({"url": url, "omit_script": 1, "dnt": 1})
     with urllib.request.urlopen(f"https://publish.x.com/oembed?{q}", timeout=20) as r:
         text, day = parse_oembed(json.load(r)["html"])
     text = re.sub(r"\s*https://t\.co/\w+", lambda m: unshorten(m.group(0).strip()), text).strip()
+    text = cashtags(text)
     post = {"url": url.split("?")[0], "date": day, "text": text}
     if media:
         post["media"] = []
@@ -70,6 +89,9 @@ def selftest():
          '<a href="https://t.co/abc">pic.x.com/abc</a></p>&mdash; Palash (@palashpawar7) '
          '<a href="https://x.com/palashpawar7/status/1?ref_src=twsrc">December 8, 2026</a></blockquote>')
     assert parse_oembed(m) == ("Kalshi has Texas & Utah\npriced low", "2026-12-08"), parse_oembed(m)
+    mint = "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+    assert cashtags(f"@solana's solana:{mint} pool", {mint: "NVDAx"}.get) == "@solana's $NVDAx pool"
+    assert cashtags(f"solana:{mint}", lambda _: None) == f"solana:{mint}"  # unknown mint stays readable as-is
     print("ok")
 
 
