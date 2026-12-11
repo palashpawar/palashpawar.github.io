@@ -648,12 +648,26 @@
     };
     document.getElementById("mapMode").click();   // start on the globe; the button switches to flat
 
-    let drag = null;
+    let drag = null, pinch = null;
+    const capture = id => { try { canvas.setPointerCapture(id); } catch {} };   // pointer may already be gone
+    const fingers = new Map();   // pointerId -> [x, y] for two-finger pinch zoom
+    const spread = () => { const [a, b] = [...fingers.values()]; return [Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
     canvas.addEventListener("pointerdown", e => {
-      if (Z.k > 1 || globe) { drag = { x: e.clientX, y: e.clientY, lon: globe ? G.lon : Z.lon, lat: globe ? G.lat : Z.lat, moved: false }; canvas.setPointerCapture(e.pointerId); }
+      if (e.pointerType === "touch") {
+        fingers.set(e.pointerId, [e.clientX, e.clientY]);
+        capture(e.pointerId);
+        if (fingers.size === 2) { drag = null; pinch = { d: spread()[0], k: Z.k }; tip.hidden = true; hover = null; return; }
+      }
+      if (Z.k > 1 || globe) { drag = { x: e.clientX, y: e.clientY, lon: globe ? G.lon : Z.lon, lat: globe ? G.lat : Z.lat, moved: false }; capture(e.pointerId); }
       onPoint(e);
     });
     canvas.addEventListener("pointermove", e => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && fingers.size >= 2) {   // zoom by how far the fingers spread, around their midpoint
+        const [d, x, y] = spread(), box = canvas.getBoundingClientRect();
+        zoomAt(pinch.k * d / pinch.d / Z.k, x - box.left, y - box.top);
+        return;
+      }
       if (!drag) return onPoint(e);
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) < 4) return;   // a tap still shows the tooltip
@@ -667,7 +681,7 @@
       Z.lon = drag.lon - dx / W * (VIEW.e - VIEW.w); Z.lat = drag.lat + dy / H * (VIEW.n - VIEW.s);
       redraw();
     });
-    const endDrag = () => { drag = null; canvas.style.cursor = ""; };
+    const endDrag = e => { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; drag = null; canvas.style.cursor = ""; };
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
     canvas.addEventListener("pointerleave", () => { hover = null; tip.hidden = true; if (still) draw(0); });
