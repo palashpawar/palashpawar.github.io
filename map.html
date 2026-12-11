@@ -30,10 +30,10 @@
     <h1>places</h1>
     <div class="board" id="board"></div>
     <div class="map-row">
-      <div class="dotmap-wrap"><canvas id="dotmap" aria-label="Map of every route flown"></canvas><div class="map-zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset zoom">reset</button></div><div class="dotmap-tip" id="tip" hidden></div></div>
+      <div class="dotmap-wrap"><canvas id="dotmap" aria-label="Map of every route flown"></canvas><div class="map-zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button><button type="button" id="zoomReset" aria-label="Reset zoom">reset</button><button type="button" id="mapMode" aria-pressed="false">globe</button></div><div class="dotmap-tip" id="tip" hidden></div></div>
       <div class="airline-legend" id="airlineLegend"></div>
     </div>
-    <p class="dotmap-note">hover or tap a route or airport · scroll or +/− to zoom, drag to pan</p>
+    <p class="dotmap-note" id="mapNote">hover or tap a route or airport · scroll or +/− to zoom, drag to pan</p>
     <h2 class="board-head">most recent flights</h2>
     <ul class="recent-rides recent-flights" id="recentFlights"></ul>
     <h2 class="board-head">on the ground · uber/lyft + lime/bird</h2>
@@ -284,7 +284,7 @@
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
         // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
-        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }; if (still) draw(0); });
+        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }; if (globe) spinTo(from, to); if (still) draw(0); });
         li.addEventListener("pointerleave", () => { hover = null; if (still) draw(0); });
         list.append(li);
       });
@@ -340,6 +340,9 @@
     const ASPECT = (BASE.n - BASE.s) / ((BASE.e - BASE.w) * KM);
     let VIEW = { ...BASE }, FULL = { ...BASE };
     const Z = { k: 1, lon: null, lat: null };   // zoom factor and view centre (lon/lat); k = 1 is the whole map
+    let globe = false;                           // flat map, or a 3-D dot globe (toggle button)
+    const G = { lat: 30, lon: -30, R: 0, cx: 0, cy: 0, target: null, idle: 0 };   // globe centre, radius, spin target
+    let globeDots = [], lastNow = 0;
     const canvas = document.getElementById("dotmap"), ctx = canvas.getContext("2d");
     const tip = document.getElementById("tip");
     let W = 0, H = 0, landDots = [], routes = [], hover = null, landGeo = null;
@@ -352,7 +355,59 @@
     };
     readInk();
     document.addEventListener("modechange", () => { readInk(); if (still) draw(0); });
-    const project = (lat, lon) => [(lon - VIEW.w) / (VIEW.e - VIEW.w) * W, (VIEW.n - lat) / (VIEW.n - VIEW.s) * H];
+    const flatProject = (lat, lon) => [(lon - VIEW.w) / (VIEW.e - VIEW.w) * W, (VIEW.n - lat) / (VIEW.n - VIEW.s) * H];
+    let project = flatProject;   // returns null for points the globe hides
+
+    // ---- globe: orthographic view of unit vectors (a vector longer than 1 sits above the surface) ----
+    const RAD = Math.PI / 180;
+    const toV = (lat, lon) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+    function gproj([X, Y, Zv]) {
+      const cl = Math.cos(G.lon * RAD), sl = Math.sin(G.lon * RAD), ca = Math.cos(G.lat * RAD), sa = Math.sin(G.lat * RAD);
+      const x1 = X * cl + Y * sl, y1 = -X * sl + Y * cl, depth = x1 * ca + Zv * sa, up = -x1 * sa + Zv * ca;
+      if (depth < 0 && y1 * y1 + up * up < 1) return null;   // behind the earth
+      return [G.cx + G.R * y1, G.cy - G.R * up, depth];
+    }
+    const globeProject = (lat, lon) => gproj(toV(lat, lon));
+    function spinTo(a, b) {   // face the middle of a route
+      const va = toV(airports[a][1], airports[a][2]), vb = toV(airports[b][1], airports[b][2]);
+      const m = va.map((v, j) => v + vb[j]), n = Math.hypot(...m);
+      G.target = { lat: Math.max(-60, Math.min(60, Math.asin(m[2] / n) / RAD)), lon: Math.atan2(m[1], m[0]) / RAD };
+    }
+    function stepGlobe(now) {
+      const dt = Math.min(Math.max(now - lastNow, 0), 100); lastNow = now;
+      if (G.target) {
+        const dl = ((G.target.lon - G.lon + 540) % 360) - 180, da = G.target.lat - G.lat, f = still ? 1 : Math.min(1, dt / 200);
+        G.lon += dl * f; G.lat += da * f;
+        if (Math.abs(dl) < 0.1 && Math.abs(da) < 0.1) G.target = null;
+      } else if (!still && !hover && !drag && now > G.idle) G.lon += dt / 1000 * 6;   // slow spin, 6°/s
+      for (const r of routes) r.pts = r.gpts.map(gproj);
+    }
+    // land as an even grid of dots on the sphere, sampled from an equirectangular land mask
+    function buildGlobeDots() {
+      const off = document.createElement("canvas"); off.width = 720; off.height = 360;
+      const o = off.getContext("2d");
+      for (const feature of landGeo.features) {
+        const polys = feature.geometry.type === "Polygon" ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+        for (const poly of polys) {
+          const lons = poly[0].map(q => q[0]), south = Math.min(...poly[0].map(q => q[1])) < -60;
+          const wraps = !south && Math.max(...lons) - Math.min(...lons) > 300;   // Antarctica is drawn edge to edge already
+          const east = lons.filter(l => l > 0).length > lons.length / 2;
+          const fix = lon => !wraps ? lon : east && lon < -150 ? lon + 360 : !east && lon > 150 ? lon - 360 : lon;
+          o.beginPath();
+          for (const ring of poly) ring.forEach(([lon, lat], k) => { const x = (fix(lon) + 180) * 2, y = (90 - lat) * 2; k ? o.lineTo(x, y) : o.moveTo(x, y); });
+          o.fill("evenodd");
+        }
+      }
+      const mask = o.getImageData(0, 0, 720, 360).data;
+      globeDots = [];
+      for (let lat = -84; lat <= 84; lat += 1.6) {
+        const n = Math.max(1, Math.round(360 * Math.cos(lat * RAD) / 1.6));
+        for (let i = 0; i < n; i++) {
+          const lon = -180 + (i + 0.5) * 360 / n;
+          if (mask[(Math.floor((90 - lat) * 2) * 720 + Math.floor((lon + 180) * 2)) * 4 + 3] > 128) globeDots.push(toV(lat, lon));
+        }
+      }
+    }
     const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }).toLowerCase();
 
     // one arc per airport pair + airline; flown more often → thicker
@@ -364,14 +419,51 @@
       groups.get(key).push(f);
     }
 
+    const routeInfo = (pair, carrier, legs, i) => {
+      const [a, b] = pair.split("-");
+      // the arc is drawn a→b (codes sorted); +1 = a plane flew a→b on this airline, -1 = b→a
+      return { pair, carrier, legs, dirs: [...new Set(legs.map(f => (f[2] === a ? 1 : -1)))], color: airlineOf(carrier)[1],
+               width: 0.8 + 0.6 * legs.length,
+               // trips per second from estimated flight time (30 min + 500 mph cruise), 1 hour = 0.6 s,
+               // so the same route takes the same time at any zoom
+               speed: 1 / (0.6 * (0.5 + miles(a, b) / 500)), phase: (i * 0.37) % 1 };
+    };
+    function sizeCanvas() {
+      const dpr = devicePixelRatio || 1;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const legendBeside = wrap => { const leg = document.getElementById("airlineLegend");
+      return leg && leg.getBoundingClientRect().top < wrap.getBoundingClientRect().bottom - 1 ? Math.round(leg.getBoundingClientRect().height) - 2 : 0; };
+
+    function layoutGlobe() {
+      const wrap = canvas.parentElement;
+      W = wrap.clientWidth; H = Math.max(Math.min(W, 440), legendBeside(wrap));
+      sizeCanvas();
+      G.R = (Math.min(W, H) / 2 - 10) * Z.k; G.cx = W / 2; G.cy = H / 2;
+      if (landGeo && !globeDots.length) buildGlobeDots();
+      routes = [...groups].map(([key, legs], i) => {
+        const [pair, carrier] = key.split("|"), [a, b] = pair.split("-");
+        const va = toV(airports[a][1], airports[a][2]), vb = toV(airports[b][1], airports[b][2]);
+        const w = Math.acos(Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2])), gpts = [];
+        for (let k = 0; k <= 60; k++) {   // great circle, lifted off the surface mid-flight (longer flights arc higher)
+          const t = k / 60, s1 = Math.sin((1 - t) * w) / Math.sin(w), s2 = Math.sin(t * w) / Math.sin(w);
+          const lift = 1 + 0.18 * (w / Math.PI) * Math.sin(Math.PI * t);
+          gpts.push([0, 1, 2].map(j => (s1 * va[j] + s2 * vb[j]) * lift));
+        }
+        return { ...routeInfo(pair, carrier, legs, i), gpts, pts: gpts.map(gproj) };
+      });
+    }
+
     function layout() {
+      project = globe ? globeProject : flatProject;
+      if (globe) return layoutGlobe();
       const wrap = canvas.parentElement;
       W = Math.max(wrap.clientWidth, 640);  // shortcut: phones scroll the map sideways instead of shrinking it
       // when the legend sits beside the map, grow the map to the legend's height and show more
       // latitude (same scale, no stretching) so the two line up
-      const leg = document.getElementById("airlineLegend");
-      const beside = leg && leg.getBoundingClientRect().top < wrap.getBoundingClientRect().bottom - 1;
-      H = Math.max(Math.round(W * ASPECT), beside ? Math.round(leg.getBoundingClientRect().height) - 2 : 0);
+      H = Math.max(Math.round(W * ASPECT), legendBeside(wrap));
       const span = H / W * (BASE.e - BASE.w) * KM, mid = (BASE.n + BASE.s) / 2 + 4;   // bias north: routes sit above the equator
       FULL = { w: BASE.w, e: BASE.e, n: Math.min(84, mid + span / 2), s: Math.min(84, mid + span / 2) - span };
       VIEW = { ...FULL };
@@ -382,10 +474,7 @@
         Z.lat = clamp(Z.lat ?? (FULL.n + FULL.s) / 2, FULL.s + sh / 2, FULL.n - sh / 2);
         VIEW = { w: Z.lon - sw / 2, e: Z.lon + sw / 2, n: Z.lat + sh / 2, s: Z.lat - sh / 2 };
       }
-      const dpr = devicePixelRatio || 1;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      canvas.style.width = W + "px"; canvas.style.height = H + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sizeCanvas();
 
       routes = [...groups].map(([key, legs], i) => {
         const [pair, carrier] = key.split("|");
@@ -402,12 +491,7 @@
           const t = k / 60, u = 1 - t;
           pts.push([u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2]);
         }
-        // the arc is drawn a→b (codes sorted); +1 = a plane flew a→b on this airline, -1 = b→a
-        const dirs = [...new Set(legs.map(f => (f[2] === a ? 1 : -1)))];
-        return { pair, carrier, legs, dirs, color: airlineOf(carrier)[1], width: 0.8 + 0.6 * legs.length, pts,
-                 // trips per second from estimated flight time (30 min + 500 mph cruise), 1 hour = 0.6 s,
-                 // so the same route takes the same time at any zoom
-                 speed: 1 / (0.6 * (0.5 + miles(a, b) / 500)), phase: (i * 0.37) % 1 };
+        return { ...routeInfo(pair, carrier, legs, i), pts };
       });
 
       landDots = [];
@@ -440,20 +524,34 @@
     function draw(now) {
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = ink.land;
-      for (const [x, y] of landDots) { ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 7); ctx.fill(); }
+      if (globe) {
+        stepGlobe(now);
+        ctx.strokeStyle = ink.land; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
+        ctx.beginPath(); ctx.arc(G.cx, G.cy, G.R, 0, 7); ctx.stroke();
+        for (const v of globeDots) {
+          const q = gproj(v);
+          if (!q || q[2] < 0) continue;
+          ctx.globalAlpha = 0.25 + 0.75 * q[2];   // dimmer toward the edge
+          ctx.fillRect(q[0] - 1.1, q[1] - 1.1, 2.2, 2.2);
+        }
+        ctx.globalAlpha = 1;
+      } else for (const [x, y] of landDots) { ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 7); ctx.fill(); }
 
       for (const r of routes) {
         const lit = !hover || (hover.route ? hover.route.pair === r.pair && (!hover.route.carrier || hover.route.carrier === r.carrier)
                                             : r.pair.split("-").includes(hover.code));
         ctx.globalAlpha = lit ? 0.85 : 0.12;
         ctx.strokeStyle = r.color; ctx.lineWidth = r.width;
-        ctx.beginPath(); r.pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+        ctx.beginPath(); let pen = false;   // lift the pen where the globe hides the arc
+        for (const q of r.pts) { if (!q) { pen = false; continue; } pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; }
+        ctx.stroke();
         if (still || !lit) continue;
         // one plane per direction actually flown: a bright head with a short trail behind it
         (hover && hover.route && hover.route.dir ? [hover.route.dir] : r.dirs).forEach(d => {   // a list row shows only its own direction
           const t = (r.phase + (d < 0 ? 0.5 : 0) + now / 1000 * r.speed) % 1, head = Math.floor(t * 60);
           for (let k = 0; k < 8 && head - k >= 0; k++) {
             const p = r.pts[d > 0 ? head - k : 60 - (head - k)];
+            if (!p) continue;
             ctx.globalAlpha = (1 - k / 8) * 0.9;
             ctx.fillStyle = ink.fg;
             ctx.beginPath(); ctx.arc(p[0], p[1], k ? 1.2 : 2, 0, 7); ctx.fill();
@@ -463,7 +561,9 @@
       ctx.globalAlpha = 1;
 
       codes.forEach((code, i) => {
-        const [x, y] = project(airports[code][1], airports[code][2]);
+        const xy = project(airports[code][1], airports[code][2]);
+        if (!xy) return;
+        const [x, y] = xy;
         // with a route lit, only its two airports stay bright
         ctx.globalAlpha = hover && hover.route && !hover.route.pair.split("-").includes(code) ? 0.12 : 1;
         if (!still) {
@@ -486,13 +586,16 @@
       const box = canvas.getBoundingClientRect(), mx = e.clientX - box.left, my = e.clientY - box.top;
       let best = null, bestD = 12;
       for (const code of codes) {
-        const [x, y] = project(airports[code][1], airports[code][2]), d = Math.hypot(mx - x, my - y);
+        const xy = project(airports[code][1], airports[code][2]);
+        if (!xy) continue;
+        const d = Math.hypot(mx - xy[0], my - xy[1]);
         if (d < bestD) { best = { code }; bestD = d; }
       }
       if (!best) {
         bestD = 7;
-        for (const r of routes) for (const [x, y] of r.pts) {
-          const d = Math.hypot(mx - x, my - y);
+        for (const r of routes) for (const q of r.pts) {
+          if (!q) continue;
+          const d = Math.hypot(mx - q[0], my - q[1]);
           if (d < bestD) { best = { route: r }; bestD = d; }
         }
       }
@@ -515,6 +618,7 @@
     function zoomAt(factor, mx = W / 2, my = H / 2) {
       const k = Math.min(Math.max(Z.k * factor, 1), MAXZ);
       if (k === Z.k) return false;
+      if (globe) { Z.k = k; tip.hidden = true; hover = null; redraw(); return true; }   // the globe just grows
       // keep the point under the cursor fixed
       const lon = VIEW.w + mx / W * (VIEW.e - VIEW.w), lat = VIEW.n - my / H * (VIEW.n - VIEW.s);
       const sw = (FULL.e - FULL.w) / k, sh = (FULL.n - FULL.s) / k;
@@ -533,10 +637,19 @@
     document.getElementById("zoomIn").onclick = () => zoomAt(2, ...mid());
     document.getElementById("zoomOut").onclick = () => zoomAt(0.5, ...mid());
     document.getElementById("zoomReset").onclick = () => zoomAt(1 / MAXZ);
+    const note = document.getElementById("mapNote"), flatNote = note.textContent;
+    document.getElementById("mapMode").onclick = e => {
+      globe = !globe; Z.k = 1; Z.lon = Z.lat = null; hover = null; tip.hidden = true; G.target = null;
+      e.currentTarget.textContent = globe ? "flat" : "globe"; e.currentTarget.setAttribute("aria-pressed", globe);
+      canvas.style.touchAction = globe ? "none" : "";   // on the globe a finger drag spins it
+      note.textContent = globe ? "hover or tap a route or airport · scroll or +/− to zoom, drag to spin" : flatNote;
+      canvas.parentElement.scrollLeft = 0;
+      redraw();
+    };
 
     let drag = null;
     canvas.addEventListener("pointerdown", e => {
-      if (Z.k > 1) { drag = { x: e.clientX, y: e.clientY, lon: Z.lon, lat: Z.lat, moved: false }; canvas.setPointerCapture(e.pointerId); }
+      if (Z.k > 1 || globe) { drag = { x: e.clientX, y: e.clientY, lon: globe ? G.lon : Z.lon, lat: globe ? G.lat : Z.lat, moved: false }; canvas.setPointerCapture(e.pointerId); }
       onPoint(e);
     });
     canvas.addEventListener("pointermove", e => {
@@ -544,6 +657,12 @@
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) < 4) return;   // a tap still shows the tooltip
       drag.moved = true; tip.hidden = true; hover = null; canvas.style.cursor = "grabbing";
+      if (globe) {   // spin: the surface follows the pointer
+        G.target = null; G.idle = performance.now() + 3000;
+        G.lon = drag.lon - dx / G.R / RAD; G.lat = Math.max(-80, Math.min(80, drag.lat + dy / G.R / RAD));
+        if (still) draw(0);
+        return;
+      }
       Z.lon = drag.lon - dx / W * (VIEW.e - VIEW.w); Z.lat = drag.lat + dy / H * (VIEW.n - VIEW.s);
       redraw();
     });
