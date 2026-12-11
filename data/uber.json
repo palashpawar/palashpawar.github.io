@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "totals": {
-  "rides": 114,
-  "miles": 833.4,
-  "minutes": 2069,
+  "rides": 115,
+  "miles": 939.4,
+  "minutes": 2350,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -36,9 +36,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2481.08
+  "spent": 2509.97
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "uttara nagar",
+   "to": "vile parle",
+   "city": "nashik",
+   "country": "india",
+   "miles": 106.0,
+   "minutes": 281,
+   "vehicle": "sedan intercity",
+   "airport": false,
+   "at": "2026-12-10",
+   "usd": 28.89,
+   "local": "\u20b92,579.15"
+  },
   {
    "month": "dec 2026",
    "from": "general vaidya nagar",
@@ -66,20 +80,6 @@
    "at": "2026-12-10",
    "usd": 1.05,
    "local": "\u20b993.39"
-  },
-  {
-   "month": "dec 2026",
-   "from": "general vaidya nagar",
-   "to": "uttara nagar",
-   "city": "nashik",
-   "country": "india",
-   "miles": 1.8,
-   "minutes": 8,
-   "airport": false,
-   "at": "2026-12-09",
-   "usd": 0.99,
-   "local": "\u20b988.48",
-   "vehicle": "auto"
   }
  ]
 }
