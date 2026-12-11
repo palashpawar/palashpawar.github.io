@@ -1626,6 +1626,11 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .recent-rides li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 5px 0; border-bottom: 1px solid var(--rule); }
 @media (max-width: 600px) { .recent-rides { grid-template-columns: 11ch minmax(0, 1fr) minmax(0, 6ch) max-content; } .recent-rides li > :nth-child(4), .recent-rides li > :nth-child(5), .recent-rides li > :nth-child(6) { display: none; } }
 .recent-rides .when, .recent-rides .dim { color: var(--dim); }
+.recent-flights { grid-template-columns: 11ch max-content minmax(0, max-content) max-content max-content minmax(9ch, max-content);
+  margin-bottom: 28px; }
+@media (max-width: 600px) { .recent-flights { grid-template-columns: 11ch max-content max-content minmax(0, 1fr); }
+  .recent-flights li > :nth-child(3), .recent-flights li > :nth-child(5) { display: none; }
+  .recent-flights li > :nth-child(4), .recent-flights li > :nth-child(6) { display: block; } }  /* undo the rides list's phone hiding */
 .recent-rides li > :last-child { text-align: right; }
 .recent-rides li > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }  /* one line per ride */
 

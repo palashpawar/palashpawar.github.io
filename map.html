@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612111200"/>
+  <link rel="stylesheet" href="style.css?v=202612111300"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -34,6 +34,8 @@
       <div class="airline-legend" id="airlineLegend"></div>
     </div>
     <p class="dotmap-note">hover or tap a route or airport · scroll or +/− to zoom, drag to pan</p>
+    <h2 class="board-head">most recent flights</h2>
+    <ul class="recent-rides recent-flights" id="recentFlights"></ul>
     <h2 class="board-head">on the ground · uber/lyft + lime/bird</h2>
     <div class="board" id="groundBoard"></div>
     <h2 class="board-head">most recent rides</h2>
@@ -259,13 +261,31 @@
       const list = document.getElementById("recentRides");
       u.recent.forEach(r => {
         const li = document.createElement("li");
-        const [y, m, d] = r.at.split("-").map(Number);  // "2026-12-07" -> "dec 7 2026", no timezone shift
-        const day = `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
-        [[day, "when"], [`${r.from} → ${r.to}`], [cars[`${r.at} ${r.from} → ${r.to}`] || r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
+        [[dayLabel(r.at), "when"], [`${r.from} → ${r.to}`], [cars[`${r.at} ${r.from} → ${r.to}`] || r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         list.append(li);
       });
     });
+    // "2026-12-07" -> "dec 7 2026", no timezone shift
+    function dayLabel(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
+    }
+
+    // ---- most recent flights: last 5 already flown (future-dated legs show up once their day comes) ----
+    {
+      const today = new Date().toLocaleDateString("en-CA");   // local YYYY-MM-DD
+      const city = c => airports[c][0].toLowerCase();
+      const list = document.getElementById("recentFlights");
+      flights.filter(f => f[0] <= today).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to]) => {
+        const li = document.createElement("li");
+        [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [num.replace(/^(..)/, "$1 ")],
+         [airlineOf(num)[0].toLowerCase(), "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
+          .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
+        list.append(li);
+      });
+    }
+
     function flipBoard(board, stats) { stats.forEach(([label, value], s) => {
       const box = document.createElement("div");
       box.className = "flap-stat";
