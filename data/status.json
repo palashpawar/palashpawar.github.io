@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-11T05:03:40+00:00",
-  "health": {
-    "model": "raspberry pi 3 model b",
-    "uptime_hours": 39.1,
-    "temp_c": 58.0,
-    "power_ok": true,
-    "disk_used_pct": 66
+ "updated": "2026-12-11T08:40:01+00:00",
+ "health": {
+  "model": "raspberry pi 3 model b",
+  "uptime_hours": 42.7,
+  "temp_c": 48.3,
+  "power_ok": true,
+  "disk_used_pct": 66
+ },
+ "jobs": [
+  {
+   "name": "uber + lyft rides",
+   "what": "reads ride receipts and updates the places page",
+   "every": 60,
+   "ok": true,
+   "late": false,
+   "last_run": "2026-12-11T08:23:07+00:00",
+   "summary": "0 new rides"
   },
-  "jobs": [
-    {
-      "name": "uber + lyft rides",
-      "what": "reads ride receipts and updates the places page",
-      "every": 60,
-      "ok": true,
-      "late": false,
-      "last_run": "2026-12-11T04:23:10+00:00",
-      "summary": "0 new rides"
-    },
-    {
-      "name": "marketline arb alerts",
-      "what": "pulls odds from 10 books and texts me any arbitrage",
-      "every": 180,
-      "ok": true,
-      "late": false,
-      "last_run": "2026-12-11T03:03:47+00:00",
-      "summary": "33 events, 10 books, 0 arbs"
-    }
-  ]
+  {
+   "name": "marketline arb alerts",
+   "what": "pulls odds from 10 books and texts me any arbitrage",
+   "every": 180,
+   "ok": true,
+   "late": false,
+   "last_run": "2026-12-11T06:03:49+00:00",
+   "summary": "31 events, 10 books, 0 arbs"
+  }
+ ]
 }
