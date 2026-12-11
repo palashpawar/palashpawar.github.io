@@ -91,12 +91,14 @@ def parse_receipt(text, when):
     if head:
         when = datetime.strptime(head.group(1), "%b %d, %Y")
     text = text[text.find("Trip details"):] if "Trip details" in text else text
-    m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*[,|]\s*(\d+)\s*min", text, re.I)
-    if not m:
+    # "4.89 kilometers, 11 minutes"; long trips add hours: "212.4 kilometers, 3 hours 12 minutes"
+    m = re.search(r"([\d.]+)\s*(miles?|mi|kilometers?|km)\s*[,|]\s*(?:(\d+)\s*h(?:ours?|rs?)?\b\s*)?(?:(\d+)\s*min)?", text, re.I)
+    if not m or not (m.group(3) or m.group(4)):
         return None
+    mins = int(m.group(3) or 0) * 60 + int(m.group(4) or 0)
     product = text.splitlines()[1] if text.startswith("Trip details") and "\n" in text else ""
     if re.search(r"(?i)scooter|bike|moped", product):  # Lime etc. booked in the Uber app
-        return {"scooter": True, "minutes": int(m.group(3)), "at": when.date().isoformat()}
+        return {"scooter": True, "minutes": mins, "at": when.date().isoformat()}
     if float(m.group(1)) < 0.2:
         return None  # zero-distance receipts are cancellation fees, not rides
     dist = float(m.group(1)) / (KM_PER_MI if m.group(2).lower().startswith("k") else 1)
@@ -112,7 +114,7 @@ def parse_receipt(text, when):
         return None
     a, b = a or (b[1], b[1], b[2]), b or (a[1], a[1], a[2])  # a bare place name ("Terminal 2") -> the other end's city
     return {"month": when.strftime("%b %Y").lower(), "from": a[0], "to": b[0], "city": a[1],
-            "country": a[2], "miles": round(dist, 1), "minutes": int(m.group(3)), "vehicle": product.lower(),
+            "country": a[2], "miles": round(dist, 1), "minutes": mins, "vehicle": product.lower(),
             "airport": "airport" in (stops[0] + stops[-1]).lower(), "at": when.date().isoformat()}  # date only: no ride times in the public file
 
 
@@ -300,6 +302,8 @@ def selftest():
     assert parse_lime("Thank you for riding with Lime.\nSummary\nStart Fee\n$1.00\nRiding - $0.54/min (8 min)\n$4.32") == 8
     assert parse_lime("Welcome to Lime!") is None
     assert parse_receipt(text.replace("5.20 kilometers", "0.00 kilometers"), when) is None
+    long = parse_receipt(text.replace("5.20 kilometers, 15 minutes", "212.40 kilometers, 3 hours 12 minutes"), when)
+    assert long["minutes"] == 192 and long["miles"] == 132.0, long  # trips over an hour were dropped before
     car = "Lyft\nYOUR RIDE TO 1 X ST ON DECEMBER 2, 2026 AT 11:46 PM\nStandard fare (0.61mi, 3m 29s)\n$6.76\nYour trip\nPickup 11:46 PM\n101 E 21st St, Austin, TX\nDrop-off 11:50 PM\n3600 Presidential Blvd, Austin-Bergstrom International Airport, Austin, TX"
     assert price_usd(text) == 0.96, price_usd(text)  # ₹85.58 at the fixed rate
     assert price_local(text) == "₹85.58" and price_local("Total\n$5.76\nx") is None
