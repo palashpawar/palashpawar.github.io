@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:14:39+00:00",
+ "updated": "2026-12-11T10:20:44+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -1121,14 +1121,14 @@
    "team": {
     "displayName": "Houston Rockets",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
-    "recordSummary": "18-5",
+    "recordSummary": "19-5",
     "standingSummary": "2nd in Southwest Division",
     "clubhouse": "https://www.espn.com/nba/team/_/name/hou/houston-rockets"
    },
    "events": [
     {
-     "id": "401937096",
-     "date": "2026-12-06T20:30Z",
+     "id": "401937117",
+     "date": "2026-12-11T03:30Z",
      "timeValid": true,
      "league": {
       "name": null,
@@ -1147,85 +1147,8 @@
        "competitors": [
         {
          "homeAway": "home",
-         "winner": true,
-         "score": "121",
-         "shootoutScore": null,
-         "team": {
-          "id": "10",
-          "displayName": "Houston Rockets",
-          "shortDisplayName": "Rockets",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/hou.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
          "winner": false,
-         "score": "110",
-         "shootoutScore": null,
-         "team": {
-          "id": "21",
-          "displayName": "Phoenix Suns",
-          "shortDisplayName": "Suns",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/phx.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "401937117",
-     "date": "2026-12-11T03:30Z",
-     "timeValid": true,
-     "league": {
-      "name": null,
-      "abbreviation": null
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": false,
-         "state": "pre"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": null,
-         "score": null,
+         "score": "113",
          "shootoutScore": null,
          "team": {
           "id": "12",
@@ -1251,8 +1174,8 @@
         },
         {
          "homeAway": "away",
-         "winner": null,
-         "score": null,
+         "winner": true,
+         "score": "127",
          "shootoutScore": null,
          "team": {
           "id": "10",
@@ -1433,6 +1356,83 @@
        ]
       }
      ]
+    },
+    {
+     "id": "401910128",
+     "date": "2026-12-17T01:30Z",
+     "timeValid": true,
+     "league": {
+      "name": null,
+      "abbreviation": null
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": null,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "10",
+          "displayName": "Houston Rockets",
+          "shortDisplayName": "Rockets",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/hou.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": null,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "15",
+          "displayName": "Milwaukee Bucks",
+          "shortDisplayName": "Bucks",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mil.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
     }
    ]
   }
@@ -1455,10 +1455,10 @@
   "61": "ba0c2f",
   "251": "af5c37",
   "68": "0033a0",
-  "10": "ce0e2d",
-  "21": "29127a",
   "12": "12173f",
+  "10": "ce0e2d",
   "4": "ce1141",
-  "18": "1d428a"
+  "18": "1d428a",
+  "15": "00471b"
  }
 }
