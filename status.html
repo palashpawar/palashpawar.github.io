@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612111900"/>
+  <link rel="stylesheet" href="style.css?v=202612111940"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -57,7 +57,7 @@
       const silent = (Date.now() - new Date(s.updated)) / 3600000;
       if (silent > 3.5) {   // past the 3-hour heartbeat: the pi itself may be down
         const b = document.getElementById("banner");
-        b.textContent = `the pi hasn't reported in ${Math.round(silent)} h, so it may be offline. the status below is from then.`;
+        b.textContent = `my raspberry pi hasn't reported in ${Math.round(silent)} h, so it may be offline. the status below is from then.`;
         b.hidden = false;
       }
       const h = s.health, health = document.getElementById("health");
@@ -76,7 +76,7 @@
                  el("p", "study-meta", `${j.last_run ? "last ran " + ago(j.last_run) : "never ran"} · ${j.summary}`));
         jobs.append(a);
       });
-      document.getElementById("checked").textContent = `last report from the pi ${ago(s.updated)}`;
+      document.getElementById("checked").textContent = `last report from my raspberry pi ${ago(s.updated)}`;
     }).catch(() => { const b = document.getElementById("banner"); b.textContent = "couldn't load the pi's status."; b.hidden = false; });
   </script>
 </body>
