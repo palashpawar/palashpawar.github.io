@@ -26,8 +26,6 @@ AUTHOR = ["-c", "user.name=pi3", "-c", "user.email=pi3@pi3.invalid"]
 JOBS = [
     {"name": "uber + lyft rides", "what": "reads ride receipts and updates the places page", "every": 60,
      "log": HOME / ".uber-feed" / "log"},
-    {"name": "x posts", "what": "checks @palashpawar7 for new posts and updates the x page", "every": 15,
-     "log": HOME / ".x-feed.log"},
     {"name": "marketline arb alerts", "what": "pulls odds from 10 books and texts me any arbitrage", "every": 180,
      "log": HOME / "marketline" / "alert.log", "proc": "alert-loop.cjs"},
 ]
