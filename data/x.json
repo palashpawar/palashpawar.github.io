@@ -1,6 +1,11 @@
 {
  "posts": [
   {
+   "url": "https://x.com/palashpawar7/status/2131214685093675312",
+   "date": "2026-12-11",
+   "text": "LPs in @solana's solana:Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh pool (tokenized @nvidia) lost an estimated $32k in one hour on nov 23, right before the US open.\n\nI pulled every pre-market swap since may with @coingecko_api. most monday mornings are fine. 5 bad ones account…"
+  },
+  {
    "url": "https://x.com/palashpawar7/status/2131211494125961388",
    "date": "2026-12-11",
    "text": "LPs in @solana's NVDAx pool (tokenized nvidia) lost an estimated $32k in one hour on nov 23, right before the US open.\n\nI pulled every pre-market swap since may with @coingecko's API. most monday mornings are fine. 5 bad ones account for all of the losses.\n\nlive:…"
