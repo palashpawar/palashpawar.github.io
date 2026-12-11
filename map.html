@@ -460,6 +460,8 @@
 
       codes.forEach((code, i) => {
         const [x, y] = project(airports[code][1], airports[code][2]);
+        // with a route lit, only its two airports stay bright
+        ctx.globalAlpha = hover && hover.route && !hover.route.pair.split("-").includes(code) ? 0.12 : 1;
         if (!still) {
           const p = ((now / 2400) + i * 0.13) % 1;
           ctx.strokeStyle = `rgba(91,140,255,${1 - p})`; ctx.lineWidth = 1;
@@ -468,6 +470,7 @@
         ctx.fillStyle = hover && hover.code === code ? ink.accent : ink.fg;
         ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
       });
+      ctx.globalAlpha = 1;
     }
 
     function showTip(html, x, y) {
