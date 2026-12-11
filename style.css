@@ -1449,6 +1449,8 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 /* home: nav on the name's row, allowed to run past the column over the art's empty top */
 .home-head { display: flex; align-items: center; gap: 8px 32px; width: max-content; margin-bottom: 16px; }
 .home-head h1 { margin-bottom: 0; }
+/* handwritten signature, tinted with the h1 colour so it follows the theme */
+.home-min h1 .sig { display: block; width: 280px; aspect-ratio: 728 / 186; background: currentColor; -webkit-mask: url(img/signature.png) center / contain no-repeat; mask: url(img/signature.png) center / contain no-repeat; }
 .home-head .topnav { padding-bottom: 26px; }   /* offsets the h1 rule + padding so the links centre on the name text */
 .home-head .topnav { flex-wrap: nowrap; white-space: nowrap; }
 @media (max-width: 1180px) { .home-head { width: auto; flex-wrap: wrap; } .home-head .topnav { flex-wrap: wrap; padding-bottom: 0; } }
