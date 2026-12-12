@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T20:40:01+00:00",
+ "updated": "2026-12-12T23:40:01+00:00",
  "health": {
   "model": "raspberry pi 3 model b",
-  "uptime_hours": 78.7,
-  "temp_c": 49.9,
+  "uptime_hours": 81.7,
+  "temp_c": 47.8,
   "power_ok": true,
   "disk_used_pct": 69
  },
@@ -14,7 +14,7 @@
    "every": 60,
    "ok": true,
    "late": false,
-   "last_run": "2026-12-12T20:23:08+00:00",
+   "last_run": "2026-12-12T23:23:08+00:00",
    "summary": "0 new rides"
   },
   {
@@ -23,7 +23,7 @@
    "every": 180,
    "ok": true,
    "late": false,
-   "last_run": "2026-12-12T18:03:56+00:00",
+   "last_run": "2026-12-12T21:03:57+00:00",
    "summary": "38 events, 10 books, 0 arbs"
   }
  ]
