@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:20:44+00:00",
+ "updated": "2026-12-12T20:48:26+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -351,88 +351,11 @@
    "team": {
     "displayName": "Paris Saint-Germain",
     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
-    "recordSummary": "10-2-1",
+    "recordSummary": "11-2-1",
     "standingSummary": "1st in French Ligue 1",
     "clubhouse": "https://www.espn.com/soccer/club/_/id/160/paris-saint-germain"
    },
    "events": [
-    {
-     "id": "401915286",
-     "date": "2026-12-08T20:00Z",
-     "timeValid": true,
-     "league": {
-      "name": "UEFA Champions League",
-      "abbreviation": "UEFA Champions League"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": true,
-         "state": "post"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": "1",
-         "shootoutScore": null,
-         "team": {
-          "id": "362",
-          "displayName": "Aston Villa",
-          "shortDisplayName": "Aston Villa",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/362.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": "1",
-         "shootoutScore": null,
-         "team": {
-          "id": "160",
-          "displayName": "Paris Saint-Germain",
-          "shortDisplayName": "PSG",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
     {
      "id": "401876370",
      "date": "2026-12-12T16:15Z",
@@ -444,18 +367,22 @@
      "competitions": [
       {
        "neutralSite": false,
-       "notes": [],
+       "notes": [
+        {
+         "headline": null
+        }
+       ],
        "status": {
         "type": {
-         "completed": false,
-         "state": "pre"
+         "completed": true,
+         "state": "post"
         }
        },
        "competitors": [
         {
          "homeAway": "home",
-         "winner": false,
-         "score": null,
+         "winner": true,
+         "score": "2",
          "shootoutScore": null,
          "team": {
           "id": "160",
@@ -482,7 +409,7 @@
         {
          "homeAway": "away",
          "winner": false,
-         "score": null,
+         "score": "0",
          "shootoutScore": null,
          "team": {
           "id": "6851",
@@ -562,10 +489,25 @@
          "score": null,
          "shootoutScore": null,
          "team": {
-          "id": "131554",
-          "displayName": "TBD Away",
-          "shortDisplayName": "TBD Away",
-          "logos": []
+          "id": "7084",
+          "displayName": "Mamelodi Sundowns",
+          "shortDisplayName": "M Sundowns",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/7084.png"
+           }
+          ]
          }
         }
        ]
@@ -601,6 +543,83 @@
           "displayName": "Saint-Pierre Milizac",
           "shortDisplayName": "St-Pierre",
           "logos": []
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "160",
+          "displayName": "Paris Saint-Germain",
+          "shortDisplayName": "PSG",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401876359",
+     "date": "2027-01-03T19:45Z",
+     "timeValid": true,
+     "league": {
+      "name": "French Ligue 1",
+      "abbreviation": "Ligue 1"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "175",
+          "displayName": "Lens",
+          "shortDisplayName": "Lens",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/175.png"
+           }
+          ]
          }
         },
         {
@@ -1443,11 +1462,11 @@
   "384": "0202fb",
   "359": "e20520",
   "393": "c8102e",
-  "362": "660e36",
   "160": "011F68",
   "6851": "000000",
-  "131554": "000000",
+  "7084": "ffd700",
   "134087": "000000",
+  "175": "E91514",
   "86": "ffffff",
   "97": "cd0000",
   "22439": "000000",
