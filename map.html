@@ -151,6 +151,7 @@
     };
 
     // Flights flown: [date, flight number, from, to]
+    // [date, flight, from, to, aircraft?]: aircraft is optional, e.g. "boeing 737-8"
     const flights = [
       ["2026-12-27", "UA3000", "AMS", "IAH"],   // sold as Swiss 3000, flown by United
       ["2026-12-27", "LX724", "ZRH", "AMS"],
@@ -289,10 +290,10 @@
     {
       const city = c => airports[c][0].toLowerCase();
       const list = document.getElementById("recentFlights");
-      [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to]) => {
+      [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to, plane]) => {
         const li = document.createElement("li");
         [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [num.replace(/^(..)/, "$1 ")],
-         [airlineOf(num)[0].toLowerCase(), "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
+         [airlineOf(num)[0].toLowerCase() + (plane ? ` · ${plane.toLowerCase()}` : ""), "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
         // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
