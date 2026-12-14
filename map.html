@@ -296,8 +296,9 @@
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
         // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
-        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }; if (globe) spinTo(from, to); if (still) draw(0); });
-        li.addEventListener("pointerleave", () => { hover = null; if (still) draw(0); });
+        // hover zooms the globe to the route; leaving returns to the resting zoom (G.zoomTo ?? Z.k: even mid-animation)
+        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }; if (globe) { if (G.zoomBack == null) G.zoomBack = G.zoomTo ?? Z.k; spinTo(from, to); } if (still) draw(0); });
+        li.addEventListener("pointerleave", () => { hover = null; if (globe && G.zoomBack != null) { G.zoomTo = G.zoomBack; G.zoomBack = null; } if (still) draw(0); });
         list.append(li);
       });
     }
@@ -384,11 +385,19 @@
       const va = toV(airports[a][1], airports[a][2]), vb = toV(airports[b][1], airports[b][2]);
       const m = va.map((v, j) => v + vb[j]), n = Math.hypot(...m);
       G.target = { lat: Math.max(-60, Math.min(60, Math.asin(m[2] / n) / RAD)), lon: Math.atan2(m[1], m[0]) / RAD };
+      // zoom so the route spans ~60% of the globe either side of centre; short hops hit the max zoom
+      const half = Math.acos(Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2])) / 2;
+      G.zoomTo = Math.min(Math.max(0.6 / Math.sin(Math.max(half, 0.01)), 1), MAXZ);
     }
     function stepGlobe(now) {
       const dt = Math.min(Math.max(now - lastNow, 0), 100); lastNow = now;
+      const f = still ? 1 : Math.min(1, dt / 200);
+      if (G.zoomTo != null) {
+        Z.k += (G.zoomTo - Z.k) * f; G.R = G.R0 * Z.k;
+        if (Math.abs(G.zoomTo - Z.k) < 0.005) { Z.k = G.zoomTo; G.R = G.R0 * Z.k; G.zoomTo = null; }
+      }
       if (G.target) {
-        const dl = ((G.target.lon - G.lon + 540) % 360) - 180, da = G.target.lat - G.lat, f = still ? 1 : Math.min(1, dt / 200);
+        const dl = ((G.target.lon - G.lon + 540) % 360) - 180, da = G.target.lat - G.lat;
         G.lon += dl * f; G.lat += da * f;
         if (Math.abs(dl) < 0.1 && Math.abs(da) < 0.1) G.target = null;
       } else if (!still && !hover && !drag && now > G.idle) G.lon += dt / 1000 * 6;   // slow spin, 6°/s
@@ -453,7 +462,7 @@
       const wrap = canvas.parentElement;
       W = wrap.clientWidth; H = Math.max(Math.min(W, 440), legendBeside(wrap));
       sizeCanvas();
-      G.R = (Math.min(W, H) / 2 - 10) * Z.k; G.cx = W / 2; G.cy = H / 2;
+      G.R0 = Math.min(W, H) / 2 - 10; G.R = G.R0 * Z.k; G.cx = W / 2; G.cy = H / 2;
       if (landGeo && !globeDots.length) buildGlobeDots();
       routes = [...groups].map(([key, legs], i) => {
         const [pair, carrier] = key.split("|"), [a, b] = pair.split("-");
@@ -630,7 +639,7 @@
     function zoomAt(factor, mx = W / 2, my = H / 2) {
       const k = Math.min(Math.max(Z.k * factor, 1), MAXZ);
       if (k === Z.k) return false;
-      if (globe) { Z.k = k; tip.hidden = true; hover = null; redraw(); return true; }   // the globe just grows
+      if (globe) { Z.k = k; G.zoomTo = G.zoomBack = null; tip.hidden = true; hover = null; redraw(); return true; }   // the globe just grows
       // keep the point under the cursor fixed
       const lon = VIEW.w + mx / W * (VIEW.e - VIEW.w), lat = VIEW.n - my / H * (VIEW.n - VIEW.s);
       const sw = (FULL.e - FULL.w) / k, sh = (FULL.n - FULL.s) / k;
@@ -651,7 +660,7 @@
     document.getElementById("zoomReset").onclick = () => zoomAt(1 / MAXZ);
     const note = document.getElementById("mapNote"), flatNote = note.textContent;
     document.getElementById("mapMode").onclick = e => {
-      globe = !globe; Z.k = 1; Z.lon = Z.lat = null; hover = null; tip.hidden = true; G.target = null;
+      globe = !globe; Z.k = 1; Z.lon = Z.lat = null; hover = null; tip.hidden = true; G.target = G.zoomTo = G.zoomBack = null;
       e.currentTarget.textContent = globe ? "flat" : "globe"; e.currentTarget.setAttribute("aria-pressed", globe);
       canvas.style.touchAction = globe ? "none" : "";   // on the globe a finger drag spins it
       note.textContent = globe ? "hover or tap a route or airport · scroll or +/− to zoom, drag to spin" : flatNote;
