@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612112010"/>
+  <link rel="stylesheet" href="style.css?v=202612141200"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -293,7 +293,7 @@
       [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to, plane]) => {
         const li = document.createElement("li");
         [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [num.replace(/^(..)/, "$1 ")],
-         [airlineOf(num)[0].toLowerCase() + (plane ? ` · ${plane.toLowerCase()}` : ""), "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
+         [airlineOf(num)[0].toLowerCase(), "dim"], [plane ? plane.toLowerCase() : "", "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
         // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
