@@ -721,13 +721,15 @@
     addEventListener("resize", () => { layout(); if (still) draw(0); });
     if (still) draw(0);
     else (function loop(now) { draw(now); requestAnimationFrame(loop); })(performance.now());
-
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script>
+    // after topojson loads: fetched any earlier, the outlines could arrive first and fail to decode, leaving no land
     // land outlines (Natural Earth 1:110m via world-atlas); routes still draw if this fails
     fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json")
       .then(r => r.json())
       .then(topo => { landGeo = topojson.feature(topo, topo.objects.land); layout(); if (still) draw(0); })
       .catch(() => {});
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 </body>
 </html>
