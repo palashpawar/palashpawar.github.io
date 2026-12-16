@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:45:21+00:00",
+ "updated": "2026-12-16T18:00:28+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -361,21 +361,17 @@
    },
    "events": [
     {
-     "id": "401876370",
-     "date": "2026-12-12T16:15Z",
+     "id": "401931554",
+     "date": "2026-12-16T16:00Z",
      "timeValid": true,
      "league": {
-      "name": "French Ligue 1",
-      "abbreviation": "Ligue 1"
+      "name": "FIFA Intercontinental Cup",
+      "abbreviation": "FIFA Intercontinental Cup"
      },
      "competitions": [
       {
        "neutralSite": false,
-       "notes": [
-        {
-         "headline": null
-        }
-       ],
+       "notes": [],
        "status": {
         "type": {
          "completed": true,
@@ -414,83 +410,6 @@
          "homeAway": "away",
          "winner": false,
          "score": "0",
-         "shootoutScore": null,
-         "team": {
-          "id": "6851",
-          "displayName": "Paris FC",
-          "shortDisplayName": "Paris FC",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/6851.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "401931554",
-     "date": "2026-12-16T16:00Z",
-     "timeValid": true,
-     "league": {
-      "name": "FIFA Intercontinental Cup",
-      "abbreviation": "FIFA Intercontinental Cup"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": false,
-         "state": "pre"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": null,
-         "shootoutScore": null,
-         "team": {
-          "id": "160",
-          "displayName": "Paris Saint-Germain",
-          "shortDisplayName": "PSG",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": null,
          "shootoutScore": null,
          "team": {
           "id": "7084",
@@ -622,6 +541,83 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/175.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "160",
+          "displayName": "Paris Saint-Germain",
+          "shortDisplayName": "PSG",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401876358",
+     "date": "2027-01-16T16:15Z",
+     "timeValid": true,
+     "league": {
+      "name": "French Ligue 1",
+      "abbreviation": "Ligue 1"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "7868",
+          "displayName": "Angers",
+          "shortDisplayName": "Angers",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/7868.png"
            }
           ]
          }
@@ -1386,10 +1382,10 @@
   "393": "c8102e",
   "366": "EB172B",
   "160": "011F68",
-  "6851": "000000",
   "7084": "ffd700",
   "134087": "000000",
   "175": "E91514",
+  "7868": "1a1a1a",
   "86": "ffffff",
   "97": "cd0000",
   "22439": "000000",
