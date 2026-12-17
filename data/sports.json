@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:02:50+00:00",
+ "updated": "2026-12-17T22:51:01+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -665,87 +665,6 @@
    },
    "events": [
     {
-     "id": "401882769",
-     "date": "2026-12-13T20:00Z",
-     "timeValid": true,
-     "league": {
-      "name": "Spanish LALIGA",
-      "abbreviation": "LALIGA"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [
-        {
-         "headline": null
-        }
-       ],
-       "status": {
-        "type": {
-         "completed": true,
-         "state": "post"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": true,
-         "score": "5",
-         "shootoutScore": null,
-         "team": {
-          "id": "86",
-          "displayName": "Real Madrid",
-          "shortDisplayName": "Real Madrid",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": "0",
-         "shootoutScore": null,
-         "team": {
-          "id": "97",
-          "displayName": "Osasuna",
-          "shortDisplayName": "Osasuna",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/97.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
      "id": "401938083",
      "date": "2026-12-17T20:00Z",
      "timeValid": true,
@@ -759,15 +678,15 @@
        "notes": [],
        "status": {
         "type": {
-         "completed": false,
-         "state": "pre"
+         "completed": true,
+         "state": "post"
         }
        },
        "competitors": [
         {
          "homeAway": "home",
          "winner": false,
-         "score": null,
+         "score": "1",
          "shootoutScore": null,
          "team": {
           "id": "22439",
@@ -778,8 +697,8 @@
         },
         {
          "homeAway": "away",
-         "winner": false,
-         "score": null,
+         "winner": true,
+         "score": "3",
          "shootoutScore": null,
          "team": {
           "id": "86",
@@ -953,6 +872,83 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2922.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401882739",
+     "date": "2027-01-09T20:00Z",
+     "timeValid": true,
+     "league": {
+      "name": "Spanish LALIGA",
+      "abbreviation": "LALIGA"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "86",
+          "displayName": "Real Madrid",
+          "shortDisplayName": "Real Madrid",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "1538",
+          "displayName": "Levante",
+          "shortDisplayName": "Levante",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/1538.png"
            }
           ]
          }
@@ -1386,11 +1382,11 @@
   "134087": "000000",
   "175": "E91514",
   "7868": "1a1a1a",
-  "86": "ffffff",
-  "97": "cd0000",
   "22439": "000000",
+  "86": "ffffff",
   "90": "3366CC",
   "2922": "0000ff",
+  "1538": "C8142F",
   "251": "af5c37",
   "68": "0033a0",
   "10": "ce0e2d",
