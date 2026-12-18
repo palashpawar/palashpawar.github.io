@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-18",
  "totals": {
-  "rides": 118,
-  "miles": 943.6,
-  "minutes": 2366,
+  "rides": 119,
+  "miles": 945.4,
+  "minutes": 2377,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2512.23
+  "spent": 2512.98
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "baner",
+   "city": "pune",
+   "country": "india",
+   "miles": 1.8,
+   "minutes": 11,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-18",
+   "usd": 0.75,
+   "local": "\u20b967.41"
+  },
   {
    "month": "dec 2026",
    "from": "aundh",
@@ -67,20 +81,6 @@
    "at": "2026-12-18",
    "usd": 0.48,
    "local": "\u20b942.75"
-  },
-  {
-   "month": "dec 2026",
-   "from": "kharghar",
-   "to": "kharghar",
-   "city": "panvel",
-   "country": "india",
-   "miles": 3.1,
-   "minutes": 11,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-11",
-   "usd": 1.3,
-   "local": "\u20b9115.86"
   }
  ]
 }
