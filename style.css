@@ -1471,10 +1471,17 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .verdict { padding: 0 6px; border: 1px solid var(--rule); }
 .verdict.yes { color: var(--accent); border-color: var(--accent); }
 
-/* graphics */
+/* graphics: a swipeable carousel; the script in graphics.html tilts the side cards */
 .page.graphics-page { max-width: 1180px; }
-.graphics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 28px 20px; }
-.graphics figure { margin: 0; }
+.graphics-page .research-intro { margin-bottom: 14px; }
+.graphics { --w: min(660px, 86vw, calc((100vh - 110px) * 0.8));   /* a whole chart plus its caption fits one screen */
+  display: flex; position: relative; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px calc(50% - var(--w) / 2); }
+.graphics::-webkit-scrollbar { display: none; }
+.graphics figure { flex: 0 0 var(--w); margin: 0; scroll-snap-align: center; }
+.graphics figure > :first-child { display: block; }   /* tilted instead of the figure, so snapping stays centred */
 .graphics img, .graphics video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border: 1px solid var(--rule); box-sizing: border-box; }
 .graphics a:hover img { border-color: var(--accent); }
-.graphics figcaption { color: var(--dim); font-size: 13px; margin-top: 8px; }
+.graphics figcaption { color: var(--dim); font-size: 13px; margin-top: 8px; text-align: center; }
+.graphics-step { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 0 0 8px; color: var(--dim); font-size: 13px; }
+.graphics-step button { font: inherit; font-size: 15px; color: var(--fg); background: none; border: 1px solid var(--rule); padding: 8px 18px; cursor: pointer; }
+.graphics-step button:hover { color: var(--accent); border-color: var(--accent); }

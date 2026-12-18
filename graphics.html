@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612181300"/>
+  <link rel="stylesheet" href="style.css?v=202612181430"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -39,6 +39,7 @@
     </div>
     <h1>graphics</h1>
     <p class="research-intro">charts i make from sports and prediction market data, newest first. i make them for <a href="https://x.com/palashpawar7" target="_blank" rel="noopener">x ↗</a>. odds and records are from the day i made each one.</p>
+    <div class="graphics-step"><button type="button" id="prev" aria-label="Previous chart">←</button><span id="count"></span><button type="button" id="next" aria-label="Next chart">→</button></div>
     <div class="graphics">
       <figure><a href="img/graphics/ucl-top8-champions.webp" target="_blank" rel="noopener"><img src="img/graphics/ucl-top8-champions.webp" width="1080" height="1350" loading="lazy" alt="The last two Champions League winners both finished outside the top 8 of the league phase: PSG, 11th and 15th."></a><figcaption>dec 10 2026 · champions league finish vs how far they went</figcaption></figure>
       <figure><video controls muted playsinline preload="none" width="1080" height="1350" poster="img/graphics/kalshi-cfp-season.webp" src="img/graphics/kalshi-cfp-season.mp4" aria-label="Animation of Kalshi title odds against net EPA per play for each week&#x27;s projected 12-team College Football Playoff field."></video><figcaption>dec 8 2026 · the playoff race, week by week</figcaption></figure>
@@ -50,5 +51,39 @@
       <figure><a href="img/graphics/kalshi-weather-calibration.webp" target="_blank" rel="noopener"><img src="img/graphics/kalshi-weather-calibration.webp" width="1080" height="1350" loading="lazy" alt="My weather model beat NOAA&#x27;s but not Kalshi: Brier scores of 0.119, 0.162 and 0.068 on 2,961 temperature contracts."></a><figcaption>dec 8 2026 · my weather model vs kalshi</figcaption></figure>
     </div>
   </main>
+  <script>
+    const box = document.querySelector(".graphics"), figs = [...box.children], count = document.getElementById("count");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let at = 0;
+    function pose() {   // tilt, shrink and fade each card by its distance from the middle
+      const w = figs[0].offsetWidth, mid = box.scrollLeft + box.clientWidth / 2;
+      const dist = figs.map(f => (f.offsetLeft + w / 2 - mid) / w);
+      at = dist.reduce((best, d, i) => Math.abs(d) < Math.abs(dist[best]) ? i : best, 0);
+      figs.forEach((f, i) => {
+        const d = dist[i], far = Math.abs(d), c = Math.max(-1, Math.min(1, d));
+        f.firstElementChild.style.transform = still || far < 0.005 ? "" : `perspective(1400px) translateX(${-d * 12}%) rotateY(${-c * 34}deg) scale(${1 - Math.abs(c) * 0.14})`;
+        f.style.opacity = Math.max(0, 1 - far * 0.4); f.style.zIndex = 100 - Math.round(far * 10);
+        f.querySelector("figcaption").style.opacity = far < 0.4 ? 1 : 0;
+        if (i !== at) f.querySelector("video")?.pause();
+      });
+      count.textContent = `${at + 1} / ${figs.length}`;
+    }
+    function go(i) {
+      i = (i + figs.length) % figs.length;
+      box.scrollTo({ left: figs[i].offsetLeft + figs[i].offsetWidth / 2 - box.clientWidth / 2, behavior: still ? "auto" : "smooth" });
+    }
+    box.addEventListener("scroll", pose, { passive: true });
+    addEventListener("resize", pose);
+    // a side card comes forward when clicked; the middle one opens full size
+    figs.forEach((f, i) => f.addEventListener("click", e => { if (i !== at) { e.preventDefault(); go(i); } }, true));
+    document.getElementById("prev").onclick = () => go(at - 1);
+    document.getElementById("next").onclick = () => go(at + 1);
+    addEventListener("keydown", e => {
+      if (e.target.closest("video") || e.metaKey || e.altKey || e.ctrlKey) return;
+      if (e.key === "ArrowLeft") go(at - 1); else if (e.key === "ArrowRight") go(at + 1); else return;
+      e.preventDefault();
+    });
+    pose();
+  </script>
 </body>
 </html>
