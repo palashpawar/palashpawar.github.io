@@ -47,7 +47,7 @@ def teams_from_page():
 def schedule_urls(path, team_id, soccer):
     # same feeds the page uses: soccer needs results + fixtures across all competitions
     base = f"{API}/{'soccer/all' if soccer else path}/teams/{team_id}/schedule"
-    return [base, base + "?fixture=true"] if soccer else [base, base + "?seasontype=3"]  # seasontype=3: playoffs
+    return [base, base + "?fixture=true"] if soccer else [base + "?seasontype=2", base + "?seasontype=3"]  # 2 = regular season, 3 = playoffs
 
 
 def slim_logos(logos):

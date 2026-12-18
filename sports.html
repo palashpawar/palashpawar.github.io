@@ -170,10 +170,11 @@
     // Next game: first fixture that hasn't finished. Soccer uses the "all" feed so cup and
     // Champions League games count too; fixture=true returns upcoming games rather than results.
     // Soccer's feed returns results by default and upcoming games with fixture=true, so it needs
-    // both; the other sports return the regular season by default and playoffs with seasontype=3.
+    // both; the other sports need the regular season (2) and playoffs (3) by name, because ESPN's
+    // default switches to the playoffs when they start.
     const scheduleUrls = ([path, id, , soccer]) => {
       const base = `https://site.api.espn.com/apis/site/v2/sports/${soccer ? "soccer/all" : path}/teams/${id}/schedule`;
-      return soccer ? [base, `${base}?fixture=true`] : [base, `${base}?seasontype=3`];
+      return soccer ? [base, `${base}?fixture=true`] : [`${base}?seasontype=2`, `${base}?seasontype=3`];
     };
     // Hourly snapshot of the same ESPN feeds, saved by .github/workflows/update-sports.yml
     // (scripts/update_sports.py). Used for any team whose live request fails.
