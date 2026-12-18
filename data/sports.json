@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:51:01+00:00",
+ "updated": "2026-12-18T09:44:26+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -692,7 +692,15 @@
           "id": "22439",
           "displayName": "Real Ávila",
           "shortDisplayName": "Real Ávila",
-          "logos": []
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default-dark.png"
+           }
+          ]
          }
         },
         {
@@ -968,6 +976,87 @@
     "clubhouse": "https://www.espn.com/college-football/team/_/id/251/texas-longhorns"
    },
    "events": [
+    {
+     "id": "401869545",
+     "date": "2026-12-05T21:00Z",
+     "timeValid": true,
+     "league": {
+      "name": null,
+      "abbreviation": null
+     },
+     "competitions": [
+      {
+       "neutralSite": true,
+       "notes": [
+        {
+         "headline": "SEC Championship"
+        }
+       ],
+       "status": {
+        "type": {
+         "completed": true,
+         "state": "post"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": true,
+         "score": "34",
+         "shootoutScore": null,
+         "team": {
+          "id": "61",
+          "displayName": "Georgia Bulldogs",
+          "shortDisplayName": "Georgia",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/61.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": "17",
+         "shootoutScore": null,
+         "team": {
+          "id": "251",
+          "displayName": "Texas Longhorns",
+          "shortDisplayName": "Texas",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/251.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
     {
      "id": "401874297",
      "date": "2026-12-19T20:30Z",
@@ -1387,6 +1476,7 @@
   "90": "3366CC",
   "2922": "0000ff",
   "1538": "C8142F",
+  "61": "ba0c2f",
   "251": "af5c37",
   "68": "0033a0",
   "10": "ce0e2d",
