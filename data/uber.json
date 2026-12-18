@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-18",
  "totals": {
-  "rides": 116,
-  "miles": 942.5,
-  "minutes": 2361,
+  "rides": 117,
+  "miles": 943.0,
+  "minutes": 2363,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2511.27
+  "spent": 2511.75
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "aundh",
+   "city": "pune",
+   "country": "india",
+   "miles": 0.5,
+   "minutes": 2,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-18",
+   "usd": 0.48,
+   "local": "\u20b942.75"
+  },
   {
    "month": "dec 2026",
    "from": "kharghar",
@@ -67,20 +81,6 @@
    "at": "2026-12-10",
    "usd": 28.89,
    "local": "\u20b92,579.15"
-  },
-  {
-   "month": "dec 2026",
-   "from": "general vaidya nagar",
-   "to": "uttara nagar",
-   "city": "nashik",
-   "country": "india",
-   "miles": 1.6,
-   "minutes": 8,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-10",
-   "usd": 0.88,
-   "local": "\u20b978.67"
   }
  ]
 }
