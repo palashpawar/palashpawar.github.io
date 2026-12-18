@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:44:26+00:00",
+ "updated": "2026-12-18T16:18:20+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -696,6 +696,13 @@
            {
             "rel": [
              "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default.png"
+           },
+           {
+            "rel": [
+             "full",
              "dark"
             ],
             "href": "https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default-dark.png"
@@ -889,12 +896,12 @@
      ]
     },
     {
-     "id": "401882739",
-     "date": "2027-01-09T20:00Z",
-     "timeValid": true,
+     "id": "401945482",
+     "date": "2027-01-06T20:00Z",
+     "timeValid": false,
      "league": {
-      "name": "Spanish LALIGA",
-      "abbreviation": "LALIGA"
+      "name": "Spanish Copa del Rey",
+      "abbreviation": "Copa del Rey"
      },
      "competitions": [
       {
@@ -909,6 +916,18 @@
        "competitors": [
         {
          "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "21290",
+          "displayName": "CE Europa",
+          "shortDisplayName": "Europa",
+          "logos": []
+         }
+        },
+        {
+         "homeAway": "away",
          "winner": false,
          "score": null,
          "shootoutScore": null,
@@ -930,33 +949,6 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": null,
-         "shootoutScore": null,
-         "team": {
-          "id": "1538",
-          "displayName": "Levante",
-          "shortDisplayName": "Levante",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/1538.png"
            }
           ]
          }
@@ -1475,7 +1467,7 @@
   "86": "ffffff",
   "90": "3366CC",
   "2922": "0000ff",
-  "1538": "C8142F",
+  "21290": "000000",
   "61": "ba0c2f",
   "251": "af5c37",
   "68": "0033a0",
