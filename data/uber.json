@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-19",
  "totals": {
-  "rides": 120,
-  "miles": 946.1,
-  "minutes": 2381,
+  "rides": 121,
+  "miles": 952.1,
+  "minutes": 2411,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2513.46
+  "spent": 2515.68
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "agarkar nagar",
+   "city": "pune",
+   "country": "india",
+   "miles": 6.0,
+   "minutes": 30,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-19",
+   "usd": 2.22,
+   "local": "\u20b9198.30"
+  },
   {
    "month": "dec 2026",
    "from": "aundh",
@@ -67,20 +81,6 @@
    "at": "2026-12-18",
    "usd": 0.75,
    "local": "\u20b967.41"
-  },
-  {
-   "month": "dec 2026",
-   "from": "aundh",
-   "to": "aundh",
-   "city": "pune",
-   "country": "india",
-   "miles": 0.6,
-   "minutes": 3,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-18",
-   "usd": 0.48,
-   "local": "\u20b942.75"
   }
  ]
 }
