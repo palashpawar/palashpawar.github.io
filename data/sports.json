@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:21:04+00:00",
+ "updated": "2026-12-19T22:14:01+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -361,12 +361,12 @@
    },
    "events": [
     {
-     "id": "401931554",
-     "date": "2026-12-16T16:00Z",
+     "id": "401937577",
+     "date": "2026-12-19T20:00Z",
      "timeValid": true,
      "league": {
-      "name": "FIFA Intercontinental Cup",
-      "abbreviation": "FIFA Intercontinental Cup"
+      "name": "Coupe de France",
+      "abbreviation": "Coupe de France"
      },
      "competitions": [
       {
@@ -381,85 +381,8 @@
        "competitors": [
         {
          "homeAway": "home",
-         "winner": true,
-         "score": "2",
-         "shootoutScore": null,
-         "team": {
-          "id": "160",
-          "displayName": "Paris Saint-Germain",
-          "shortDisplayName": "PSG",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
          "winner": false,
          "score": "0",
-         "shootoutScore": null,
-         "team": {
-          "id": "7084",
-          "displayName": "Mamelodi Sundowns",
-          "shortDisplayName": "M Sundowns",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/7084.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "401937577",
-     "date": "2026-12-19T20:00Z",
-     "timeValid": true,
-     "league": {
-      "name": "Coupe de France",
-      "abbreviation": "Coupe de France"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": false,
-         "state": "pre"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": null,
          "shootoutScore": null,
          "team": {
           "id": "134087",
@@ -470,8 +393,8 @@
         },
         {
          "homeAway": "away",
-         "winner": false,
-         "score": null,
+         "winner": true,
+         "score": "6",
          "shootoutScore": null,
          "team": {
           "id": "160",
@@ -618,6 +541,83 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/7868.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "160",
+          "displayName": "Paris Saint-Germain",
+          "shortDisplayName": "PSG",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401915273",
+     "date": "2027-01-20T20:00Z",
+     "timeValid": true,
+     "league": {
+      "name": "UEFA Champions League",
+      "abbreviation": "UEFA Champions League"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "2572",
+          "displayName": "Como",
+          "shortDisplayName": "Como",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2572.png"
            }
           ]
          }
@@ -1068,7 +1068,7 @@
        "status": {
         "type": {
          "completed": false,
-         "state": "pre"
+         "state": "in"
         }
        },
        "competitors": [
@@ -1458,11 +1458,11 @@
   "359": "e20520",
   "393": "c8102e",
   "366": "EB172B",
-  "160": "011F68",
-  "7084": "ffd700",
   "134087": "000000",
+  "160": "011F68",
   "175": "E91514",
   "7868": "1a1a1a",
+  "2572": "4169E1",
   "22439": "000000",
   "86": "ffffff",
   "90": "3366CC",
