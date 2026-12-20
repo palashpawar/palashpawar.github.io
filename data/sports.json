@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:05:09+00:00",
+ "updated": "2026-12-20T18:30:54+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -32,14 +32,14 @@
    "team": {
     "displayName": "Manchester United",
     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-    "recordSummary": "2-5-8",
-    "standingSummary": "19th in English Premier League",
+    "recordSummary": "2-5-9",
+    "standingSummary": "20th in English Premier League",
     "clubhouse": "https://www.espn.com/soccer/club/_/id/360/manchester-united"
    },
    "events": [
     {
-     "id": "401879207",
-     "date": "2026-12-13T19:00Z",
+     "id": "401879204",
+     "date": "2026-12-20T16:30Z",
      "timeValid": true,
      "league": {
       "name": "English Premier League",
@@ -63,84 +63,7 @@
         {
          "homeAway": "home",
          "winner": true,
-         "score": "2",
-         "shootoutScore": null,
-         "team": {
-          "id": "384",
-          "displayName": "Crystal Palace",
-          "shortDisplayName": "C Palace",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/384.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": "1",
-         "shootoutScore": null,
-         "team": {
-          "id": "360",
-          "displayName": "Manchester United",
-          "shortDisplayName": "Man Utd",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/360.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "401879204",
-     "date": "2026-12-20T16:30Z",
-     "timeValid": true,
-     "league": {
-      "name": "English Premier League",
-      "abbreviation": "Premier League"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": false,
-         "state": "pre"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": null,
+         "score": "3",
          "shootoutScore": null,
          "team": {
           "id": "359",
@@ -167,7 +90,7 @@
         {
          "homeAway": "away",
          "winner": false,
-         "score": null,
+         "score": "2",
          "shootoutScore": null,
          "team": {
           "id": "360",
@@ -341,6 +264,83 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/366.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401878728",
+     "date": "2027-01-02T12:30Z",
+     "timeValid": true,
+     "league": {
+      "name": "English Premier League",
+      "abbreviation": "Premier League"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "331",
+          "displayName": "Brighton & Hove Albion",
+          "shortDisplayName": "Brighton",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/331.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "360",
+          "displayName": "Manchester United",
+          "shortDisplayName": "Man Utd",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/360.png"
            }
           ]
          }
@@ -1453,11 +1453,11 @@
   }
  },
  "colors": {
-  "384": "0202fb",
-  "360": "da020e",
   "359": "e20520",
+  "360": "da020e",
   "393": "c8102e",
   "366": "EB172B",
+  "331": "0606fa",
   "134087": "000000",
   "160": "011F68",
   "175": "E91514",
