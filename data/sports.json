@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T18:30:54+00:00",
+ "updated": "2026-12-20T22:29:20+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -500,6 +500,83 @@
      ]
     },
     {
+     "id": "401947452",
+     "date": "2027-01-09T20:00Z",
+     "timeValid": false,
+     "league": {
+      "name": "Coupe de France",
+      "abbreviation": "Coupe de France"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "7718",
+          "displayName": "Concarneau",
+          "shortDisplayName": "Concarneau",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/7718.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/7718.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "160",
+          "displayName": "Paris Saint-Germain",
+          "shortDisplayName": "PSG",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "401876358",
      "date": "2027-01-16T16:15Z",
      "timeValid": true,
@@ -575,83 +652,6 @@
        ]
       }
      ]
-    },
-    {
-     "id": "401915273",
-     "date": "2027-01-20T20:00Z",
-     "timeValid": true,
-     "league": {
-      "name": "UEFA Champions League",
-      "abbreviation": "UEFA Champions League"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": false,
-         "state": "pre"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": null,
-         "shootoutScore": null,
-         "team": {
-          "id": "2572",
-          "displayName": "Como",
-          "shortDisplayName": "Como",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2572.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
-         "score": null,
-         "shootoutScore": null,
-         "team": {
-          "id": "160",
-          "displayName": "Paris Saint-Germain",
-          "shortDisplayName": "PSG",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/160.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
     }
    ]
   },
@@ -659,88 +659,11 @@
    "team": {
     "displayName": "Real Madrid",
     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-    "recordSummary": "13-1-3",
+    "recordSummary": "14-1-3",
     "standingSummary": "2nd in Spanish LALIGA",
     "clubhouse": "https://www.espn.com/soccer/club/_/id/86/real-madrid"
    },
    "events": [
-    {
-     "id": "401938083",
-     "date": "2026-12-17T20:00Z",
-     "timeValid": true,
-     "league": {
-      "name": "Spanish Copa del Rey",
-      "abbreviation": "Copa del Rey"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": true,
-         "state": "post"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": "1",
-         "shootoutScore": null,
-         "team": {
-          "id": "22439",
-          "displayName": "Real Ávila",
-          "shortDisplayName": "Real Ávila",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default-dark.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": true,
-         "score": "3",
-         "shootoutScore": null,
-         "team": {
-          "id": "86",
-          "displayName": "Real Madrid",
-          "shortDisplayName": "Real Madrid",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
-           }
-          ]
-         }
-        }
-       ]
-      }
-     ]
-    },
     {
      "id": "401882763",
      "date": "2026-12-20T20:00Z",
@@ -752,18 +675,22 @@
      "competitions": [
       {
        "neutralSite": false,
-       "notes": [],
+       "notes": [
+        {
+         "headline": null
+        }
+       ],
        "status": {
         "type": {
-         "completed": false,
-         "state": "pre"
+         "completed": true,
+         "state": "post"
         }
        },
        "competitors": [
         {
          "homeAway": "home",
          "winner": false,
-         "score": null,
+         "score": "0",
          "shootoutScore": null,
          "team": {
           "id": "90",
@@ -789,8 +716,8 @@
         },
         {
          "homeAway": "away",
-         "winner": false,
-         "score": null,
+         "winner": true,
+         "score": "3",
          "shootoutScore": null,
          "team": {
           "id": "86",
@@ -949,6 +876,83 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401882739",
+     "date": "2027-01-09T20:00Z",
+     "timeValid": true,
+     "league": {
+      "name": "Spanish LALIGA",
+      "abbreviation": "LALIGA"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "86",
+          "displayName": "Real Madrid",
+          "shortDisplayName": "Real Madrid",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/86.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "1538",
+          "displayName": "Levante",
+          "shortDisplayName": "Levante",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/1538.png"
            }
           ]
          }
@@ -1233,7 +1237,7 @@
        "status": {
         "type": {
          "completed": false,
-         "state": "pre"
+         "state": "in"
         }
        },
        "competitors": [
@@ -1461,13 +1465,13 @@
   "134087": "000000",
   "160": "011F68",
   "175": "E91514",
+  "7718": "000000",
   "7868": "1a1a1a",
-  "2572": "4169E1",
-  "22439": "000000",
-  "86": "ffffff",
   "90": "3366CC",
+  "86": "ffffff",
   "2922": "0000ff",
   "21290": "000000",
+  "1538": "C8142F",
   "251": "af5c37",
   "68": "0033a0",
   "154": "2c2a29",
