@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-20",
  "totals": {
-  "rides": 125,
-  "miles": 981.5,
-  "minutes": 2578,
+  "rides": 126,
+  "miles": 982.1,
+  "minutes": 2582,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2527.24
+  "spent": 2527.72
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "kothrud",
+   "to": "kothrud",
+   "city": "pune",
+   "country": "india",
+   "miles": 0.6,
+   "minutes": 4,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-20",
+   "usd": 0.48,
+   "local": "\u20b942.75"
+  },
   {
    "month": "dec 2026",
    "from": "aundh",
@@ -67,20 +81,6 @@
    "at": "2026-12-19",
    "usd": 4.3,
    "local": "\u20b9384.08"
-  },
-  {
-   "month": "dec 2026",
-   "from": "bhawani peth",
-   "to": "wagholi",
-   "city": "pune",
-   "country": "india",
-   "miles": 10.0,
-   "minutes": 90,
-   "vehicle": "uber go ac",
-   "airport": false,
-   "at": "2026-12-19",
-   "usd": 4.42,
-   "local": "\u20b9395.08"
   }
  ]
 }
