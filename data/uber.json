@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "totals": {
-  "rides": 124,
-  "miles": 976.7,
-  "minutes": 2559,
+  "rides": 125,
+  "miles": 981.5,
+  "minutes": 2578,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2524.95
+  "spent": 2527.24
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "deccan gymkhana",
+   "city": "pune",
+   "country": "india",
+   "miles": 4.8,
+   "minutes": 19,
+   "vehicle": "go priority",
+   "airport": false,
+   "at": "2026-12-20",
+   "usd": 2.29,
+   "local": "\u20b9204.09"
+  },
   {
    "month": "dec 2026",
    "from": "wagholi",
@@ -67,20 +81,6 @@
    "at": "2026-12-19",
    "usd": 4.42,
    "local": "\u20b9395.08"
-  },
-  {
-   "month": "dec 2026",
-   "from": "agarkar nagar",
-   "to": "camp",
-   "city": "pune",
-   "country": "india",
-   "miles": 1.5,
-   "minutes": 14,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-19",
-   "usd": 0.55,
-   "local": "\u20b949.22"
   }
  ]
 }
