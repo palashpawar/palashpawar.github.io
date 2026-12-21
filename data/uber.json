@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "totals": {
-  "rides": 127,
-  "miles": 987.6,
-  "minutes": 2605,
+  "rides": 128,
+  "miles": 994.4,
+  "minutes": 2632,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2529.89
+  "spent": 2534.11
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "koregaon park",
+   "city": "pune",
+   "country": "india",
+   "miles": 6.8,
+   "minutes": 27,
+   "vehicle": "go sedan",
+   "airport": false,
+   "at": "2026-12-21",
+   "usd": 4.22,
+   "local": "\u20b9376.87"
+  },
   {
    "month": "dec 2026",
    "from": "kothrud",
@@ -67,20 +81,6 @@
    "at": "2026-12-20",
    "usd": 0.48,
    "local": "\u20b942.75"
-  },
-  {
-   "month": "dec 2026",
-   "from": "aundh",
-   "to": "deccan gymkhana",
-   "city": "pune",
-   "country": "india",
-   "miles": 4.8,
-   "minutes": 19,
-   "vehicle": "go priority",
-   "airport": false,
-   "at": "2026-12-20",
-   "usd": 2.29,
-   "local": "\u20b9204.09"
   }
  ]
 }
