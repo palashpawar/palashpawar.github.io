@@ -29,7 +29,7 @@ OUT = ROOT / "data" / "uber.json"
 HOME = pathlib.Path.home() / ".uber-feed"
 CONFIG = HOME / "config.json"   # {"user": "...@gmail.com", "app_password": "..."}, chmod 600
 SEEN = HOME / "seen.json"       # Message-IDs already counted
-RECENT_KEPT = 3
+RECENT_KEPT = 5
 KM_PER_MI = 1.609344
 COUNTRY = {"us": "united states", "usa": "united states", "u.s.": "united states", "ca": "canada",
            "es": "spain", "fr": "france", "in": "india", "uk": "united kingdom", "gb": "united kingdom"}
