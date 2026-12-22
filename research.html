@@ -38,12 +38,18 @@
       </nav>
     </div>
     <h1>research log</h1>
-    <p class="research-intro">questions i've tested, newest first. 16 so far, 3 found something that held up. most of the answers are no, and i keep them here because a clean no is still an answer.</p>
+    <p class="research-intro">questions i've tested, newest first. 17 so far, 3 found something that held up. most of the answers are no, and i keep them here because a clean no is still an answer.</p>
     <article class="study">
       <p class="study-head"><span class="when">dec 2026</span><span class="verdict yes">holds in 2 leagues</span></p>
       <h2>should the nearest defender close down while the pass is still traveling, or hold?</h2>
-      <p>when she was within reach and went, the attack played through her less often: 3.1 points less in the nwsl (ci 0.5–5.6) and 5.0 less in the wsl (ci 2.3–7.7), from about 34% when she held. i wrote the test down first, then ran it once on 205 matches i&#x27;d set aside. it&#x27;s an association, not proof: two of my own fairness checks didn&#x27;t come back clean, so part of the gap may be the situation and not the choice.</p>
+      <p>when she was within reach and went, the attack played through her less often: 2.5 points less in the nwsl (ci 0.1–4.9) and 4.2 less in the wsl (ci 1.5–7.0), from about 32% when she held. i wrote the test down first and ran it on 205 matches i&#x27;d set aside. then i found a timing bug in my code, fixed it and reran, and both effects got smaller. the nwsl one only just holds, and a stricter definition loses it. it&#x27;s an association, not proof: two of my own checks didn&#x27;t come back clean, so part of the gap may be the situation and not the choice.</p>
       <p class="study-meta">csas 2027 data challenge · skillcorner tracking, nwsl 2025 + wsl 2024/25, 14,342 passes</p>
+    </article>
+    <article class="study">
+      <p class="study-head"><span class="when">dec 2026</span><span class="verdict no">rule failed</span></p>
+      <h2>do liquidity providers in tokenized stocks reliably lose money when the u.s. market reopens after a weekend?</h2>
+      <p>i said it had to lose in at least 70% of weeks. it was 55% for nvdax and 48% for tslax, so no weekly rule. the risk is rare and big instead: $32.2k of the $33.6k nvdax providers lost came on one morning, nov 23. losses are measured against the price 15 minutes after each swap, before any hedging.</p>
+      <p class="study-meta">nvdax, tslax + spyx pools on solana, 1.48m swaps · <a href="https://reopen-risk.vercel.app" target="_blank" rel="noopener">live ↗</a> · <a href="https://github.com/palashpawar/reopen-risk" target="_blank" rel="noopener">code ↗</a></p>
     </article>
     <article class="study">
       <p class="study-head"><span class="when">nov 2026</span><span class="verdict no">rejected</span></p>
