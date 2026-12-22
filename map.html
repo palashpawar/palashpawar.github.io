@@ -264,7 +264,7 @@
                       ["airports", codes.length], ["miles", totalMiles.toLocaleString()]]);
     // uber: totals + last rides, kept current by scripts/uber_feed.py on pi3 (neighbourhoods only, no addresses)
     // data/cars.json: hand-written make/model per ride, keyed "<date> <from> → <to>" as shown in the list,
-    // e.g. {"2026-12-09 general vaidya nagar → uttara nagar": "bajaj re"}; falls back to the ride type
+    // e.g. {"2026-12-09 general vaidya nagar → uttara nagar": "bajaj re"}; overrides the feed model and ride type
     const cars = fetch("data/cars.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     Promise.all([fetch("data/uber.json", { cache: "no-cache" }).then(r => r.json()), cars]).then(([u, cars]) => {
       const t = u.totals;
@@ -274,7 +274,7 @@
       const list = document.getElementById("recentRides");
       u.recent.forEach(r => {
         const li = document.createElement("li");
-        [[dayLabel(r.at), "when"], [`${r.from} → ${r.to}`], [cars[`${r.at} ${r.from} → ${r.to}`] || r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
+        [[dayLabel(r.at), "when"], [`${r.from} → ${r.to}`], [cars[`${r.at} ${r.from} → ${r.to}`] || r.make_model || r.vehicle || "", "dim"], [r.city, "dim"], [`${r.miles.toFixed(1)} mi`], [`${r.minutes} min`, "dim"], [r.usd == null ? "" : r.local ? `${r.local} ($${r.usd.toFixed(2)})` : `$${r.usd.toFixed(2)}`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         list.append(li);
       });

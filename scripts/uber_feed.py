@@ -9,6 +9,12 @@ Only coarse data is published: month, city, neighbourhood, miles, minutes. Stree
 addresses, house numbers and plus codes are dropped by `area()`. Credentials and the
 list of receipts already counted live in ~/.uber-feed/ on the Pi, never in the repo.
 
+Optional Indian vehicle labels: put the rc-check checkout on PYTHONPATH and add
+"rc_url" (HTTPS) and "rc_key" to the private config for an authorized provider.
+Run --backfill-cars --dry-run to preview existing rides, then --backfill-cars
+to include them in the normal update and push. Both can incur lookup charges.
+Without those settings no registration is sent. Never publish a mock result.
+
     python3 scripts/uber_feed.py --dry-run   # print what would be added, change nothing
     python3 scripts/uber_feed.py             # update data/uber.json, commit and push
     python3 scripts/uber_feed.py --test      # parser self-checks
@@ -229,6 +235,59 @@ def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout
 
 
+def vehicle_label(record, plate):
+    data = record.get("data") or record
+    make = data.get("maker") or data.get("make")
+    label = data.get("maker_model") or data.get("make_model")
+    if not label and isinstance(make, str) and isinstance(data.get("model"), str):
+        label = make + " " + data["model"]
+    if not isinstance(label, str):
+        return None
+    label = " ".join(label.lower().split())
+    if (not re.fullmatch(r"[a-z0-9][a-z0-9 .&()+/-]{1,59}", label)
+            or label in ("unknown", "n/a", "none")
+            or plate in re.sub("[^A-Z0-9]", "", label.upper())):
+        return None
+    return label
+
+
+def enrich_cars(recent, receipts, cfg):
+    if not cfg.get("rc_url", "").startswith("https://") or not cfg.get("rc_key"):
+        return False
+    try:
+        from rc_check import VehicleClient, normalize_plate
+    except ImportError:
+        print("Vehicle lookup skipped: add rc-check to PYTHONPATH", file=sys.stderr)
+        return False
+    client = VehicleClient(cfg["rc_url"], cfg["rc_key"])
+    if client.mock:
+        return False
+    changed = False
+    fields = ("at", "from", "to", "vehicle", "miles", "minutes", "local")
+    for ride in recent:
+        if ride.get("country") != "india" or ride.get("make_model"):
+            continue
+        matches = [body for parsed, body in receipts
+                   if all(parsed.get(k) == ride.get(k) for k in fields)]
+        if len(matches) != 1:
+            continue
+        match = re.search(r"(?im)^license plate\s*:\s*([^\r\n]+)", matches[0])
+        if not match:
+            continue
+        try:
+            plate = normalize_plate(match[1])
+            label = vehicle_label(client.lookup(plate), plate)
+        except Exception:
+            # Validation and provider errors may contain the plate or credentials.
+            print("Vehicle lookup failed, keeping ride type", file=sys.stderr)
+            continue
+        if label:
+            ride["make_model"] = label
+            changed = True
+            print(ride["at"], label)
+    return changed
+
+
 def main(dry):
     cfg = json.loads(CONFIG.read_text())
     seen = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
@@ -236,10 +295,14 @@ def main(dry):
         git("pull", "--rebase", "-q")
     state = json.loads(OUT.read_text())
     since = datetime.fromisoformat(state["updated"]) - timedelta(days=2)  # overlap; seen.json stops double counting
+    backfill = "--backfill-cars" in sys.argv
+    if backfill and state["recent"]:
+        since = min(since, min(datetime.fromisoformat(r["at"]) for r in state["recent"]) - timedelta(days=1))
+    receipts = []
     added = []
     for sender, parse in (("uber.com", parse_receipt), ("lyftmail.com", parse_lyft)):
         for mid, when, text in fetch(cfg, since, sender):
-            if mid in seen:
+            if mid in seen and not (backfill and sender == "uber.com"):
                 continue
             ride = parse(text, when)
             if ride is None:
@@ -247,6 +310,10 @@ def main(dry):
             ride["usd"] = price_usd(text)
             if price_local(text):
                 ride["local"] = price_local(text)
+            if sender == "uber.com":
+                receipts.append((ride, text))
+            if mid in seen:
+                continue
             added.append(ride)
             if dry:
                 print(ride)
@@ -267,20 +334,25 @@ def main(dry):
             continue
         add_scooter(state, minutes, usd)
         seen.add(mid)
+    enriched = enrich_cars(state["recent"], receipts, cfg)
     if dry:
         print(f"{len(added)} new ride(s) (dry run, nothing written)")
         return
     if added:
         state["updated"] = datetime.now(timezone.utc).date().isoformat()
+    if added or enriched:
         OUT.write_text(json.dumps(state, indent=1) + "\n")
         git("add", str(OUT))
-        git("commit", "-q", "-m", f"Uber feed: {len(added)} new ride(s)")
+        git("commit", "-q", "-m", f"Uber feed: {len(added)} new ride(s)" if added else "Uber feed: add vehicle labels")
         SEEN.write_text(json.dumps(sorted(seen)))  # counted once committed, even if the push below fails
     git("push", "-q")  # also retries a commit an earlier failed push left behind
     print(f"{len(added)} new ride(s)")
 
 
 def selftest():
+    assert vehicle_label({"data": {"maker": "Honda", "model": "City"}}, "MH15AB1234") == "honda city"
+    assert vehicle_label({"maker_model": "City MH15 AB 1234"}, "MH15AB1234") is None
+    assert vehicle_label({}, "MH15AB1234") is None
     assert area("XRM5+5FC, Ashirvad Nagar, RTO Colony, Uttara Nagar, Nashik, Maharashtra 422011, India") == ("uttara nagar", "nashik", "india")
     assert area("Shop No 10, Panchavati Karanja Rd, near x, Ramkund, Panchavati, Nashik, Maharashtra 422003, India")[0] == "panchavati"
     # street right before the city -> fall back to the city, never the street
