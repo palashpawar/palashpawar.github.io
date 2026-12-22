@@ -9,11 +9,13 @@ Only coarse data is published: month, city, neighbourhood, miles, minutes. Stree
 addresses, house numbers and plus codes are dropped by `area()`. Credentials and the
 list of receipts already counted live in ~/.uber-feed/ on the Pi, never in the repo.
 
-Optional Indian vehicle labels: put the rc-check checkout on PYTHONPATH and add
+RegCheck: ~/.uber-feed/regcheck.json contains {"username": "..."}.
+Only newly counted Indian Uber rides qualify. Keep regcheck.sqlite on the Pi:
+it records the three lifetime attempts, including timeouts. No dry-run lookups.
+
+Alternative Indian vehicle provider: put the rc-check checkout on PYTHONPATH and add
 "rc_url" (HTTPS) and "rc_key" to the private config for an authorized provider.
-Run --backfill-cars --dry-run to preview existing rides, then --backfill-cars
-to include them in the normal update and push. Both can incur lookup charges.
-Without those settings no registration is sent. Never publish a mock result.
+Only this alternative supports --backfill-cars, which can incur lookup charges.
 
     python3 scripts/uber_feed.py --dry-run   # print what would be added, change nothing
     python3 scripts/uber_feed.py             # update data/uber.json, commit and push
@@ -26,6 +28,10 @@ import imaplib
 import json
 import pathlib
 import re
+import sqlite3
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -251,6 +257,53 @@ def vehicle_label(record, plate):
     return label
 
 
+def regcheck_label(mid, plate, username, database):
+    """Reserve before POST. A timeout may still consume a credit."""
+    with sqlite3.connect(database) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS attempts (receipt TEXT PRIMARY KEY, label TEXT)")
+        db.execute("BEGIN IMMEDIATE")
+        previous = db.execute("SELECT label FROM attempts WHERE receipt=?", (mid,)).fetchone()
+        if previous:
+            return previous[0]
+        if db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0] >= 3:
+            return None
+        user = urllib.parse.urlencode({"username": username})
+        with urllib.request.urlopen("https://www.regcheck.org.uk/ajax/getcredits.aspx?" + user, timeout=12) as response:
+            if int(response.read()) <= 0:
+                return None
+        db.execute("INSERT INTO attempts(receipt) VALUES (?)", (mid,))
+        db.commit()
+        body = urllib.parse.urlencode({"RegistrationNumber": plate, "username": username}).encode()
+        with urllib.request.urlopen("https://www.regcheck.org.uk/api/reg.asmx/CheckIndia", body, timeout=90) as response:
+            root = ET.fromstring(response.read())
+        record = json.loads(root.findtext(".//{*}vehicleJson"))
+        make, model = (record[k]["CurrentTextValue"] for k in ("CarMake", "CarModel"))
+        if any(not isinstance(v, str) or v.strip().lower() in ("", "unknown", "n/a", "none", "null", "-")
+               for v in (make, model)):
+            return None
+        label = vehicle_label({"make": make, "model": model}, plate)
+        db.execute("UPDATE attempts SET label=? WHERE receipt=?", (label, mid))
+        return label
+
+
+def label_new_uber(ride, mid, text, home):
+    if not mid or ride.get("country") != "india" or ride.get("make_model"):
+        return
+    match = re.search(r"(?im)^license plate\s*:\s*([^\r\n]+)", text)
+    if not match:
+        return
+    plate = re.sub(r"[ .-]", "", match[1]).upper()
+    if not re.fullmatch(r"[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2}", plate):
+        return
+    try:
+        username = json.loads((home / "regcheck.json").read_text())["username"]
+        label = regcheck_label(mid, plate, username, home / "regcheck.sqlite")
+        if label:
+            ride["make_model"] = label
+    except Exception:
+        print("RegCheck unavailable, keeping ride type", file=sys.stderr)
+
+
 def enrich_cars(recent, receipts, cfg):
     if not cfg.get("rc_url", "").startswith("https://") or not cfg.get("rc_key"):
         return False
@@ -298,6 +351,7 @@ def main(dry):
     backfill = "--backfill-cars" in sys.argv
     if backfill and state["recent"]:
         since = min(since, min(datetime.fromisoformat(r["at"]) for r in state["recent"]) - timedelta(days=1))
+    regcheck = (HOME / "regcheck.json").is_file()
     receipts = []
     added = []
     for sender, parse in (("uber.com", parse_receipt), ("lyftmail.com", parse_lyft)):
@@ -311,7 +365,7 @@ def main(dry):
             if price_local(text):
                 ride["local"] = price_local(text)
             if sender == "uber.com":
-                receipts.append((ride, text))
+                receipts.append((ride, text, mid if mid not in seen else None))
             if mid in seen:
                 continue
             added.append(ride)
@@ -334,10 +388,16 @@ def main(dry):
             continue
         add_scooter(state, minutes, usd)
         seen.add(mid)
-    enriched = enrich_cars(state["recent"], receipts, cfg)
     if dry:
         print(f"{len(added)} new ride(s) (dry run, nothing written)")
         return
+    enriched = False
+    if regcheck:
+        for ride, text, mid in receipts:
+            if any(ride is row for row in state["recent"]):
+                label_new_uber(ride, mid, text, HOME)
+    else:
+        enriched = enrich_cars(state["recent"], [(r, text) for r, text, _ in receipts], cfg)
     if added:
         state["updated"] = datetime.now(timezone.utc).date().isoformat()
     if added or enriched:
