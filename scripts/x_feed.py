@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put new charts I post on X at the front of the carousel in graphics.html.
 
-Runs hourly on pi3 from cron. Headless Chromium loads x.com/palashpawar7 signed out (X shows
+Runs daily on pi3 from cron. Headless Chromium loads x.com/palashpawar7 signed out (X shows
 the newest few posts that way). A photo counts as a chart when it is 4:5, the size I make them
 all; other photos and text posts are ignored. Only posts newer than data-last-post in
 graphics.html are looked at, so a chart taken off the page by hand stays off.
