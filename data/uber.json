@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-24",
  "totals": {
-  "rides": 133,
-  "miles": 1008.4,
-  "minutes": 2700,
+  "rides": 134,
+  "miles": 1009.6,
+  "minutes": 2708,
   "airport": 22,
   "longest": 111.6,
   "cities": [
@@ -37,9 +37,24 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2539.36
+  "spent": 2539.88
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "aundh",
+   "city": "pune",
+   "country": "india",
+   "miles": 1.2,
+   "minutes": 8,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-24",
+   "usd": 0.52,
+   "local": "\u20b946.65",
+   "make_model": "tvs king"
+  },
   {
    "month": "dec 2026",
    "from": "aundh",
@@ -95,20 +110,6 @@
    "at": "2026-12-21",
    "usd": 2.98,
    "local": "\u20b9266.50"
-  },
-  {
-   "month": "dec 2026",
-   "from": "koregaon park",
-   "to": "ghorpadi",
-   "city": "pune",
-   "country": "india",
-   "miles": 1.0,
-   "minutes": 6,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-21",
-   "usd": 0.48,
-   "local": "\u20b942.75"
   }
  ]
 }
