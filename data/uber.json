@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-25",
  "totals": {
-  "rides": 135,
-  "miles": 1139.0,
-  "minutes": 3010,
+  "rides": 137,
+  "miles": 1143.3,
+  "minutes": 3037,
   "airport": 22,
   "longest": 129.4,
   "cities": [
@@ -37,9 +37,37 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2559.82
+  "spent": 2561.31
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "dwarka",
+   "to": "krishi nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 3.2,
+   "minutes": 21,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-25",
+   "usd": 1.43,
+   "local": "\u20b9127.47"
+  },
+  {
+   "month": "dec 2026",
+   "from": "uttara nagar",
+   "to": "dwarka",
+   "city": "nashik",
+   "country": "india",
+   "miles": 1.1,
+   "minutes": 6,
+   "vehicle": "uber go",
+   "airport": false,
+   "at": "2026-12-25",
+   "usd": 0.06,
+   "local": "\u20b95.65"
+  },
   {
    "month": "dec 2026",
    "from": "aundh",
@@ -82,34 +110,6 @@
    "at": "2026-12-24",
    "usd": 0.51,
    "local": "\u20b945.60"
-  },
-  {
-   "month": "dec 2026",
-   "from": "khadki",
-   "to": "aundh",
-   "city": "pune",
-   "country": "india",
-   "miles": 1.9,
-   "minutes": 7,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-22",
-   "usd": 0.68,
-   "local": "\u20b960.70"
-  },
-  {
-   "month": "dec 2026",
-   "from": "aundh",
-   "to": "aundh",
-   "city": "pune",
-   "country": "india",
-   "miles": 1.8,
-   "minutes": 10,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-21",
-   "usd": 0.6,
-   "local": "\u20b953.77"
   }
  ]
 }
