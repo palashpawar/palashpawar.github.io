@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "totals": {
-  "rides": 134,
-  "miles": 1009.6,
-  "minutes": 2708,
+  "rides": 135,
+  "miles": 1139.0,
+  "minutes": 3010,
   "airport": 22,
-  "longest": 111.6,
+  "longest": 129.4,
   "cities": [
    "houston",
    "upstate ny",
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2539.88
+  "spent": 2559.82
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "aundh",
+   "to": "uttara nagar",
+   "city": "pune",
+   "country": "india",
+   "miles": 129.4,
+   "minutes": 302,
+   "vehicle": "sedan",
+   "airport": false,
+   "at": "2026-12-24",
+   "usd": 19.94,
+   "local": "\u20b91,780.30"
+  },
   {
    "month": "dec 2026",
    "from": "aundh",
@@ -96,20 +110,6 @@
    "at": "2026-12-21",
    "usd": 0.6,
    "local": "\u20b953.77"
-  },
-  {
-   "month": "dec 2026",
-   "from": "mundhwa",
-   "to": "aundh",
-   "city": "pune",
-   "country": "india",
-   "miles": 8.3,
-   "minutes": 41,
-   "vehicle": "go sedan",
-   "airport": false,
-   "at": "2026-12-21",
-   "usd": 2.98,
-   "local": "\u20b9266.50"
   }
  ]
 }
