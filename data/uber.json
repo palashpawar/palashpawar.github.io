@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-25",
  "totals": {
-  "rides": 137,
-  "miles": 1143.3,
-  "minutes": 3037,
+  "rides": 138,
+  "miles": 1147.6,
+  "minutes": 3063,
   "airport": 22,
   "longest": 129.4,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2561.31
+  "spent": 2563.45
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "krishi nagar",
+   "to": "uttara nagar",
+   "city": "nashik",
+   "country": "india",
+   "miles": 4.3,
+   "minutes": 26,
+   "vehicle": "auto",
+   "airport": false,
+   "at": "2026-12-25",
+   "usd": 2.14,
+   "local": "\u20b9190.67"
+  },
   {
    "month": "dec 2026",
    "from": "dwarka",
@@ -96,20 +110,6 @@
    "usd": 0.52,
    "local": "\u20b946.65",
    "make_model": "tvs king"
-  },
-  {
-   "month": "dec 2026",
-   "from": "aundh",
-   "to": "aundh",
-   "city": "pune",
-   "country": "india",
-   "miles": 1.0,
-   "minutes": 4,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-24",
-   "usd": 0.51,
-   "local": "\u20b945.60"
   }
  ]
 }
