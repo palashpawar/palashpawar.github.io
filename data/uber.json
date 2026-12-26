@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "totals": {
-  "rides": 138,
-  "miles": 1147.6,
-  "minutes": 3063,
+  "rides": 139,
+  "miles": 1148.9,
+  "minutes": 3082,
   "airport": 22,
   "longest": 129.4,
   "cities": [
@@ -37,9 +37,23 @@
   ],
   "scooters": 43,
   "scooter_minutes": 129,
-  "spent": 2563.45
+  "spent": 2565.21
  },
  "recent": [
+  {
+   "month": "dec 2026",
+   "from": "fort",
+   "to": "colaba",
+   "city": "mumbai",
+   "country": "india",
+   "miles": 1.3,
+   "minutes": 19,
+   "vehicle": "premier ac",
+   "airport": false,
+   "at": "2026-12-26",
+   "usd": 1.76,
+   "local": "\u20b9157.31"
+  },
   {
    "month": "dec 2026",
    "from": "krishi nagar",
@@ -95,21 +109,6 @@
    "at": "2026-12-24",
    "usd": 19.94,
    "local": "\u20b91,780.30"
-  },
-  {
-   "month": "dec 2026",
-   "from": "aundh",
-   "to": "aundh",
-   "city": "pune",
-   "country": "india",
-   "miles": 1.2,
-   "minutes": 8,
-   "vehicle": "auto",
-   "airport": false,
-   "at": "2026-12-24",
-   "usd": 0.52,
-   "local": "\u20b946.65",
-   "make_model": "tvs king"
   }
  ]
 }
