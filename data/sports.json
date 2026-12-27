@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:50:15+00:00",
+ "updated": "2026-12-27T21:28:07+00:00",
  "ap": {
   "61": 1,
   "254": 2,
@@ -32,14 +32,14 @@
    "team": {
     "displayName": "Manchester United",
     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-    "recordSummary": "2-5-9",
-    "standingSummary": "20th in English Premier League",
+    "recordSummary": "3-5-9",
+    "standingSummary": "17th in English Premier League",
     "clubhouse": "https://www.espn.com/soccer/club/_/id/360/manchester-united"
    },
    "events": [
     {
-     "id": "401879204",
-     "date": "2026-12-20T16:30Z",
+     "id": "401879195",
+     "date": "2026-12-27T16:30Z",
      "timeValid": true,
      "league": {
       "name": "English Premier League",
@@ -63,33 +63,6 @@
         {
          "homeAway": "home",
          "winner": true,
-         "score": "3",
-         "shootoutScore": null,
-         "team": {
-          "id": "359",
-          "displayName": "Arsenal",
-          "shortDisplayName": "Arsenal",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/359.png"
-           }
-          ]
-         }
-        },
-        {
-         "homeAway": "away",
-         "winner": false,
          "score": "2",
          "shootoutScore": null,
          "team": {
@@ -113,61 +86,11 @@
            }
           ]
          }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "id": "401879195",
-     "date": "2026-12-27T16:30Z",
-     "timeValid": true,
-     "league": {
-      "name": "English Premier League",
-      "abbreviation": "Premier League"
-     },
-     "competitions": [
-      {
-       "neutralSite": false,
-       "notes": [],
-       "status": {
-        "type": {
-         "completed": false,
-         "state": "pre"
-        }
-       },
-       "competitors": [
-        {
-         "homeAway": "home",
-         "winner": false,
-         "score": null,
-         "shootoutScore": null,
-         "team": {
-          "id": "360",
-          "displayName": "Manchester United",
-          "shortDisplayName": "Man Utd",
-          "logos": [
-           {
-            "rel": [
-             "full",
-             "default"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
-           },
-           {
-            "rel": [
-             "full",
-             "dark"
-            ],
-            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/360.png"
-           }
-          ]
-         }
         },
         {
          "homeAway": "away",
          "winner": false,
-         "score": null,
+         "score": "0",
          "shootoutScore": null,
          "team": {
           "id": "393",
@@ -341,6 +264,83 @@
              "dark"
             ],
             "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/360.png"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "401879170",
+     "date": "2027-01-07T20:00Z",
+     "timeValid": true,
+     "league": {
+      "name": "English Premier League",
+      "abbreviation": "Premier League"
+     },
+     "competitions": [
+      {
+       "neutralSite": false,
+       "notes": [],
+       "status": {
+        "type": {
+         "completed": false,
+         "state": "pre"
+        }
+       },
+       "competitors": [
+        {
+         "homeAway": "home",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "360",
+          "displayName": "Manchester United",
+          "shortDisplayName": "Man Utd",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/360.png"
+           }
+          ]
+         }
+        },
+        {
+         "homeAway": "away",
+         "winner": false,
+         "score": null,
+         "shootoutScore": null,
+         "team": {
+          "id": "361",
+          "displayName": "Newcastle United",
+          "shortDisplayName": "Newcastle",
+          "logos": [
+           {
+            "rel": [
+             "full",
+             "default"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
+           },
+           {
+            "rel": [
+             "full",
+             "dark"
+            ],
+            "href": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/361.png"
            }
           ]
          }
@@ -1237,7 +1237,7 @@
        "status": {
         "type": {
          "completed": false,
-         "state": "pre"
+         "state": "in"
         }
        },
        "competitors": [
@@ -1457,11 +1457,11 @@
   }
  },
  "colors": {
-  "359": "e20520",
   "360": "da020e",
   "393": "c8102e",
   "366": "EB172B",
   "331": "0606fa",
+  "361": "000000",
   "134087": "000000",
   "160": "011F68",
   "175": "E91514",
