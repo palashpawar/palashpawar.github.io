@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612181430"/>
+  <link rel="stylesheet" href="style.css?v=202612291200"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -149,14 +149,14 @@
       MAA: ["Chennai", 12.9941, 80.1709],
     };
 
-    // Flights flown: [date, flight, from, to, aircraft]. Every new flight gets its aircraft, once it has flown
-    // (planes get swapped); rows before Dec 2026 have none
+    // Flights flown: [date, flight, from, to, aircraft, scheduled gate-to-gate time]. Every new flight gets both, once it has flown
+    // (planes get swapped); older rows have none
     const flights = [
-      ["2026-12-27", "UA21", "AMS", "IAH", "boeing 767-300er"],   // sold as Swiss 3000, flown by United
-      ["2026-12-27", "LX724", "ZRH", "AMS", "embraer 195"],
-      ["2026-12-27", "LX155", "BOM", "ZRH", "airbus a330-300"],
-      ["2026-12-14", "IX1235", "DEL", "BOM", "boeing 737 max 8"],
-      ["2026-12-12", "6E780", "NMI", "DEL", "airbus a320"],
+      ["2026-12-27", "UA21", "AMS", "IAH", "boeing 767-300er", "11h 15m"],   // sold as Swiss 3000, flown by United
+      ["2026-12-27", "LX724", "ZRH", "AMS", "embraer 195", "1h 45m"],
+      ["2026-12-27", "LX155", "BOM", "ZRH", "airbus a330-300", "9h 10m"],
+      ["2026-12-14", "IX1235", "DEL", "BOM", "boeing 737 max 8", "1h 48m"],
+      ["2026-12-12", "6E780", "NMI", "DEL", "airbus a320", "1h 52m"],
       ["2026-12-05", "AI128", "LHR", "BOM", "boeing 787-8"],
       ["2026-12-04", "AC858", "YYZ", "LHR", "boeing 777-300er"],
       ["2026-12-04", "AC594", "IAH", "YYZ", "airbus a220-300"],
@@ -289,10 +289,10 @@
     {
       const city = c => airports[c][0].toLowerCase();
       const list = document.getElementById("recentFlights");
-      [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to, plane]) => {
+      [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to, plane, time]) => {
         const li = document.createElement("li");
         [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [num.replace(/^(..)/, "$1 ")],
-         [airlineOf(num)[0].toLowerCase(), "dim"], [plane ? plane.toLowerCase() : "", "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
+         [airlineOf(num)[0].toLowerCase(), "dim"], [plane ? plane.toLowerCase() : "", "dim"], [time || "", "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
         // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
