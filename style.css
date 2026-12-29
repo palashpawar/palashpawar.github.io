@@ -1355,6 +1355,7 @@ pre#art { flex: 1; margin: 0; font-size: 11px; line-height: 11px; color: var(--u
 .map-page .airline-key { display: flex; align-items: center; gap: 10px; border-left: 3px solid; padding-left: 10px; }
 .map-page .airline-key img { width: 22px; height: 22px; object-fit: contain; }
 .map-page .airline-count { margin-left: auto; color: var(--dim); }
+@media (hover: hover) { .map-page .airline-legend:hover .airline-key:not(:hover) { opacity: 0.4; } }   /* the hovered airline is lit on the map */
 @media (max-width: 900px) {
   .map-row { flex-direction: column; }
   .map-row .dotmap-wrap { width: 100%; }

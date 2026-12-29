@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612291200"/>
+  <link rel="stylesheet" href="style.css?v=202612291330"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -299,11 +299,16 @@
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
         // dir: +1 = this flight went in the arc's a→b order (codes sorted), -1 = the other way
-        // hover zooms the globe to the route; leaving returns to the resting zoom (G.zoomTo ?? Z.k: even mid-animation)
-        li.addEventListener("pointerenter", () => { hover = { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }; if (globe) { if (G.zoomBack == null) G.zoomBack = G.zoomTo ?? Z.k; spinTo(from, to); } if (still) draw(0); });
-        li.addEventListener("pointerleave", () => { hover = null; if (globe && G.zoomBack != null) { G.zoomTo = G.zoomBack; G.zoomBack = null; } if (still) draw(0); });
+        lightOnHover(li, { route: { pair: [from, to].sort().join("-"), carrier: num.slice(0, 2), dir: from < to ? 1 : -1 } }, [from, to]);
         list.append(li);
       });
+    }
+
+    // hovering el lights part of the map and zooms the globe to those airports; leaving returns to the
+    // resting zoom (G.zoomTo ?? Z.k: even mid-animation)
+    function lightOnHover(el, what, at) {
+      el.addEventListener("pointerenter", () => { hover = what; if (globe) { if (G.zoomBack == null) G.zoomBack = G.zoomTo ?? Z.k; spinTo(at); } if (still) draw(0); });
+      el.addEventListener("pointerleave", () => { hover = null; if (globe && G.zoomBack != null) { G.zoomTo = G.zoomBack; G.zoomBack = null; } if (still) draw(0); });
     }
 
     function flipBoard(board, stats) { stats.forEach(([label, value], s) => {
@@ -347,6 +352,8 @@
       count.className = "airline-count";
       count.textContent = n;
       item.append(logo, label, count);
+      const at = [...new Set(flights.filter(f => f[1].slice(0, 2) === c).flatMap(f => [f[2], f[3]]))];
+      lightOnHover(item, { carrier: c, codes: at }, at);   // only this airline's routes
       legend.append(item);
     });
 
@@ -384,13 +391,13 @@
       return [G.cx + G.R * y1, G.cy - G.R * up, depth];
     }
     const globeProject = (lat, lon) => gproj(toV(lat, lon));
-    function spinTo(a, b) {   // face the middle of a route
-      const va = toV(airports[a][1], airports[a][2]), vb = toV(airports[b][1], airports[b][2]);
-      const m = va.map((v, j) => v + vb[j]), n = Math.hypot(...m);
+    function spinTo(at) {   // face the middle of a list of airports
+      const vs = at.map(c => toV(airports[c][1], airports[c][2]));
+      const m = [0, 1, 2].map(j => vs.reduce((sum, v) => sum + v[j], 0)), n = Math.hypot(...m);
       G.target = { lat: Math.max(-60, Math.min(60, Math.asin(m[2] / n) / RAD)), lon: Math.atan2(m[1], m[0]) / RAD };
-      // zoom so the route spans ~60% of the globe either side of centre; short hops hit the max zoom
-      const half = Math.acos(Math.min(1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2])) / 2;
-      G.zoomTo = Math.min(Math.max(0.6 / Math.sin(Math.max(half, 0.01)), 1), MAXZ);
+      // zoom so they span ~60% of the globe either side of centre; short hops hit the max zoom
+      const far = Math.max(...vs.map(v => Math.acos(Math.min(1, (v[0] * m[0] + v[1] * m[1] + v[2] * m[2]) / n))));
+      G.zoomTo = Math.min(Math.max(0.6 / Math.sin(Math.min(Math.max(far, 0.01), Math.PI / 2)), 1), MAXZ);
     }
     function stepGlobe(now) {
       const dt = Math.min(Math.max(now - lastNow, 0), 100); lastNow = now;
@@ -562,7 +569,7 @@
       } else for (const [x, y] of landDots) { ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 7); ctx.fill(); }
 
       for (const r of routes) {
-        const lit = !hover || (hover.route ? hover.route.pair === r.pair && (!hover.route.carrier || hover.route.carrier === r.carrier)
+        const lit = !hover || (hover.carrier ? hover.carrier === r.carrier : hover.route ? hover.route.pair === r.pair && (!hover.route.carrier || hover.route.carrier === r.carrier)
                                             : r.pair.split("-").includes(hover.code));
         ctx.globalAlpha = lit ? 0.85 : 0.12;
         ctx.strokeStyle = r.color; ctx.lineWidth = r.width;
@@ -588,8 +595,9 @@
         const xy = project(airports[code][1], airports[code][2]);
         if (!xy) return;
         const [x, y] = xy;
-        // with a route lit, only its two airports stay bright
-        ctx.globalAlpha = hover && hover.route && !hover.route.pair.split("-").includes(code) ? 0.12 : 1;
+        // with a route or airline lit, only its airports stay bright
+        const on = hover && (hover.codes || hover.route && hover.route.pair.split("-"));
+        ctx.globalAlpha = on && !on.includes(code) ? 0.12 : 1;
         if (!still) {
           const p = ((now / 2400) + i * 0.13) % 1;
           ctx.strokeStyle = `rgba(91,140,255,${1 - p})`; ctx.lineWidth = 1;
