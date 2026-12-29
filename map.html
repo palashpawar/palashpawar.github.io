@@ -153,7 +153,7 @@
     // (planes get swapped); older rows have none
     const flights = [
       ["2026-12-27", "UA21", "AMS", "IAH", "boeing 767-300er", "11h 15m"],   // sold as Swiss 3000, flown by United
-      ["2026-12-27", "LX724", "ZRH", "AMS", "embraer 195", "1h 45m"],
+      ["2026-12-27", "2L724", "ZRH", "AMS", "embraer 195", "1h 45m"],   // LX 724, flown by Helvetic for Swiss
       ["2026-12-27", "LX155", "BOM", "ZRH", "airbus a330-300", "9h 10m"],
       ["2026-12-14", "IX1235", "DEL", "BOM", "boeing 737 max 8", "1h 48m"],
       ["2026-12-12", "6E780", "NMI", "DEL", "airbus a320", "1h 52m"],
@@ -234,10 +234,13 @@
       KL: ["KLM", "#00a1de"],
       AI: ["Air India", "#d7282f"],
       LX: ["Swiss", "#e2001a"],
+      "2L": ["Helvetic Airways", "#ff4d6d"],
       "IX": ["Air India Express", "#ff7a1a"],   // brand tangerine
       "6E": ["IndiGo", "#4757ff"],   // brand indigo, lightened to show on black
     };
     const airlineOf = num => airlines[num.slice(0, 2)] || [num.slice(0, 2), "#888888"];
+
+    const flightNo = num => num.replace(/^2L/, "LX");   // Helvetic flies under Swiss flight numbers
 
     // Great-circle distance in miles
     const miles = (a, b) => {
@@ -291,7 +294,7 @@
       const list = document.getElementById("recentFlights");
       [...flights].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).forEach(([d, num, from, to, plane, time]) => {
         const li = document.createElement("li");
-        [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [num.replace(/^(..)/, "$1 ")],
+        [[dayLabel(d), "when"], [`${from} → ${to}`], [`${city(from)} → ${city(to)}`, "dim"], [flightNo(num).replace(/^(..)/, "$1 ")],
          [airlineOf(num)[0].toLowerCase(), "dim"], [plane ? plane.toLowerCase() : "", "dim"], [time || "", "dim"], [`${Math.round(miles(from, to)).toLocaleString()} mi`]]
           .forEach(([text, cls]) => { const sp = document.createElement("span"); sp.textContent = text; if (cls) sp.className = cls; li.append(sp); });
         // hovering a flight lights its route on the map, like hovering the route itself
@@ -638,7 +641,7 @@
         const [a, b] = best.route.pair.split("-");
         const legs = flights.filter(f => pairOf(f) === best.route.pair).sort((x, y) => x[0].localeCompare(y[0]));
         showTip(`<b>${a} ⇄ ${b}</b> · ${Math.round(miles(a, b)).toLocaleString()} mi · flown ${legs.length}×` +
-          legs.map(([d, num, from, to]) => `<br><span class="tip-dim">${fmtDate(d)} · ${num} · ${from} → ${to}</span>`).join(""), mx, my);
+          legs.map(([d, num, from, to]) => `<br><span class="tip-dim">${fmtDate(d)} · ${flightNo(num)} · ${from} → ${to}</span>`).join(""), mx, my);
       }
       if (still) draw(0);
     }
