@@ -616,12 +616,18 @@
       });
       ctx.globalAlpha = 1;
 
-      // a lit route (hovered flight or route) names its two cities
-      if (hover && hover.route) {
+      // a lit route or airline names its cities (airport codes on phones); a label with no free spot is left out
+      const named = hover && (hover.codes || hover.route && hover.route.pair.split("-"));
+      if (named) {
         ctx.font = "11px 'Fira Code', monospace"; ctx.fillStyle = ink.fg;
-        for (const code of hover.route.pair.split("-")) {
-          const xy = project(airports[code][1], airports[code][2]);
-          if (xy) ctx.fillText(airports[code][0].split(",")[0].toLowerCase(), xy[0] + 6, xy[1] + 4);
+        const spots = named.map(code => [code, project(airports[code][1], airports[code][2])]).filter(([, xy]) => xy);
+        const taken = [[0, 0, 190, 42], ...spots.map(([, [x, y]]) => [x - 4, y - 4, x + 4, y + 4])];   // the buttons and the dots
+        for (const [code, [x, y]] of spots) {
+          const text = innerWidth <= 600 ? code : airports[code][0].split(",")[0].toLowerCase(), w = ctx.measureText(text).width;
+          const at = [[x + 7, y + 4], [x - 7 - w, y + 4], [x - w / 2, y - 8], [x - w / 2, y + 16]].find(([l, b]) =>   // right, left, above, below
+            l > 2 && l + w < W - 2 && b > 12 && b < H - 4 && !taken.some(([x0, y0, x1, y1]) => l < x1 && l + w > x0 && b - 9 < y1 && b + 3 > y0));
+          if (!at) continue;
+          ctx.fillText(text, ...at); taken.push([at[0] - 3, at[1] - 9, at[0] + w + 3, at[1] + 3]);
         }
       }
     }
