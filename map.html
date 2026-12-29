@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"/>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=202612291330"/>
+  <link rel="stylesheet" href="style.css?v=202612291430"/>
   <script src="theme.js?v=202611262000"></script>
 </head>
 <body>
@@ -288,6 +288,7 @@
       return `${["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][m - 1]} ${d} ${y}`;
     }
 
+    const lightRows = [];   // [row, what it lights]; draw() marks the lit one
     // ---- most recent flights: last 5 flown ----
     {
       const city = c => airports[c][0].toLowerCase();
@@ -305,10 +306,16 @@
     }
 
     // hovering el lights part of the map and zooms the globe to those airports; leaving returns to the
-    // resting zoom (G.zoomTo ?? Z.k: even mid-animation)
+    // resting zoom (G.zoomTo ?? Z.k: even mid-animation). On a touchscreen a tap keeps it lit and a second tap lets go.
     function lightOnHover(el, what, at) {
-      el.addEventListener("pointerenter", () => { hover = what; if (globe) { if (G.zoomBack == null) G.zoomBack = G.zoomTo ?? Z.k; spinTo(at); } if (still) draw(0); });
-      el.addEventListener("pointerleave", () => { hover = null; if (globe && G.zoomBack != null) { G.zoomTo = G.zoomBack; G.zoomBack = null; } if (still) draw(0); });
+      const on = () => { hover = what; if (globe) { if (G.zoomBack == null) G.zoomBack = G.zoomTo ?? Z.k; spinTo(at); } if (still) draw(0); };
+      const off = () => { hover = null; if (globe && G.zoomBack != null) { G.zoomTo = G.zoomBack; G.zoomBack = null; } if (still) draw(0); };
+      let touch = false;
+      el.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") on(); });
+      el.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") off(); });
+      el.addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; });
+      el.addEventListener("click", () => { if (touch) hover === what ? off() : on(); });   // click, so a scroll that starts here doesn't count
+      lightRows.push([el, what]);
     }
 
     function flipBoard(board, stats) { stats.forEach(([label, value], s) => {
@@ -368,7 +375,7 @@
     let globeDots = [], lastNow = 0;
     const canvas = document.getElementById("dotmap"), ctx = canvas.getContext("2d");
     const tip = document.getElementById("tip");
-    let W = 0, H = 0, landDots = [], routes = [], hover = null, landGeo = null;
+    let W = 0, H = 0, landDots = [], routes = [], hover = null, marked = null, landGeo = null;
     // colours come from the page theme so the map follows the light/dark toggle
     let ink = {};
     const readInk = () => {
@@ -553,6 +560,7 @@
     }
 
     function draw(now) {
+      if (hover !== marked) { marked = hover; lightRows.forEach(([el, what]) => el.classList.toggle("lit", what === hover)); }
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = ink.land;
       if (globe) {
